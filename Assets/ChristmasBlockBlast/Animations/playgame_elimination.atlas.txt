@@ -1,0 +1,223 @@
+
+playgame_elimination.png
+size: 622,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+9_2
+  rotate: false
+  xy: 434, 205
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+9_3
+  rotate: false
+  xy: 525, 205
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+9_4
+  rotate: false
+  xy: 434, 114
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+9_5
+  rotate: false
+  xy: 525, 114
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+9_6
+  rotate: false
+  xy: 434, 23
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+9_7
+  rotate: false
+  xy: 525, 23
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+bk_b1
+  rotate: false
+  xy: 132, 219
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+bk_d1
+  rotate: false
+  xy: 189, 219
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+bk_g1
+  rotate: false
+  xy: 246, 219
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+bk_o1
+  rotate: false
+  xy: 303, 219
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+bk_p1
+  rotate: false
+  xy: 565, 455
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+bk_r1
+  rotate: false
+  xy: 565, 398
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+bk_y1
+  rotate: false
+  xy: 564, 341
+  size: 55, 55
+  orig: 55, 55
+  offset: 0, 0
+  index: -1
+block_blue
+  rotate: false
+  xy: 2, 110
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+block_green
+  rotate: false
+  xy: 2, 2
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+block_orange
+  rotate: false
+  xy: 110, 110
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+block_purper
+  rotate: false
+  xy: 110, 2
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+block_red
+  rotate: false
+  xy: 132, 276
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+block_wathetblue
+  rotate: false
+  xy: 240, 276
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+block_yellow
+  rotate: false
+  xy: 241, 404
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+fa_b_1
+  rotate: false
+  xy: 113, 384
+  size: 126, 126
+  orig: 130, 130
+  offset: 2, 2
+  index: -1
+fa_b_2
+  rotate: false
+  xy: 2, 349
+  size: 109, 161
+  orig: 109, 161
+  offset: 0, 0
+  index: -1
+gameplay_block_1
+  rotate: false
+  xy: 218, 111
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_2
+  rotate: false
+  xy: 348, 296
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_3
+  rotate: false
+  xy: 349, 404
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_4
+  rotate: false
+  xy: 218, 3
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_5
+  rotate: false
+  xy: 457, 404
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_6
+  rotate: false
+  xy: 456, 296
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_7
+  rotate: false
+  xy: 326, 111
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+gameplay_block_8
+  rotate: false
+  xy: 326, 3
+  size: 106, 106
+  orig: 106, 106
+  offset: 0, 0
+  index: -1
+light6
+  rotate: false
+  xy: 2, 218
+  size: 128, 129
+  orig: 142, 143
+  offset: 7, 7
+  index: -1

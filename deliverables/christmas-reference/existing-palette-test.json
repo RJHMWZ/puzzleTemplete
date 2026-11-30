@@ -1,0 +1,79 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"b5118d350306458b8ed0163439a44e17\",\"status\":\"failed\",\"mode\":\"EditMode\",\"started_unix_ms\":1796009951843,\"finished_unix_ms\":1796009952760,\"last_update_unix_ms\":1796009952760,\"progress\":{\"completed\":1,\"total\":1,\"current_test_full_name\":null,\"current_test_started_unix_ms\":null,\"last_finished_test_full_name\":\"ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor\",\"last_finished_unix_ms\":1796009952529,\"stuck_suspected\":false,\"editor_is_focused\":false,\"run_in_background\":true,\"focus_nudge_attempts\":null,\"focus_nudge_limit\":null,\"focus_nudge_status\":null,\"blocked_reason\":null,\"failures_so_far\":[{\"full_name\":\"ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor\",\"message\":\"  Expected: RGBA(0.000, 1.000, 0.000, 1.000)\\r\\n  But was:  RGBA(0.200, 0.780, 0.300, 1.000)\\r\\n\"}],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":1,\"passed\":0,\"failed\":1,\"skipped\":0,\"durationSeconds\":0.1697309,\"resultState\":\"Failed(Child)\"},\"results\":[{\"name\":\"MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor\",\"fullName\":\"ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor\",\"state\":\"Failed\",\"durationSeconds\":0.0245419,\"message\":\"  Expected: RGBA(0.000, 1.000, 0.000, 1.000)\\r\\n  But was:  RGBA(0.200, 0.780, 0.300, 1.000)\\r\\n\",\"stackTrace\":\"at ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor () [0x001e7] in D:\\\\workspace\\\\puzzleTemplete\\\\Assets\\\\Tests\\\\Editor\\\\ExternalPreviewConfigAdapterTests.cs:176\\r\\n\",\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "b5118d350306458b8ed0163439a44e17",
+          "status": "failed",
+          "mode": "EditMode",
+          "started_unix_ms": 1796009951843,
+          "finished_unix_ms": 1796009952760,
+          "last_update_unix_ms": 1796009952760,
+          "progress": {
+            "completed": 1,
+            "total": 1,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": null,
+            "last_finished_test_full_name": "ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor",
+            "last_finished_unix_ms": 1796009952529,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "run_in_background": true,
+            "focus_nudge_attempts": null,
+            "focus_nudge_limit": null,
+            "focus_nudge_status": null,
+            "blocked_reason": null,
+            "failures_so_far": [
+              {
+                "full_name": "ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor",
+                "message": "  Expected: RGBA(0.000, 1.000, 0.000, 1.000)\r\n  But was:  RGBA(0.200, 0.780, 0.300, 1.000)\r\n"
+              }
+            ],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "durationSeconds": 0.1697309,
+              "resultState": "Failed(Child)"
+            },
+            "results": [
+              {
+                "name": "MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor",
+                "fullName": "ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor",
+                "state": "Failed",
+                "durationSeconds": 0.0245419,
+                "message": "  Expected: RGBA(0.000, 1.000, 0.000, 1.000)\r\n  But was:  RGBA(0.200, 0.780, 0.300, 1.000)\r\n",
+                "stackTrace": "at ExternalPreviewConfigAdapterTests.MechanicNormalVisual_UsesPaletteColorInsteadOfRegistryVisualIdColor () [0x001e7] in D:\\workspace\\puzzleTemplete\\Assets\\Tests\\Editor\\ExternalPreviewConfigAdapterTests.cs:176\r\n",
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

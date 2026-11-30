@@ -1,0 +1,757 @@
+{
+  "pngImports": [
+    {
+      "path": "Assets/ChristmasBlockBlast/Animations/gameplay_clear_unbelievable_054.png",
+      "size": [
+        824,
+        264
+      ],
+      "sha256": "d004eae44002f1006ab94cb0f3543933f23ce002ce9de2bbce08fa800497a9d6",
+      "meta": true,
+      "guid": "d8e703b04cc8e1f429f320b975376a19",
+      "spriteMode": "0",
+      "alphaIsTransparency": "0"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Animations/gameplay_combo_054.png",
+      "size": [
+        726,
+        227
+      ],
+      "sha256": "e2f41ec7a53ac646c03617fd2aeffbc467fe2c3ac2c430d47c0a630f643998f1",
+      "meta": true,
+      "guid": "46e55e7ea87a3254b9fda154df87650a",
+      "spriteMode": "0",
+      "alphaIsTransparency": "0"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Animations/gameplay_word_054.png",
+      "size": [
+        1288,
+        1041
+      ],
+      "sha256": "90bfbbab84f8eb2fc61f9b067ae0e5ffb0371fc7d5284ed7f15f52efe6f12738",
+      "meta": true,
+      "guid": "d46b8a843c51c3c478bba77e8886e581",
+      "spriteMode": "0",
+      "alphaIsTransparency": "0"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Animations/playgame_elimination.png",
+      "size": [
+        622,
+        512
+      ],
+      "sha256": "92ed4a1eb950c0f38cb2a1bedb972f055110c7ed3cf53368a7b56551c85b5f7b",
+      "meta": true,
+      "guid": "efdee475c0ef24f4a922c22c0238717d",
+      "spriteMode": "0",
+      "alphaIsTransparency": "0"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Atlas_base.png",
+      "size": [
+        1221,
+        1210
+      ],
+      "sha256": "57bbaf4dbdf2a50e061526c00f15a001f645f3b3995cbfc09b958e894708e00b",
+      "meta": true,
+      "guid": "2c2d6a93d7dd9a143adafd606126c979",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/backgroundscore_highest3_material_3033.png",
+      "size": [
+        94,
+        71
+      ],
+      "sha256": "e53cc3f0a6e7ecacc2f8e62ba83a6fc331f95aef6ed879b6639f0c6ffdfeaa1a",
+      "meta": true,
+      "guid": "a11458beb3aec9046af22b182380c903",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/bg.png",
+      "size": [
+        384,
+        677
+      ],
+      "sha256": "7ef22d464b395b522352b71414c2c52834dfa207ec5351c2b48e7c9ae24a4d15",
+      "meta": true,
+      "guid": "e2c3fd12b86a1a84c8d86c156c61711a",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/BgMask.png",
+      "size": [
+        267,
+        207
+      ],
+      "sha256": "572bf569e23bc24288f8ce38ab2c22281b5ce0624ed980c95b4328eb93793d5b",
+      "meta": true,
+      "guid": "8dced239bcb55534cb6ee4708ebcae62",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Cat.png",
+      "size": [
+        256,
+        328
+      ],
+      "sha256": "208ae9239c99f52c8195ac358ff89f8ef4dcf824da67da51c4b314413f0bd56e",
+      "meta": true,
+      "guid": "52b71862d9c5f944080126767b23647d",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Clock_Frame.png",
+      "size": [
+        200,
+        200
+      ],
+      "sha256": "a04e484ced44b8a8157ee86ef18167263252353ca3190261301750311f790a1e",
+      "meta": true,
+      "guid": "c4598ed2f890533418a852ce14808a4c",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Clock_Hand.png",
+      "size": [
+        200,
+        200
+      ],
+      "sha256": "f735bbcc88bcd7a4d53a18f36c5f102e2361bce613d29eff3230f92e8272051c",
+      "meta": true,
+      "guid": "a18bc29e8aa5f144bafc0403c00d70c9",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Clock_Tick.png",
+      "size": [
+        200,
+        200
+      ],
+      "sha256": "038e9cde5bda20b458bc4cf79918fb095b61a4787f804759ad660cec0d820ef9",
+      "meta": true,
+      "guid": "d87ec124f270b0f4c8e964046fee1a02",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/combo_fnt_material_4054.png",
+      "size": [
+        1500,
+        150
+      ],
+      "sha256": "e4cc939e47566daf42b17f1b182b47038cf29b768e0cd13e3b7dfe4275f78540",
+      "meta": true,
+      "guid": "6fc85a1730f898f458d3a790dd9e8344",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/combo_txt_material_4054.png",
+      "size": [
+        448,
+        143
+      ],
+      "sha256": "64fba0f97c460fdd93f9cc9cc258f862ee40a9fcccd23267fc32d3a0658e26df",
+      "meta": true,
+      "guid": "1f6d2031b1c74cb4ab39c4d607e47f5e",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/current.png",
+      "size": [
+        580,
+        85
+      ],
+      "sha256": "6a5aa7f43d206ca1055056da6ca18213c205530f4ce75490da16305f28836b79",
+      "meta": true,
+      "guid": "9df1dbdc9679433448654a0b592c71c3",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Frame_1.png",
+      "size": [
+        270,
+        466
+      ],
+      "sha256": "6f03f2334d5e864c274333a4725b2f8c8c3256f587d2d6d80464f37021b5ecb4",
+      "meta": true,
+      "guid": "eec12f0a7f112f74cb45e2d6562847a5",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Frame_2.png",
+      "size": [
+        308,
+        335
+      ],
+      "sha256": "f45807c7e0b6ae6088d6ac9ad9508a5bbf8087e859b369bd0e9a55d09c90c7dd",
+      "meta": true,
+      "guid": "9421edee41c6b324885fa14054f8395c",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Frame_3.png",
+      "size": [
+        225,
+        243
+      ],
+      "sha256": "d226e60e677dee88c0819d444b317886c15edf4ec8e1b693b8c2416ce249c07f",
+      "meta": true,
+      "guid": "48b28906564e6414daace7c410f4d12a",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Frame_4.png",
+      "size": [
+        310,
+        777
+      ],
+      "sha256": "d1e2c0bbbca9d6f7dbed4947aad70f208685b85be98b5e522bff612faf76e656",
+      "meta": true,
+      "guid": "76ffcc7a4b766dc4e8823daaf95bf23e",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/gridshadow_skin_material_3033.png",
+      "size": [
+        106,
+        116
+      ],
+      "sha256": "cff1c87ff5c69356f13ab28184c41aa217f72275accda7ba439fdae7bbbd3a1b",
+      "meta": true,
+      "guid": "e94411a9ca75d754cb09e34b961a7321",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/GuideHand.png",
+      "size": [
+        114,
+        163
+      ],
+      "sha256": "74abc4fb4582556b4832d303cb09e70637fba5028177a9642e33458c321e4c9e",
+      "meta": true,
+      "guid": "eb63ac3c91ce0a54cb69df0dccf56a19",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_Bell.png",
+      "size": [
+        75,
+        71
+      ],
+      "sha256": "8cc0e2023c71ee699c3c2577dbc5d207d08cbb3b65cd4d11eec07eb477cbccfc",
+      "meta": true,
+      "guid": "7e6909c07a8581746a17c7b0ff35d8da",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_BlockBlast.png",
+      "size": [
+        508,
+        508
+      ],
+      "sha256": "2e62f502bf55c800822953b3d8a351d0c2fbbc1cf719595474a975b7b5c1efed",
+      "meta": true,
+      "guid": "9b1d5fb54141cd648a62ad80afb747ee",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_CandyCane.png",
+      "size": [
+        43,
+        75
+      ],
+      "sha256": "d13aed78628f79cd794d055257f31dc5fff66a34da6cc97c22f348cfe0125587",
+      "meta": true,
+      "guid": "bdb79747e1000614d970d19fc9146f2f",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_ChristmasStocking.png",
+      "size": [
+        62,
+        75
+      ],
+      "sha256": "702dff8ba048f67cdd66281ae5640ef39ef58362e99cb1f3a1bea0bd2808f14e",
+      "meta": true,
+      "guid": "c2731267fc5e4b047afc824b1d923565",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_ChristmasTree.png",
+      "size": [
+        58,
+        75
+      ],
+      "sha256": "e4612c786f50ebe055c6d31e116a9d4b61c7933b2fcb3cd155570e4fb0798c1a",
+      "meta": true,
+      "guid": "adc53fb7ae3cb304b93f98a5dc63d3ff",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_GiftBox.png",
+      "size": [
+        72,
+        75
+      ],
+      "sha256": "983341d1439c3975d1122d52f76e8a705fea414ac1e7733c9eefeaa05c8979de",
+      "meta": true,
+      "guid": "36fdb57ab1230a14395393c83070ab24",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_GingerbreadMan.png",
+      "size": [
+        59,
+        75
+      ],
+      "sha256": "a5507b6ff2cf85be21111b3ffd2d7755b65a3f7215b8539483111188813ce5ef",
+      "meta": true,
+      "guid": "9768c658caa8dd34597e210b352e137b",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_Reindeer.png",
+      "size": [
+        60,
+        75
+      ],
+      "sha256": "5d513ecc001b9af3f4a8bd3cd507e2bff7472d490bb67970d4e705bb09e63758",
+      "meta": true,
+      "guid": "0f4744b20a4619a499a93c012aa223ad",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_Snowflake.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "ef74cc6f6ccf4054f512bd6b3cbd433c288bce1c5b318bb27039cdde96634037",
+      "meta": true,
+      "guid": "336a5bdca5f44444f993d5f69d371831",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Icon_Snowman.png",
+      "size": [
+        59,
+        75
+      ],
+      "sha256": "053f7e5b91641dde537900af3ad0de37979d6f5ad2caef392aedeaad9fca158f",
+      "meta": true,
+      "guid": "1ff766365d26eb748947c732e564a59c",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Install.png",
+      "size": [
+        256,
+        114
+      ],
+      "sha256": "ba7c3236a0bdbd2c6a7037e2f3c518af868da2885ee5667e3f359b4a8e70f805",
+      "meta": true,
+      "guid": "50a3a45a0227732439c81da32a03c389",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/kuang.png",
+      "size": [
+        503,
+        512
+      ],
+      "sha256": "4402032868bfdcf8ca6e4c296a7ed1bbf570cb8ace037f3688100c0a0d3a8d53",
+      "meta": true,
+      "guid": "47d3ea5dcc0a3554ebce96dad5855c1d",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Logo.png",
+      "size": [
+        718,
+        471
+      ],
+      "sha256": "980d67c8a1b7b1f19d0f533e1c7561a9cb9879112d36f4322066516aaae5b702",
+      "meta": true,
+      "guid": "5f85522beefe68243a35fd96614df507",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M1.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "64cbee4afa8909e0b80d7df626077281a6446913270854edb3bde7f1334c051f",
+      "meta": true,
+      "guid": "7b4cba53084f430499f4f7aa0ab26d7b",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M2.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "e4d2e8dc7d5876122e00aae89974ef37db550d28c9d30b61076f9d35b6164f14",
+      "meta": true,
+      "guid": "0f6693a7a76fd574fa590208fe062e78",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M3.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "977f1ab19e855a61c00a3d8ac563142c4f70c3af5fc306c7431deae9ff258ce6",
+      "meta": true,
+      "guid": "1b14a9dc0586d5a4aa23c4812206497d",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M4.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "50de222689b489eeca06d0145ebfb0fe595f354c57e63ef50c04705e65d0057a",
+      "meta": true,
+      "guid": "eabe5bcf3e53c154db3e909df8dc2aa7",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M5.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "86cbeb1c828bffe2273975445bca29f7681a9dd153f7fc375cb30a1347e74274",
+      "meta": true,
+      "guid": "7c4f6eaca6d39db43b46af972010e4c4",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M6.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "85a786811478f96ad330c581fd810962be9a38aa29d4ff264c8aa84733404765",
+      "meta": true,
+      "guid": "a260469d4229c564cafa57d0634567e5",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M7.png",
+      "size": [
+        108,
+        108
+      ],
+      "sha256": "9797d613a7dc9b8b1ef6e3ee5a5fe9f411adfd397278925295885b488b641650",
+      "meta": true,
+      "guid": "4fd22742c3d1b0f4e8c6ee7477dbaca9",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/M8.png",
+      "size": [
+        120,
+        120
+      ],
+      "sha256": "443fae60ed2ea22a0fb2657d818c1cd0649557530a2c6f5e92fa3dcf2cf4b6d4",
+      "meta": true,
+      "guid": "e8e14f1d085c5f746a938c871d887905",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S1.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "3ce9a97d937c134e19ffa295001a317a48859927b5c33b6ae3981adfee8c74b8",
+      "meta": true,
+      "guid": "dbe7d92dc9526d94e99ce864652a61a9",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S2.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "6c61d77c66407ace295449a0b939df76f4ae3c6be53f89fb36f5c35ff8fee491",
+      "meta": true,
+      "guid": "7a431c4d86aee824a8e205c8c876fe56",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S3.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "649c00d607221f304dd69612d18ebc3ac0128b69f847c188bb2d3a69968d2ea5",
+      "meta": true,
+      "guid": "6978d9effd57de84f856bbada5191cdc",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S4.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "700d6effc81397cfee0492753e71d4e71b9554f8d8211a5763898a2e2d4c42d9",
+      "meta": true,
+      "guid": "7b81f2017b66ff44fbf6b540632811db",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S5.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "57076cc52efbbf0b8b03f4882034af5e8051c0ba1a83f17a3b9735f96b210196",
+      "meta": true,
+      "guid": "e75bf2e3b8d85d4459646e3bddee18ed",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S6.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "a71a7f87bb4aa91b7990535d5e699a611a49b9aa85c5e1dc2bb08c4f98d20a36",
+      "meta": true,
+      "guid": "9062feaa3cd2c804d8b0bb5f09865d21",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S7.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "596531414d7f8ae42d72da86917e8f1a2b994b7edbc64c9f3eede4bb2ba86f6b",
+      "meta": true,
+      "guid": "798e31e1b2ccbef42922b84dc8c95860",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/S8.png",
+      "size": [
+        90,
+        90
+      ],
+      "sha256": "5ce67e48877baeb13b5176b459ca370a0ee9024b085599edd55747dca4d8d72e",
+      "meta": true,
+      "guid": "1ed3b8515c965c247b39478be6be10ee",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    },
+    {
+      "path": "Assets/ChristmasBlockBlast/Art/Warehouse.png",
+      "size": [
+        256,
+        311
+      ],
+      "sha256": "c69a7ebe21cf667188eb148149c220bea696aed72a3092b9800f2ff49d4f6df7",
+      "meta": true,
+      "guid": "1293e706549338744a4f3e4b05bfbff1",
+      "spriteMode": "1",
+      "alphaIsTransparency": "1"
+    }
+  ],
+  "originalBytes": [
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/font/current.png",
+      "target": "Assets/ChristmasBlockBlast/Art/current.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/chu.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/chu.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/fail.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/fail.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/good.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/good.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/great.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/great.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/jingle-bells-loop.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/jingle-bells-loop.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/luo.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/luo.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/unbelievable.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/unbelievable.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xiaochu1.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xiaochu1.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xiaochu2.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xiaochu2.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xiaochu3.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xiaochu3.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xiaochu4.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xiaochu4.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xiaochu5.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xiaochu5.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xiaochu6.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xiaochu6.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/music/xuanguan.mp3",
+      "target": "Assets/ChristmasBlockBlast/Audio/xuanguan.mp3",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/spine/base/playgame_elimination.png",
+      "target": "Assets/ChristmasBlockBlast/Animations/playgame_elimination.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/spine/combo/gameplay_combo_054.png",
+      "target": "Assets/ChristmasBlockBlast/Animations/gameplay_combo_054.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/spine/text/gameplay_word_054.png",
+      "target": "Assets/ChristmasBlockBlast/Animations/gameplay_word_054.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/spine/unbelievable/gameplay_clear_unbelievable_054.png",
+      "target": "Assets/ChristmasBlockBlast/Animations/gameplay_clear_unbelievable_054.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/image/base/Atlas_base.png",
+      "target": "Assets/ChristmasBlockBlast/Art/Atlas_base.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/image/base/bg.png",
+      "target": "Assets/ChristmasBlockBlast/Art/bg.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/image/base/combo_fnt_material_4054.png",
+      "target": "Assets/ChristmasBlockBlast/Art/combo_fnt_material_4054.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/image/base/Frame_4.png",
+      "target": "Assets/ChristmasBlockBlast/Art/Frame_4.png",
+      "identical": true
+    },
+    {
+      "source": "deliverables/christmas-reference/URL_MAP/resources/image/base/Logo.png",
+      "target": "Assets/ChristmasBlockBlast/Art/Logo.png",
+      "identical": true
+    }
+  ],
+  "baselineFiles": [
+    {
+      "path": "Assets/Scenes/1004.unity",
+      "unchangedIgnoringLineEndings": true
+    },
+    {
+      "path": "Assets/Scenes/1014.unity",
+      "unchangedIgnoringLineEndings": true
+    },
+    {
+      "path": "luna.json",
+      "unchangedIgnoringLineEndings": true
+    },
+    {
+      "path": "Assets/Tests/Editor/ExternalPreviewConfigAdapterTests.cs",
+      "unchangedIgnoringLineEndings": true
+    }
+  ],
+  "export": "Not run: user prohibits HTML export. No Luna config edits; new catalog uses serialized references outside Resources."
+}

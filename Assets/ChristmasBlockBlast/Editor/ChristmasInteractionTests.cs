@@ -1,0 +1,103 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.TestTools;
+
+namespace ChristmasBlockBlast.Editor
+{
+    public sealed class ChristmasInteractionTests
+    {
+        private static void DragTo(GameUIController view, int slot, int x, int y, PieceData piece)
+        {
+            var target = view.Slots[slot].gameObject;
+            var pointer = new PointerEventData(EventSystem.current) { pointerId = -1, button = PointerEventData.InputButton.Left };
+            pointer.position = RectTransformUtility.WorldToScreenPoint(null, view.Slots[slot].TransformPoint(view.Slots[slot].rect.center));
+            ExecuteEvents.Execute(target, pointer, ExecuteEvents.pointerDownHandler);
+            ExecuteEvents.Execute(target, pointer, ExecuteEvents.beginDragHandler);
+            Vector3 drop = view.BoardRoot.TransformPoint(new Vector3(16 + x * 78.5f + piece.Width * 79 / 2f, -(15 + y * 78.5f + piece.Height * 79 / 2f + Mathf.Min(320, piece.Height * 79 * .5f))));
+            pointer.position = RectTransformUtility.WorldToScreenPoint(null, drop);
+            ExecuteEvents.Execute(target, pointer, ExecuteEvents.dragHandler);
+            ExecuteEvents.Execute(target, pointer, ExecuteEvents.endDragHandler);
+        }
+
+        [UnityTest] public IEnumerator PointerDragReturnsInvalidThenPlacesAndPreservesBoardAcrossLayouts()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");
+            yield return new EnterPlayMode();
+            yield return new WaitForSecondsRealtime(1);
+            var game = Object.FindObjectOfType<GameFlowController>(); var view = game.GetComponent<GameUIController>();
+            Assert.AreEqual(48, game.Board.EmptyCount);
+            var piece = game.Tray[1];
+            DragTo(view, 1, 0, 0, piece);
+            yield return new WaitForSecondsRealtime(.4f);
+            Assert.AreSame(piece, game.Tray[1]); Assert.AreEqual(48, game.Board.EmptyCount); Assert.IsFalse(view.Busy);
+            DragTo(view, 1, 4, 1, piece);
+            yield return new WaitForSecondsRealtime(.6f);
+            Assert.IsNull(game.Tray[1]); Assert.AreEqual(39, game.Board.EmptyCount); Assert.AreEqual(9, game.Board.Score);
+            var snapshot = (int[,])game.Board.Skins.Clone();
+            view.ApplyLayout(new Rect(0, 0, 1280, 720)); yield return null;
+            Assert.Greater(view.Slots[1].anchoredPosition.y, view.Slots[2].anchoredPosition.y);
+            CollectionAssert.AreEqual(snapshot, game.Board.Skins);
+            view.ApplyLayout(new Rect(0, 0, 720, 1280)); yield return null;
+            Assert.Less(view.Slots[1].anchoredPosition.x, view.Slots[2].anchoredPosition.x);
+            CollectionAssert.AreEqual(snapshot, game.Board.Skins);
+            yield return new ExitPlayMode();
+        }
+
+        [UnityTest] public IEnumerator PointerCrossClearCollectsOnceWinsAndRestartReadsInspectorCounts()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");
+            yield return new EnterPlayMode();
+            yield return new WaitForSecondsRealtime(1);
+            var game = Object.FindObjectOfType<GameFlowController>(); var view = game.GetComponent<GameUIController>();
+            var config = Object.Instantiate(game.Config); game.Config = config;
+            config.RandomTargetItems = false; config.FirstTargetItem = 0; config.SecondTargetItem = 1;
+            config.FirstTargetRequiredCount = config.SecondTargetRequiredCount = 1;
+            game.Restart(); yield return new WaitForSecondsRealtime(1);
+            game.Board.Reset();
+            for (int i = 1; i < 8; i++) { game.Board.Skins[i, 0] = 0; game.Board.Skins[0, i] = 1; }
+            game.Board.Items[1, 0] = 1;
+            var single = new PieceData(ShapeLibrary.Shapes["Single"], 0); single.Items[0] = 0;
+            game.Tray[0] = single;
+            DragTo(view, 0, 0, 0, single);
+            yield return new WaitForSecondsRealtime(4);
+            Assert.AreEqual(401, game.Board.Score); Assert.AreEqual(64, game.Board.EmptyCount);
+            CollectionAssert.AreEqual(new[] { 0, 0 }, game.Targets.Remaining);
+            Assert.IsTrue(game.Ended); Assert.IsTrue(game.Won);
+            Assert.IsTrue(view.Root.Find("GameOver").gameObject.activeSelf);
+            Assert.IsFalse(view.Root.Find("GameOver/Panel/FailureLogo").gameObject.activeSelf);
+            config.FirstTargetRequiredCount = 5; config.SecondTargetRequiredCount = 10;
+            var retry = view.Root.Find("GameOver/Panel/TryBtn/Bg").gameObject;
+            ExecuteEvents.Execute(retry, new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);
+            yield return new WaitForSecondsRealtime(1);
+            CollectionAssert.AreEqual(new[] { 5, 10 }, game.Targets.Remaining);
+            Assert.AreEqual(48, game.Board.EmptyCount); Assert.IsFalse(game.Ended);
+            Assert.IsFalse(view.Root.Find("GameOver").gameObject.activeSelf);
+            Object.Destroy(config);
+            yield return new ExitPlayMode();
+        }
+
+        [UnityTest] public IEnumerator NoMoveAfterPointerPlacementShowsFailureWithoutSuccessBrand()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");
+            yield return new EnterPlayMode(); yield return new WaitForSecondsRealtime(1);
+            var game = Object.FindObjectOfType<GameFlowController>(); var view = game.GetComponent<GameUIController>();
+            game.Board.Reset();
+            // A checkerboard has no full lines and only isolated empty cells.
+            for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++) if ((x + y) % 2 == 0) game.Board.Skins[x, y] = 0;
+            var single = new PieceData(ShapeLibrary.Shapes["Single"], 0);
+            game.Tray[0] = single;
+            game.Tray[1] = new PieceData(ShapeLibrary.Shapes["Square2"], 1);
+            game.Tray[2] = new PieceData(ShapeLibrary.Shapes["I4H"], 2);
+            DragTo(view, 0, 1, 0, single); yield return new WaitForSecondsRealtime(1);
+            Assert.IsTrue(game.Ended); Assert.IsFalse(game.Won);
+            Assert.IsTrue(view.Root.Find("GameOver").gameObject.activeSelf);
+            Assert.IsTrue(view.Root.Find("GameOver/Panel/FailureLogo").gameObject.activeSelf);
+            Assert.IsFalse(view.Root.Find("GameOver/Panel/SuccessLogo").gameObject.activeSelf);
+            yield return new ExitPlayMode();
+        }
+    }
+}

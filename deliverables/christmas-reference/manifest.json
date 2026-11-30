@@ -1,0 +1,202 @@
+[
+  {
+    "source": "URL_MAP/resources/font/current.png",
+    "bytes": 11355,
+    "sha256": "6a5aa7f43d206ca1055056da6ca18213c205530f4ce75490da16305f28836b79"
+  },
+  {
+    "source": "URL_MAP/resources/image/base/Atlas_base.png",
+    "bytes": 703896,
+    "sha256": "57bbaf4dbdf2a50e061526c00f15a001f645f3b3995cbfc09b958e894708e00b"
+  },
+  {
+    "source": "URL_MAP/resources/image/base/bg.png",
+    "bytes": 45082,
+    "sha256": "7ef22d464b395b522352b71414c2c52834dfa207ec5351c2b48e7c9ae24a4d15"
+  },
+  {
+    "source": "URL_MAP/resources/image/base/combo_fnt_material_4054.png",
+    "bytes": 52790,
+    "sha256": "e4cc939e47566daf42b17f1b182b47038cf29b768e0cd13e3b7dfe4275f78540"
+  },
+  {
+    "source": "URL_MAP/resources/image/base/Frame_4.png",
+    "bytes": 37458,
+    "sha256": "d1e2c0bbbca9d6f7dbed4947aad70f208685b85be98b5e522bff612faf76e656"
+  },
+  {
+    "source": "URL_MAP/resources/image/base/Logo.png",
+    "bytes": 28605,
+    "sha256": "980d67c8a1b7b1f19d0f533e1c7561a9cb9879112d36f4322066516aaae5b702"
+  },
+  {
+    "source": "URL_MAP/resources/music/chu.mp3",
+    "bytes": 5781,
+    "sha256": "333c11eacd29b5751c327ffbfa2d09f1bdf050bf4aaed856263ff9c832eac2e6"
+  },
+  {
+    "source": "URL_MAP/resources/music/fail.mp3",
+    "bytes": 33539,
+    "sha256": "e4f9e1be9b5d262997146b7c0c07a5fe250c93f228f59e04e9ec970faab36e27"
+  },
+  {
+    "source": "URL_MAP/resources/music/good.mp3",
+    "bytes": 11746,
+    "sha256": "9c52fb71e1133abeb3a5bae13c3435ee4ca8b63ffaf4efffd068011a6a8c506f"
+  },
+  {
+    "source": "URL_MAP/resources/music/great.mp3",
+    "bytes": 13627,
+    "sha256": "44660153a717c2751260f838c7018ab61facaa09b3b662ca8b3bde83d25c3f3e"
+  },
+  {
+    "source": "URL_MAP/resources/music/jingle-bells-loop.mp3",
+    "bytes": 116433,
+    "sha256": "2b8d2758dc0f18b340ad01445bc01a78e7698386d0f7daa6fe1536f9222acd28"
+  },
+  {
+    "source": "URL_MAP/resources/music/luo.mp3",
+    "bytes": 4054,
+    "sha256": "d23c7a114555ff2bfe45895e6fec68656be797323b4b89eac8bdea5729e8f8e5"
+  },
+  {
+    "source": "URL_MAP/resources/music/unbelievable.mp3",
+    "bytes": 16970,
+    "sha256": "3343de1a06f6d4929fc72bd4a379d638996817d5f9de65c9e3b78eb6b449488d"
+  },
+  {
+    "source": "URL_MAP/resources/music/xiaochu1.mp3",
+    "bytes": 20066,
+    "sha256": "02061de699e24567283bd8d44e7eaa3ec3a1ad567763e70bd1ede5afd155cabe"
+  },
+  {
+    "source": "URL_MAP/resources/music/xiaochu2.mp3",
+    "bytes": 20066,
+    "sha256": "158acf7c451ea174e41df1acbabbb9fb917dabc89d2d820c82611fa9b1dd289a"
+  },
+  {
+    "source": "URL_MAP/resources/music/xiaochu3.mp3",
+    "bytes": 24454,
+    "sha256": "6a1cf3259975ca622d2b9c53719f0dfe8b77af3266b921fb4c3cd9c760424f14"
+  },
+  {
+    "source": "URL_MAP/resources/music/xiaochu4.mp3",
+    "bytes": 20066,
+    "sha256": "087cf0a3222fa701ee800063690842373d6dae7108ef8d65c8ff5f248bab4866"
+  },
+  {
+    "source": "URL_MAP/resources/music/xiaochu5.mp3",
+    "bytes": 24455,
+    "sha256": "3c1c6b8a4ee47eb165915e4ab9304769d1b7e026d51a4b424b68c69c11d06088"
+  },
+  {
+    "source": "URL_MAP/resources/music/xiaochu6.mp3",
+    "bytes": 29072,
+    "sha256": "630b4f6a770058ced82d2272f46234c1b7b579daf3c51ed2164577668b7b294b"
+  },
+  {
+    "source": "URL_MAP/resources/music/xuanguan.mp3",
+    "bytes": 2925,
+    "sha256": "8d22979fbba849fbef1c204ed8a26e24bde86fa5c9421e0fb24cda6ec154d1d9"
+  },
+  {
+    "source": "URL_MAP/resources/spine/base/playgame_elimination.png",
+    "bytes": 254662,
+    "sha256": "92ed4a1eb950c0f38cb2a1bedb972f055110c7ed3cf53368a7b56551c85b5f7b"
+  },
+  {
+    "source": "URL_MAP/resources/spine/combo/gameplay_combo_054.png",
+    "bytes": 33296,
+    "sha256": "e2f41ec7a53ac646c03617fd2aeffbc467fe2c3ac2c430d47c0a630f643998f1"
+  },
+  {
+    "source": "URL_MAP/resources/spine/text/gameplay_word_054.png",
+    "bytes": 253717,
+    "sha256": "90bfbbab84f8eb2fc61f9b067ae0e5ffb0371fc7d5284ed7f15f52efe6f12738"
+  },
+  {
+    "source": "URL_MAP/resources/spine/unbelievable/gameplay_clear_unbelievable_054.png",
+    "bytes": 52834,
+    "sha256": "d004eae44002f1006ab94cb0f3543933f23ce002ce9de2bbce08fa800497a9d6"
+  },
+  {
+    "source": "BIN_DATA/resources/spine/combo/gameplay_combo_054.skel",
+    "bytes": 3001,
+    "sha256": "1229c45d447963e215b7812616779444d948132baa05f78b37260c21809b3e33"
+  },
+  {
+    "source": "BIN_DATA/resources/spine/text/gameplay_word_054.skel",
+    "bytes": 50600,
+    "sha256": "d8e4cca398d183802c0067f011c2fee5a586346b5665eb62b3dffed5fae1d519"
+  },
+  {
+    "source": "BIN_DATA/resources/spine/unbelievable/gameplay_clear_unbelievable_054.skel",
+    "bytes": 11264,
+    "sha256": "ab5cdb93adb8711bbb866869ff65e5e9d439c19f183a111af1b1190945e87d1a"
+  },
+  {
+    "source": "TEXT_DATA/fileconfig.json",
+    "bytes": 1727,
+    "sha256": "899f660d79e35436ea953059999bc240a1aa0473dace724400e4743cd6f2254b"
+  },
+  {
+    "source": "TEXT_DATA/resources/image/base/Atlas_base.atlas",
+    "bytes": 5445,
+    "sha256": "38f45f55a06b4b5980daf5874c7caff6f3f27065e52fcfb9f0c3cbcbc33e0beb"
+  },
+  {
+    "source": "TEXT_DATA/resources/prefab/game/BlockBlast.lh",
+    "bytes": 12457,
+    "sha256": "875d4899ae271314cfabf1a04dfaa80075557a6711179f1186a141bf32ad846c"
+  },
+  {
+    "source": "TEXT_DATA/resources/prefab/ui/UI_Base.lh",
+    "bytes": 1368,
+    "sha256": "b47c6be1abe19559965e63feba9568ea7b03d931b64fa128e5a364ccdda3cbe9"
+  },
+  {
+    "source": "TEXT_DATA/resources/shader/Dissolve.shader",
+    "bytes": 3536,
+    "sha256": "59af5f0dacb1ebf4610218e255b95c6ae4fadb5a53414e19243365767d83e6da"
+  },
+  {
+    "source": "TEXT_DATA/resources/shader/FlowLight.shader",
+    "bytes": 7180,
+    "sha256": "bedc36f57c0bddfe45b9c617035b54fb660a697d1ee53a765254803a2115b6fe"
+  },
+  {
+    "source": "TEXT_DATA/resources/shader/RippleDissolve.shader",
+    "bytes": 5149,
+    "sha256": "31a3f959eae40fa9789c4f80d985bff516b396d85b97ebe8901842c1f214d981"
+  },
+  {
+    "source": "TEXT_DATA/resources/spine/base/playgame_elimination.atlas",
+    "bytes": 3186,
+    "sha256": "d8bdcc22f347bf40876ac856e2b995aff55138fdd457e84ff15d6b9398161385"
+  },
+  {
+    "source": "TEXT_DATA/resources/spine/base/playgame_elimination.json",
+    "bytes": 169362,
+    "sha256": "aae7456256fa10fcc9704cfb93ff1b9180baba90d0a9514b55e5dea4dae84909"
+  },
+  {
+    "source": "TEXT_DATA/resources/spine/combo/gameplay_combo_054.atlas",
+    "bytes": 1107,
+    "sha256": "134e7b564f2431d5837ecfc84d11855d5e6d5d11f80db3a7aaf1e6fb55455a7c"
+  },
+  {
+    "source": "TEXT_DATA/resources/spine/text/gameplay_word_054.atlas",
+    "bytes": 3891,
+    "sha256": "85fd15b20bf3ee935a12c36776109c6a4c69723b7467dffd6059c24de6ed6357"
+  },
+  {
+    "source": "TEXT_DATA/resources/spine/unbelievable/gameplay_clear_unbelievable_054.atlas",
+    "bytes": 1048,
+    "sha256": "a1114c15f0ec8b43ed25258ce74355de08dabbb2b3477b2e8f82c77056b2f323"
+  },
+  {
+    "source": "TEXT_DATA/Scene.ls",
+    "bytes": 602,
+    "sha256": "869cd3ed709d690b10f431473576250cf0470f66ef22a05f4ec63fd3f7404c31"
+  }
+]
