@@ -1,0 +1,32 @@
+Ivy 试玩打点检查报告
+发现打点缺失或配置问题
+文件：index.html
+检查时间：2026-11-23T06:16:08.523Z
+SHA256：a109b952275d8c687d0c2e04762e87643b318b02aadb8702c7d27bea8283ad9d
+进度基准：未识别步
+
+静态检查：读取导出HTML及压缩代码，不运行试玩，不验证真实点击、SDK接收或平台报表。
+平台接收状态：未验证
+
+检查项：
+[pass] 游戏代码识别：已识别本项目游戏类；解压5段内容。
+[pass] 占位与运行脚本：应各有一份，占位脚本第一、运行脚本第二，早于游戏资源执行。
+[pass] 浏览器事件桥接：Emit、Evaluate和ExternalEval实现已保留。
+[fail] 进度基准与阈值：未识别可确定的进度总步数。
+[pass] 步数尾卡配置：无限步数：两处配置为0，且回调只在限制大于0时结束；进度统计仍以null步为基准。
+[warn] 其他自动跳转条件：1004.autoSkipStep=10；1004.AutoSkipStep=10
+[pass] CTA点击调用链：4处按钮绑定；OnCtaClicked先调用IvyCtaClicked，再调用AdSkip。
+
+事件：
+IvyLoading | HTML启动 | 函数存在 | 调用链存在 | 待网站端填写
+IvyLoaded | luna:build | 函数存在 | 调用链存在 | 待网站端填写
+IvyDisplayed | 首屏就绪且广告可见 | 函数存在 | 调用链存在 | 待网站端填写
+IvyChallengeStarted | 首次有效拾取 | 函数存在 | 调用链存在 | 待网站端填写
+IvyChallengeFailed | 真实玩法失败 | 函数存在 | 调用链存在 | 待网站端填写
+IvyChallengeRetry | 失败后重试 | 函数存在 | 按约定预留 | 当前无重试入口
+IvyChallengePass25 | 阈值缺失 | 函数存在 | 调用链缺失或未识别 | 待网站端填写
+IvyChallengePass50 | 阈值缺失 | 函数存在 | 调用链缺失或未识别 | 待网站端填写
+IvyChallengePass75 | 阈值缺失 | 函数存在 | 调用链缺失或未识别 | 待网站端填写
+IvyChallengeSolved | 真实玩法胜利 | 函数存在 | 调用链存在 | 待网站端填写
+IvyEndcardShown | 尾卡实际可见 | 函数存在 | 调用链存在 | 待网站端填写
+IvyCtaClicked | 用户点击下载入口，跳转前 | 函数存在 | 调用链存在 | 待网站端填写

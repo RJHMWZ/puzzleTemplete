@@ -1,0 +1,48 @@
+
+kuai_xiaochu5.png
+size: 192,284
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+cicle
+  rotate: false
+  xy: 2, 2
+  size: 84, 84
+  orig: 86, 86
+  offset: 1, 1
+  index: -1
+dot
+  rotate: false
+  xy: 75, 120
+  size: 46, 46
+  orig: 54, 54
+  offset: 4, 4
+  index: -1
+glow
+  rotate: false
+  xy: 88, 21
+  size: 97, 97
+  orig: 143, 143
+  offset: 23, 23
+  index: -1
+line
+  rotate: true
+  xy: 2, 88
+  size: 192, 71
+  orig: 192, 71
+  offset: 0, 0
+  index: -1
+line_glow
+  rotate: false
+  xy: 75, 168
+  size: 112, 112
+  orig: 130, 130
+  offset: 9, 9
+  index: -1
+star
+  rotate: false
+  xy: 123, 129
+  size: 37, 37
+  orig: 43, 43
+  offset: 3, 3
+  index: -1

@@ -1,0 +1,810 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e434d8b065c4b349b807b943e81b0d1, type: 3}
+  m_Name: ChallengeLevel
+  m_EditorClassIdentifier: 
+  LevelId: 1
+  LevelName: "\u6D4B\u8BD5"
+  SpecialMechanicJson: "{\r\n  \"version\": 1,\r\n  \"target\": {\r\n    \"mode\":
+    \"collect\",\r\n    \"values\": [\r\n      4,\r\n      1,\r\n      38,\r\n     
+    2,\r\n      1,\r\n      24,\r\n      2,\r\n      3,\r\n      16\r\n    ]\r\n 
+    },\r\n  \"board\": [\r\n    [\r\n      [\r\n        4,\r\n        1\r\n     
+    ],\r\n      [],\r\n      [],\r\n      [],\r\n      [],\r\n      [],\r\n     
+    [],\r\n      [\r\n        4,\r\n        1\r\n      ]\r\n    ],\r\n    [\r\n     
+    [\r\n        4,\r\n        1\r\n      ],\r\n      [],\r\n      [\r\n        2,\r\n       
+    1\r\n      ],\r\n      [\r\n        2,\r\n        1\r\n      ],\r\n      [\r\n       
+    2,\r\n        1\r\n      ],\r\n      [\r\n        2,\r\n        1\r\n      ],\r\n     
+    [],\r\n      [\r\n        4,\r\n        1\r\n      ]\r\n    ],\r\n    [\r\n     
+    [\r\n        4,\r\n        1\r\n      ],\r\n      [],\r\n      [\r\n        1,\r\n       
+    1\r\n      ],\r\n      [\r\n        1,\r\n        1\r\n      ],\r\n      [\r\n       
+    1,\r\n        1\r\n      ],\r\n      [\r\n        1,\r\n        1\r\n      ],\r\n     
+    [],\r\n      [\r\n        4,\r\n        1\r\n      ]\r\n    ],\r\n    [\r\n     
+    [\r\n        4,\r\n        1\r\n      ],\r\n      [],\r\n      [],\r\n      [],\r\n     
+    [],\r\n      [],\r\n      [],\r\n      [\r\n        4,\r\n        1\r\n     
+    ]\r\n    ],\r\n    [\r\n      [\r\n        4,\r\n        1\r\n      ],\r\n     
+    [],\r\n      [],\r\n      [],\r\n      [],\r\n      [],\r\n      [],\r\n     
+    [\r\n        4,\r\n        1\r\n      ]\r\n    ],\r\n    [\r\n      [\r\n       
+    4,\r\n        1\r\n      ],\r\n      [],\r\n      [\r\n        1,\r\n       
+    1\r\n      ],\r\n      [\r\n        1,\r\n        1\r\n      ],\r\n      [\r\n       
+    1,\r\n        1\r\n      ],\r\n      [\r\n        1,\r\n        1\r\n      ],\r\n     
+    [],\r\n      [\r\n        4,\r\n        1\r\n      ]\r\n    ],\r\n    [\r\n     
+    [\r\n        4,\r\n        1\r\n      ],\r\n      [],\r\n      [\r\n        2,\r\n       
+    3\r\n      ],\r\n      [\r\n        2,\r\n        3\r\n      ],\r\n      [\r\n       
+    2,\r\n        3\r\n      ],\r\n      [\r\n        2,\r\n        3\r\n      ],\r\n     
+    [],\r\n      [\r\n        4,\r\n        1\r\n      ]\r\n    ],\r\n    [\r\n     
+    [\r\n        4,\r\n        1\r\n      ],\r\n      [],\r\n      [],\r\n      [],\r\n     
+    [],\r\n      [],\r\n      [],\r\n      [\r\n        4,\r\n        1\r\n     
+    ]\r\n    ]\r\n  ],\r\n  \"stepCount\": 36,\r\n  \"curtains\": [],\r\n  \"blockQueue\":
+    []\r\n}"
+  EnableSpecialMechanics: 1
+  BlockTypeCollection: {fileID: 11400000, guid: 46b16fb8e1c27d740a996fa04b77c857, type: 2}
+  GridConfigs:
+  - SlotId: A
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: b1bfdbef8f43474b8dd4bde9fe2165d5, type: 2}
+    ScreenPosition: {x: 0, y: 1.5}
+    GridName: A_0
+    BackgroundSprite: {fileID: 21300000, guid: d0c6514a489a33246b7500dce53c51f9, type: 3}
+    BoardImageScale: {x: 1.035625, y: 1.035625}
+    InitialBlocks:
+    - Position: {x: 1, y: 7}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 6}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 5}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 5}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 6}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 6}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 7}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 7}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 7}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 7}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 6}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 6}
+      BlockTypeId: Red
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 3}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 3}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 5}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 4}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 3}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 5}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 4}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 3}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 7}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 6}
+      BlockTypeId: Yellow
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: B
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 66abc21033e8aa749ac81ad5ef0962f1, type: 2}
+    ScreenPosition: {x: -3, y: -4.5}
+    GridName: B_0
+    BackgroundSprite: {fileID: 0}
+    BoardImageScale: {x: 1, y: 1}
+    InitialBlocks: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: C
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 66abc21033e8aa749ac81ad5ef0962f1, type: 2}
+    ScreenPosition: {x: 0, y: -4.5}
+    GridName: C_0
+    BackgroundSprite: {fileID: 0}
+    BoardImageScale: {x: 1, y: 1}
+    InitialBlocks: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: D
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 66abc21033e8aa749ac81ad5ef0962f1, type: 2}
+    ScreenPosition: {x: 3, y: -4.5}
+    GridName: D_0
+    BackgroundSprite: {fileID: 0}
+    BoardImageScale: {x: 1, y: 1}
+    InitialBlocks: []
+    CellStates: []
+    OrientationLayouts: []
+  ShapeLibrary: {fileID: 11400000, guid: bbb9d9422a5c0c64796eb17996f8cce3, type: 2}
+  ShapeVariants:
+  - VariantId: Single_Random
+    DisplayName: 
+    TemplateId: Single
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: H2_Random
+    DisplayName: 
+    TemplateId: H2
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: V2_Random
+    DisplayName: 
+    TemplateId: V2
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: H3_Random
+    DisplayName: 
+    TemplateId: H3
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: V3_Random
+    DisplayName: 
+    TemplateId: V3
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: I_H_Random
+    DisplayName: 
+    TemplateId: I_H
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: I_V_Random
+    DisplayName: 
+    TemplateId: I_V
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: O_Random
+    DisplayName: 
+    TemplateId: O
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: T_0_Random
+    DisplayName: 
+    TemplateId: T_0
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: T_90_Random
+    DisplayName: 
+    TemplateId: T_90
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: T_180_Random
+    DisplayName: 
+    TemplateId: T_180
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: T_270_Random
+    DisplayName: 
+    TemplateId: T_270
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: L_0_Random
+    DisplayName: 
+    TemplateId: L_0
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: L_90_Random
+    DisplayName: 
+    TemplateId: L_90
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: L_180_Random
+    DisplayName: 
+    TemplateId: L_180
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: L_270_Random
+    DisplayName: 
+    TemplateId: L_270
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: J_0_Random
+    DisplayName: 
+    TemplateId: J_0
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: J_90_Random
+    DisplayName: 
+    TemplateId: J_90
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: J_180_Random
+    DisplayName: 
+    TemplateId: J_180
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: J_270_Random
+    DisplayName: 
+    TemplateId: J_270
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: S_H_Random
+    DisplayName: 
+    TemplateId: S_H
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: S_V_Random
+    DisplayName: 
+    TemplateId: S_V
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: Z_H_Random
+    DisplayName: 
+    TemplateId: Z_H
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: Z_V_Random
+    DisplayName: 
+    TemplateId: Z_V
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: SmallL_0_Random
+    DisplayName: 
+    TemplateId: SmallL_0
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: SmallL_90_Random
+    DisplayName: 
+    TemplateId: SmallL_90
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: SmallL_180_Random
+    DisplayName: 
+    TemplateId: SmallL_180
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: SmallL_270_Random
+    DisplayName: 
+    TemplateId: SmallL_270
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: 3x3_Random
+    DisplayName: 
+    TemplateId: 3x3
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: 2x3_Random
+    DisplayName: 
+    TemplateId: 2x3
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: Shape_31_Random
+    DisplayName: 
+    TemplateId: Shape_31
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  - VariantId: Shape_32_Random
+    DisplayName: 
+    TemplateId: Shape_32
+    ColorMode: 2
+    BlockTypeId: Red
+    RandomColorPool: []
+    SpecialBlocks:
+    - BlockTypeId: 2_1
+      Count: 20
+      Chance: 0.3
+    - BlockTypeId: 2_3
+      Count: 12
+      Chance: 0.3
+  Rounds:
+  - RoundNumber: 0
+    SpawnRules:
+    - VariantId: Single_Random
+      Weight: 1
+    - VariantId: H2_Random
+      Weight: 1
+    - VariantId: V2_Random
+      Weight: 1
+    - VariantId: H3_Random
+      Weight: 1
+    - VariantId: V3_Random
+      Weight: 1
+    - VariantId: I_H_Random
+      Weight: 1
+    - VariantId: I_V_Random
+      Weight: 1
+    - VariantId: O_Random
+      Weight: 1
+    - VariantId: T_0_Random
+      Weight: 1
+    - VariantId: T_90_Random
+      Weight: 1
+    - VariantId: T_180_Random
+      Weight: 1
+    - VariantId: T_270_Random
+      Weight: 1
+    - VariantId: L_0_Random
+      Weight: 1
+    - VariantId: L_90_Random
+      Weight: 1
+    - VariantId: L_180_Random
+      Weight: 1
+    - VariantId: L_270_Random
+      Weight: 1
+    - VariantId: J_0_Random
+      Weight: 1
+    - VariantId: J_90_Random
+      Weight: 1
+    - VariantId: J_180_Random
+      Weight: 1
+    - VariantId: J_270_Random
+      Weight: 1
+    - VariantId: S_H_Random
+      Weight: 1
+    - VariantId: S_V_Random
+      Weight: 1
+    - VariantId: Z_H_Random
+      Weight: 1
+    - VariantId: Z_V_Random
+      Weight: 1
+    - VariantId: SmallL_0_Random
+      Weight: 1
+    - VariantId: SmallL_90_Random
+      Weight: 1
+    - VariantId: SmallL_180_Random
+      Weight: 1
+    - VariantId: SmallL_270_Random
+      Weight: 1
+    - VariantId: 3x3_Random
+      Weight: 1
+    - VariantId: 2x3_Random
+      Weight: 1
+    - VariantId: Shape_31_Random
+      Weight: 1
+    - VariantId: Shape_32_Random
+      Weight: 1
+  EnableLayoutProgression: 1
+  ShapeFetchMode: 0
+  FillBatchFromRandomPool: 0
+  EnableGameOverCheck: 1
+  EnableStepLimit: 1
+  StepLimit: 36
+  EnableEarlyEndStepLimit: 1
+  EarlyEndStepLimit: 36
+  CollectionGoals:
+  - BlockTypeId: 4_1
+    RequiredCount: 38
+    CustomGoalIcon: {fileID: 0}
+    GoalIconSprite: {fileID: 21300000, guid: b915148175ddcc149b51ebb6f92621f7, type: 3}
+    FlyIconSprite: {fileID: 21300000, guid: b915148175ddcc149b51ebb6f92621f7, type: 3}
+  - BlockTypeId: 2_1
+    RequiredCount: 24
+    CustomGoalIcon: {fileID: 0}
+    GoalIconSprite: {fileID: 21300000, guid: 8cbb7e4b02443df42a06106a9f178699, type: 3}
+    FlyIconSprite: {fileID: 21300000, guid: 8cbb7e4b02443df42a06106a9f178699, type: 3}
+  - BlockTypeId: 2_3
+    RequiredCount: 16
+    CustomGoalIcon: {fileID: 0}
+    GoalIconSprite: {fileID: 21300000, guid: cbd19d60d4345d244919a023461a9a51, type: 3}
+    FlyIconSprite: {fileID: 21300000, guid: cbd19d60d4345d244919a023461a9a51, type: 3}
+  ThemeConfig: {fileID: 0}

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1e8c89734f0fd44bd79f0fe3ed4c30, type: 3}
+  m_Name: ChallengeComboConfig
+  m_EditorClassIdentifier: 
+  RuleType: 0
+  StrictContinuous: 0
+  BaseComboPrefab: {fileID: 0}
+  NumberPrefab: {fileID: 0}
+  DisplayDuration: 1
+  BaseComboElement:
+    Offset: {x: 0, y: 0}
+    Scale: {x: 1, y: 1, z: 1}
+  NumberElement:
+    Offset: {x: 1.5, y: -0.2}
+    Scale: {x: 1, y: 1, z: 1}
+  NumberSprites: []
+  LightEffects: []

@@ -1,0 +1,67 @@
+{
+  "sourceProject": "C:/workspace/unityProject/moreblockpuzzleeditor-release-v1/moreblockpuzzleeditor-release-v1",
+  "targetProject": "C:/workspace/puzzleTemplete/puzzleTemplete",
+  "sourcePath": "Assets/Resources/Image",
+  "targetPath": "Assets/Resources/Image",
+  "copiedFileCount": 232,
+  "copiedPngCount": 116,
+  "copiedMetaCount": 116,
+  "hashVerification": {
+    "algorithm": "SHA-256",
+    "mismatches": 0
+  },
+  "filenamePattern": "<type>-<variant>.png and matching .meta",
+  "targetLunaResourceExport": "luna.json unity.assets.export includes resources",
+  "runtimeSourceProject": "C:/workspace/unityProject/moreblockpuzzleclient-release-v1/moreblockpuzzleclient-release-v1",
+  "runtimeSourcePath": "Assets/Scripts/MechanicShared + Assets/Scripts/MechanicPreview",
+  "runtimeMigration": {
+    "mechanicScriptCount": 27,
+    "targetTemplatePrefabAdapter": "Assets/Scripts/MechanicPreview/MechanicSpineEffectAdapter.cs",
+    "adaptedPrefabCount": 4,
+    "adaptedPrefabs": [
+      "Assets/Effect prefabs/block/ice.prefab",
+      "Assets/Effect prefabs/block/rabbit.prefab",
+      "Assets/Effect prefabs/lineclear/lineclear.prefab",
+      "Assets/Effect prefabs/lineclear/lineclear2.prefab"
+    ],
+    "legacyPrefabScriptReplaced": "BlockPuzzle.Feedback.SpineEffectPlayer",
+    "clientMechanicTypeCodes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22],
+    "clientHasTargetBlockMechanicType": false,
+    "targetBlockAssetIsClientMechanicEvidence": false,
+    "resourceFilesCopiedWhenMissing": 2726,
+    "resourcesIvyFilesCopiedWhenMissing": 44,
+    "effectPrefabFilesCopiedWhenMissing": 53,
+    "effectDependencyTree": {
+      "sourcePath": "Assets/Effect/block",
+      "targetPath": "Assets/Effect",
+      "copiedFileCount": 245,
+      "copiedByteCount": 4961759,
+      "preservedMetaGuids": true,
+      "requiredSkeletonData": [
+        "956371f4d9e714e4aa59fdfc7a02c696",
+        "5d99bd836ecdf06448c3498c5bd68555",
+        "a74822e854e051f40aebdf83c845860e",
+        "f9d6bdba13a6f5f40a8d6e71622fbb80"
+      ]
+    },
+    "visualRegistryGuidCount": 107,
+    "visualRegistryMissingGuidCount": 0,
+    "legacyJsonEntryPoint": "SceneInitializer -> MechanicPreviewBridge -> MechanicJsonCodec -> MechanicValidator -> MechanicProjectAdapter"
+  },
+  "editorCoverage": {
+    "inspector": "Assets/Scripts/Editor/SpecialMechanicInspector.cs",
+    "samplePath": "Assets/Resources/MechanicLevels/all_special_elements.json",
+    "supportedTypeCodes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22],
+    "legacyMultiCellEncoding": "multi-cell base entities are stored once at the JSON-top anchor; remaining footprint cells are implicit",
+    "repeatedFootprintNormalization": "unambiguous repeated base pairs are collapsed during MechanicJsonCodec parsing; mixed overlay cells remain unchanged for validation"
+  },
+  "unresolvedReferences": [
+    {
+      "typeId": "AdSkipTrigger",
+      "sourcePath": "Assets/Resources/Journey/yuzhiti/adship.prefab",
+      "evidence": "Client-only ad-flow script has no target puzzleTemplate counterpart and is not referenced by the special-mechanic bridge or 1014 gameplay scene; left unresolved pending an explicit ad-flow requirement"
+    }
+  ],
+  "notImportedByThisStep": [],
+  "reason": "玩法运行时已从客户端项目按实际源码和资源引用迁移；Unity AssetDatabase、PlayMode 和 WebGL 仍需验收。"
+}

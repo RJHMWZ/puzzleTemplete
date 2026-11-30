@@ -1,0 +1,76 @@
+
+element_light.png
+size: 404,204
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+block_1
+  rotate: false
+  xy: 201, 114
+  size: 83, 85
+  orig: 83, 85
+  offset: 0, 0
+  index: -1
+block_2
+  rotate: true
+  xy: 201, 27
+  size: 85, 83
+  orig: 85, 83
+  offset: 0, 0
+  index: -1
+bulb
+  rotate: false
+  xy: 286, 120
+  size: 71, 79
+  orig: 77, 84
+  offset: 3, 2
+  index: -1
+cave
+  rotate: false
+  xy: 201, 7
+  size: 19, 18
+  orig: 19, 18
+  offset: 0, 0
+  index: -1
+diban_01
+  rotate: false
+  xy: 359, 157
+  size: 42, 42
+  orig: 42, 42
+  offset: 0, 0
+  index: -1
+diban_02
+  rotate: false
+  xy: 359, 113
+  size: 42, 42
+  orig: 42, 42
+  offset: 0, 0
+  index: -1
+diban_03
+  rotate: false
+  xy: 286, 15
+  size: 42, 42
+  orig: 42, 42
+  offset: 0, 0
+  index: -1
+diban_04
+  rotate: false
+  xy: 347, 69
+  size: 42, 42
+  orig: 42, 42
+  offset: 0, 0
+  index: -1
+glo_1024
+  rotate: false
+  xy: 286, 59
+  size: 59, 59
+  orig: 64, 64
+  offset: 3, 2
+  index: -1
+glow_1107
+  rotate: false
+  xy: 2, 2
+  size: 197, 197
+  orig: 256, 256
+  offset: 30, 30
+  index: -1

@@ -1,0 +1,286 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96eb3d0ef0afe2d44af3f1f123dac4ae, type: 3}
+  m_Name: ShapeLibrary
+  m_EditorClassIdentifier: 
+  Templates:
+  - TemplateId: Single
+    TemplateName: Single
+    Offsets:
+    - {x: 0, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: H2
+    TemplateName: H2
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: V2
+    TemplateName: V2
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: H3
+    TemplateName: H3
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: V3
+    TemplateName: V3
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: I_H
+    TemplateName: I_H
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 3, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: I_V
+    TemplateName: I_V
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 0, y: 3}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: O
+    TemplateName: O
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: T_0
+    TemplateName: T_0
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: T_90
+    TemplateName: T_90
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: T_180
+    TemplateName: T_180
+    Offsets:
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: T_270
+    TemplateName: T_270
+    Offsets:
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    - {x: 0, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: L_0
+    TemplateName: L_0
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: L_90
+    TemplateName: L_90
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: L_180
+    TemplateName: L_180
+    Offsets:
+    - {x: 0, y: 2}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: L_270
+    TemplateName: L_270
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 2, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: J_0
+    TemplateName: J_0
+    Offsets:
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    - {x: 0, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: J_90
+    TemplateName: J_90
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 2, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: J_180
+    TemplateName: J_180
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: J_270
+    TemplateName: J_270
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: S_H
+    TemplateName: S_H
+    Offsets:
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: S_V
+    TemplateName: S_V
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: Z_H
+    TemplateName: Z_H
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: Z_V
+    TemplateName: Z_V
+    Offsets:
+    - {x: 1, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    - {x: 0, y: 2}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: SmallL_0
+    TemplateName: SmallL_0
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: SmallL_90
+    TemplateName: SmallL_90
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: SmallL_180
+    TemplateName: SmallL_180
+    Offsets:
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: SmallL_270
+    TemplateName: SmallL_270
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: 3x3
+    TemplateName: "\u5F62\u72B6 29"
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 2}
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 2, y: 1}
+    - {x: 2, y: 2}
+    - {x: 1, y: 2}
+    - {x: 1, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: 2x3
+    TemplateName: "\u5F62\u72B6 30"
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 2}
+    - {x: 0, y: 1}
+    - {x: 1, y: 0}
+    - {x: 1, y: 1}
+    - {x: 1, y: 2}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: Shape_31
+    TemplateName: "\u5F62\u72B6 31"
+    Offsets:
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    - {x: 1, y: 3}
+    - {x: 1, y: 1}
+    Pivot: {x: 1, y: 1}
+  - TemplateId: Shape_32
+    TemplateName: "\u5F62\u72B6 32"
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 0, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    Pivot: {x: 0, y: 2}
+  - TemplateId: "3\xD72"
+    TemplateName: "\u5F62\u72B6 33"
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 2, y: 1}
+    - {x: 1, y: 1}
+    - {x: 0, y: 1}
+    Pivot: {x: 0, y: 0}
+  - TemplateId: Shape_34
+    TemplateName: "\u5F62\u72B6 34"
+    Offsets:
+    - {x: 0, y: 0}
+    - {x: 1, y: 0}
+    - {x: 2, y: 0}
+    - {x: 3, y: 0}
+    - {x: 4, y: 0}
+    Pivot: {x: 0, y: 0}

@@ -1,0 +1,111 @@
+
+element_rabbit.png
+size: 232,84
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+maoshen1
+  rotate: true
+  xy: 129, 24
+  size: 59, 32
+  orig: 61, 34
+  offset: 1, 1
+  index: -1
+maoyan
+  rotate: false
+  xy: 0, 20
+  size: 81, 25
+  orig: 83, 27
+  offset: 1, 1
+  index: -1
+maozi_bei
+  rotate: false
+  xy: 0, 47
+  size: 81, 36
+  orig: 83, 39
+  offset: 1, 2
+  index: -1
+tou
+  rotate: true
+  xy: 83, 29
+  size: 55, 45
+  orig: 55, 45
+  offset: 0, 0
+  index: -1
+tutui
+  rotate: true
+  xy: 182, 37
+  size: 46, 21
+  orig: 48, 23
+  offset: 1, 1
+  index: -1
+yinying
+  rotate: true
+  xy: 163, 26
+  size: 57, 17
+  orig: 61, 21
+  offset: 2, 2
+  index: -1
+youer
+  rotate: 180
+  xy: 83, 1
+  size: 29, 31
+  orig: 29, 31
+  offset: 0, 0
+  index: -1
+youer2
+  rotate: true
+  xy: 174, 5
+  size: 26, 33
+  orig: 26, 33
+  offset: 0, 0
+  index: -1
+youer2_yinying
+  rotate: false
+  xy: 0, 2
+  size: 23, 16
+  orig: 25, 20
+  offset: 1, 2
+  index: -1
+youshou
+  rotate: false
+  xy: 209, 2
+  size: 19, 18
+  orig: 19, 18
+  offset: 0, 0
+  index: -1
+zuoer2
+  rotate: false
+  xy: 205, 21
+  size: 25, 33
+  orig: 25, 33
+  offset: 0, 0
+  index: -1
+zuoer2_s
+  rotate: false
+  xy: 50, 1
+  size: 24, 17
+  orig: 24, 17
+  offset: 0, 0
+  index: -1
+zuoer2_x
+  rotate: false
+  xy: 112, 2
+  size: 25, 21
+  orig: 28, 21
+  offset: 3, 0
+  index: -1
+zuoer2_yinying
+  rotate: false
+  xy: 25, 2
+  size: 23, 16
+  orig: 25, 20
+  offset: 1, 2
+  index: -1
+zuoshou
+  rotate: false
+  xy: 139, 2
+  size: 19, 18
+  orig: 19, 18
+  offset: 0, 0
+  index: -1

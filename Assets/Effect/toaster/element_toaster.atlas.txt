@@ -1,0 +1,69 @@
+
+element_toaster.png
+size: 228,172
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+gaizi
+  rotate: false
+  xy: 151, 9
+  size: 57, 13
+  orig: 57, 13
+  offset: 0, 0
+  index: -1
+glow_1039
+  rotate: false
+  xy: 110, 67
+  size: 104, 104
+  orig: 128, 128
+  offset: 12, 12
+  index: -1
+huoguang
+  rotate: false
+  xy: 151, 23
+  size: 55, 11
+  orig: 57, 13
+  offset: 1, 1
+  index: -1
+huoxin
+  rotate: false
+  xy: 216, 164
+  size: 7, 7
+  orig: 11, 11
+  offset: 2, 2
+  index: -1
+mianbaoji1
+  rotate: false
+  xy: 151, 50
+  size: 77, 15
+  orig: 87, 61
+  offset: 5, 45
+  index: -1
+mianbaoji2
+  rotate: false
+  xy: 0, 0
+  size: 83, 65
+  orig: 87, 67
+  offset: 2, 1
+  index: -1
+target_toaster
+  rotate: false
+  xy: 0, 67
+  size: 108, 104
+  orig: 120, 120
+  offset: 9, 4
+  index: -1
+yanwu1
+  rotate: false
+  xy: 85, 10
+  size: 64, 55
+  orig: 75, 65
+  offset: 7, 2
+  index: -1
+yinying
+  rotate: false
+  xy: 151, 36
+  size: 57, 12
+  orig: 59, 14
+  offset: 1, 1
+  index: -1

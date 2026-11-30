@@ -1,0 +1,62 @@
+
+element_compass.png
+size: 192,96
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+compass
+  rotate: false
+  xy: 2, 11
+  size: 83, 83
+  orig: 85, 85
+  offset: 1, 1
+  index: -1
+compass_blue
+  rotate: true
+  xy: 87, 2
+  size: 29, 31
+  orig: 31, 33
+  offset: 1, 1
+  index: -1
+compass_blue2
+  rotate: false
+  xy: 120, 2
+  size: 31, 29
+  orig: 33, 31
+  offset: 1, 1
+  index: -1
+compass_red
+  rotate: true
+  xy: 153, 3
+  size: 28, 31
+  orig: 30, 33
+  offset: 1, 1
+  index: -1
+compass_red2
+  rotate: true
+  xy: 161, 63
+  size: 31, 28
+  orig: 33, 30
+  offset: 1, 1
+  index: -1
+compass_shadow
+  rotate: true
+  xy: 87, 33
+  size: 61, 35
+  orig: 63, 37
+  offset: 1, 1
+  index: -1
+compass_shadow2
+  rotate: false
+  xy: 124, 33
+  size: 35, 61
+  orig: 37, 63
+  offset: 1, 1
+  index: -1
+compass_yellow
+  rotate: false
+  xy: 161, 47
+  size: 13, 14
+  orig: 15, 16
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,226 @@
+{
+  "scope": "实际下载 HTML。真实鼠标操作和真实游戏/网站代码，使用本地 AppLovin SDK 测试接口，拦截全部外部请求。未验证生产平台收数。",
+  "original": {
+    "name": "1795412026551.html",
+    "sha256": "7bf6d19473e9d4889cb76a7ac230f2328f1a2e6a7815182508e335975863389a"
+  },
+  "exported": {
+    "name": "20317安卓_applovin_1795412026551.html",
+    "sha256": "969114d73abe25aeea6eb118bb3e537213c4adf586ce54997333569a74c553d1"
+  },
+  "payloadsCompared": 42,
+  "decodedPayloadsAllMatch": true,
+  "sceneButtonBindings": [
+    "OnCtaClicked",
+    "OnCtaClicked",
+    "OnCtaClicked",
+    "OnCtaClicked"
+  ],
+  "siteMaps": {
+    "IvyLoading": "LOADING",
+    "IvyLoaded": "LOADED",
+    "IvyDisplayed": "DISPLAYED",
+    "IvyChallengeStarted": "CHALLENGE_STARTED",
+    "IvyChallengeFailed": "CHALLENGE_FAILED",
+    "IvyChallengeRetry": "CHALLENGE_RETRY",
+    "IvyChallengePass25": "CHALLENGE_PASS_25",
+    "IvyChallengePass50": "CHALLENGE_PASS_50",
+    "IvyChallengePass75": "CHALLENGE_PASS_75",
+    "IvyChallengeSolved": "CHALLENGE_SOLVED",
+    "IvyEndcardShown": "ENDCARD_SHOWN",
+    "IvyCtaClicked": "CTA_CLICKED"
+  },
+  "checker": "原版 IvyAnalyticsChecker v1.2，未传预期步数",
+  "staticOriginal": {
+    "verdict": "fail",
+    "headline": "发现打点缺失或配置问题",
+    "failures": 3,
+    "activeEvents": 0,
+    "reservedEvents": 1,
+    "websiteImplemented": 0,
+    "platformVerified": false
+  },
+  "staticExported": {
+    "verdict": "fail",
+    "headline": "发现打点缺失或配置问题",
+    "failures": 3,
+    "activeEvents": 0,
+    "reservedEvents": 1,
+    "websiteImplemented": 11,
+    "platformVerified": false
+  },
+  "staticEventVerdicts": [
+    {
+      "event": "IvyLoading",
+      "call": "fail",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyLoaded",
+      "call": "fail",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyDisplayed",
+      "call": "fail",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyChallengeStarted",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyChallengeFailed",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyChallengeRetry",
+      "call": "reserved",
+      "website": "当前无重试入口"
+    },
+    {
+      "event": "IvyChallengePass25",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyChallengePass50",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyChallengePass75",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyChallengeSolved",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyEndcardShown",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    },
+    {
+      "event": "IvyCtaClicked",
+      "call": "unknown",
+      "website": "已检测上报调用，待平台验证"
+    }
+  ],
+  "runtimeConfig": {
+    "scene": "1004Level",
+    "progress": "关闭进度",
+    "firstStoreStep": 10,
+    "endcardStep": 0
+  },
+  "interactionTests": [
+    {
+      "action": "自动跳商店",
+      "successfulPlacements": 10,
+      "events": [
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "LOADING",
+          "step": null
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "LOADED",
+          "step": null
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "DISPLAYED",
+          "step": 0
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "CHALLENGE_STARTED",
+          "step": 0
+        },
+        {
+          "source": "Luna.Unity.Playable",
+          "name": "InstallFullGame",
+          "step": 10
+        }
+      ]
+    },
+    {
+      "action": "底部 PLAY NOW",
+      "successfulPlacements": 1,
+      "events": [
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "LOADING",
+          "step": null
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "LOADED",
+          "step": null
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "DISPLAYED",
+          "step": 0
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "CHALLENGE_STARTED",
+          "step": 0
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "CTA_CLICKED",
+          "step": 1
+        },
+        {
+          "source": "Luna.Unity.Playable",
+          "name": "InstallFullGame",
+          "step": 1
+        }
+      ]
+    },
+    {
+      "action": "右上角按钮",
+      "successfulPlacements": 1,
+      "events": [
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "LOADING",
+          "step": null
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "LOADED",
+          "step": null
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "DISPLAYED",
+          "step": 0
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "CHALLENGE_STARTED",
+          "step": 0
+        },
+        {
+          "source": "ALPlayableAnalytics.trackEvent",
+          "name": "CTA_CLICKED",
+          "step": 1
+        },
+        {
+          "source": "Luna.Unity.Playable",
+          "name": "InstallFullGame",
+          "step": 1
+        }
+      ]
+    }
+  ],
+  "coverage": "覆盖加载、展示、首次拾取、两处手动 CTA 与自动跳转。此配置未触发阶段进度、尾卡、胜负与重试。"
+}

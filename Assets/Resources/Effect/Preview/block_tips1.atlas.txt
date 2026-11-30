@@ -1,0 +1,55 @@
+
+block_tips1.png
+size: 668,228
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+gx_01
+  rotate: false
+  xy: 2, 2
+  size: 651, 105
+  orig: 655, 109
+  offset: 2, 2
+  index: -1
+gx_02
+  rotate: false
+  xy: 2, 109
+  size: 663, 117
+  orig: 665, 119
+  offset: 1, 1
+  index: -1
+lz
+  rotate: false
+  xy: 655, 61
+  size: 6, 6
+  orig: 6, 6
+  offset: 0, 0
+  index: -1
+lz_1
+  rotate: false
+  xy: 655, 99
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+lz_2
+  rotate: false
+  xy: 655, 89
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+lz_3
+  rotate: false
+  xy: 655, 79
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+lz_4
+  rotate: false
+  xy: 655, 69
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1

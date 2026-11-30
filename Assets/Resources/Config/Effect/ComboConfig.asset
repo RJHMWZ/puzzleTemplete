@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1e8c89734f0fd44bd79f0fe3ed4c30, type: 3}
+  m_Name: ComboConfig
+  m_EditorClassIdentifier: 
+  RuleType: 0
+  StrictContinuous: 0
+  BaseComboPrefab: {fileID: 9215701536381585577, guid: fc1b0e8b21704374d8eb9a4aee6afdac, type: 3}
+  NumberPrefab: {fileID: 6823427886143020829, guid: 42a85c32e5e9d264ab4cc681acbafaee, type: 3}
+  DisplayDuration: 1
+  BaseComboElement:
+    Offset: {x: 0, y: 0}
+    Scale: {x: 1, y: 1, z: 1}
+  NumberElement:
+    Offset: {x: 1.5, y: -0.2}
+    Scale: {x: 1, y: 1, z: 1}
+  NumberSprites:
+  - Number: 0
+    Sprite: {fileID: 684202282, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 1
+    Sprite: {fileID: -1000523319, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 2
+    Sprite: {fileID: 744372525, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 3
+    Sprite: {fileID: -2142747825, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 4
+    Sprite: {fileID: -1686744273, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 5
+    Sprite: {fileID: 928646408, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 6
+    Sprite: {fileID: 1495573291, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 7
+    Sprite: {fileID: 1701934204, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 8
+    Sprite: {fileID: -1569276006, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  - Number: 9
+    Sprite: {fileID: -341576837, guid: b5192952909e6ad448ad824ee9b30c83, type: 3}
+  LightEffects:
+  - MinComboCount: 5
+    TriggerPrefab: {fileID: 5517731328108339995, guid: e848be5f6414ec74b9acaa369c831f36, type: 3}
+    IdlePrefab: {fileID: 2199118515638631484, guid: f62d538b89fa20647944ef270c669b0e, type: 3}
+    Offset: {x: 0, y: 0}
+    Scale: {x: 0, y: 0, z: 0}

@@ -1,0 +1,83 @@
+
+element_ringbox.png
+size: 248,152
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+aixin
+  rotate: false
+  xy: 59, 6
+  size: 42, 37
+  orig: 42, 37
+  offset: 0, 0
+  index: -1
+aixin_wai
+  rotate: false
+  xy: 0, 11
+  size: 33, 24
+  orig: 33, 24
+  offset: 0, 0
+  index: -1
+dizuo
+  rotate: false
+  xy: 166, 48
+  size: 78, 46
+  orig: 80, 48
+  offset: 1, 1
+  index: -1
+gai-fankai
+  rotate: false
+  xy: 163, 96
+  size: 83, 55
+  orig: 83, 55
+  offset: 0, 0
+  index: -1
+gai-fankai1
+  rotate: false
+  xy: 81, 45
+  size: 83, 50
+  orig: 83, 50
+  offset: 0, 0
+  index: -1
+gai-fankai1up
+  rotate: false
+  xy: 158, 1
+  size: 81, 46
+  orig: 81, 46
+  offset: 0, 0
+  index: -1
+gai-fankai2
+  rotate: false
+  xy: 0, 90
+  size: 79, 61
+  orig: 81, 63
+  offset: 1, 1
+  index: -1
+jiezhi1
+  rotate: false
+  xy: 103, 6
+  size: 41, 37
+  orig: 43, 39
+  offset: 1, 1
+  index: -1
+jiezhi_shouji
+  rotate: true
+  xy: 81, 97
+  size: 54, 80
+  orig: 54, 80
+  offset: 0, 0
+  index: -1
+shine
+  rotate: true
+  xy: 0, 37
+  size: 51, 57
+  orig: 53, 59
+  offset: 1, 1
+  index: -1
+yingzi
+  rotate: true
+  xy: 59, 48
+  size: 40, 12
+  orig: 43, 15
+  offset: 2, 2
+  index: -1

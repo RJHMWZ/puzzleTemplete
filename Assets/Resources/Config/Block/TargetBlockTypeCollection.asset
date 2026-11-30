@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b8bf66ae2307664ba90855c762159ce, type: 3}
+  m_Name: TargetBlockTypeCollection
+  m_EditorClassIdentifier: 
+  BlockTypes:
+  - TypeId: Red
+    Color: {r: 1, g: 0.3, b: 0.3, a: 1}
+    Sprite: {fileID: 21300000, guid: d29e5510360845d4782c74c58f7443b3, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: Green
+    Color: {r: 0.3, g: 0.8, b: 0.3, a: 1}
+    Sprite: {fileID: 21300000, guid: 2b99587b053e2d94a974972531873c29, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: Blue
+    Color: {r: 0.3, g: 0.5, b: 1, a: 1}
+    Sprite: {fileID: 21300000, guid: 9a6387030f3ba1a48b2719f07ae5d947, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: Yellow
+    Color: {r: 1, g: 0.9, b: 0.3, a: 1}
+    Sprite: {fileID: 21300000, guid: 6719d6be8a05be445ab0914e97ff8585, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: Purple
+    Color: {r: 0.8, g: 0.4, b: 1, a: 1}
+    Sprite: {fileID: 21300000, guid: 9a1cccf196bd5504f82d263cf1825963, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: Pink
+    Color: {r: 1, g: 0, b: 0.7398772, a: 1}
+    Sprite: {fileID: 21300000, guid: bb179ad57ee36334c8792aad7dbd58cd, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: Orange
+    Color: {r: 0.9176471, g: 0.47058827, b: 0.14117648, a: 1}
+    Sprite: {fileID: 21300000, guid: ff46502d4320c3648a363d6b6f0135bf, type: 3}
+    BackgroundSprite: {fileID: 0}
+  - TypeId: TargetBlock_red
+    Color: {r: 1, g: 0.29803923, b: 0.29803923, a: 0.4745098}
+    Sprite: {fileID: 21300000, guid: d5799ba8bfe7aba4f8a47f5ecfba5f46, type: 3}
+    BackgroundSprite: {fileID: 21300000, guid: edc69971f291a1a42885484a75a83325, type: 3}
+  - TypeId: TargetBlock_green
+    Color: {r: 0.29803923, g: 0.8, b: 0.29803923, a: 0.30588236}
+    Sprite: {fileID: 21300000, guid: c22679de3a6570e4b9f3fdabbd6412aa, type: 3}
+    BackgroundSprite: {fileID: 21300000, guid: edc69971f291a1a42885484a75a83325, type: 3}

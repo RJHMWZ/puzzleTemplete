@@ -1,0 +1,770 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e434d8b065c4b349b807b943e81b0d1, type: 3}
+  m_Name: Level
+  m_EditorClassIdentifier: 
+  LevelId: 1
+  LevelName: "\u6D4B\u8BD5"
+  BlockTypeCollection: {fileID: 11400000, guid: 9c89da81bed53044f8bb23da610d9968, type: 2}
+  GridConfigs:
+  - SlotId: A
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: -2, y: 6.5}
+    GridName: A_0
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 2}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Pink
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Pink
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Pink
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: B
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 3, y: 6.5}
+    GridName: B_0
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: C
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: -2, y: 0}
+    GridName: C_0
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Blue
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Blue
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 2}
+      BlockTypeId: Blue
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: D
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 3, y: 0}
+    GridName: D_0
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: E
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: -2, y: -6.5}
+    GridName: E_0
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 1, y: 2}
+      BlockTypeId: Red
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Red
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Red
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Pink
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: F
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 3, y: -6.5}
+    GridName: F_0
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Red
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Red
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Red
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Pink
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Pink
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Pink
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Green
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: C
+    LayoutIndex: 1
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: C_1
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 1, y: 2}
+      BlockTypeId: Pink
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Pink
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Blue
+      GroupId: 4
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Blue
+      GroupId: 4
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Blue
+      GroupId: 4
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Purple
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Purple
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: E
+    LayoutIndex: 1
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: E_1
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 1, y: 2}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Red
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Pink
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Pink
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: A
+    LayoutIndex: 1
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: A_1
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 2}
+      BlockTypeId: Yellow
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Purple
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Red
+      GroupId: 3
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: B
+    LayoutIndex: 1
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: B_1
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Purple
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Purple
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: D
+    LayoutIndex: 1
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: D_1
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Yellow
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Yellow
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  - SlotId: F
+    LayoutIndex: 1
+    Config: {fileID: 11400000, guid: 563c023ff2089be4da643b682b530b75, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: F_1
+    BackgroundSprite: {fileID: 21300000, guid: 683bad9a3b4a85b489f427065122cb39, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 1}
+      BlockTypeId: Green
+      GroupId: 1
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Blue
+      GroupId: 2
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts: []
+  ShapeLibrary: {fileID: 11400000, guid: bbb9d9422a5c0c64796eb17996f8cce3, type: 2}
+  ShapeVariants:
+  - VariantId: Single_Green
+    DisplayName: 
+    TemplateId: Single
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: H2_Green
+    DisplayName: 
+    TemplateId: H2
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: V2_Green
+    DisplayName: 
+    TemplateId: V2
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: H3_Green
+    DisplayName: 
+    TemplateId: H3
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: V3_Green
+    DisplayName: 
+    TemplateId: V3
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: I_H_Green
+    DisplayName: 
+    TemplateId: I_H
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: I_V_Green
+    DisplayName: 
+    TemplateId: I_V
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: O_Green
+    DisplayName: 
+    TemplateId: O
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: T_0_Green
+    DisplayName: 
+    TemplateId: T_0
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: T_90_Green
+    DisplayName: 
+    TemplateId: T_90
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: T_180_Green
+    DisplayName: 
+    TemplateId: T_180
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: T_270_Green
+    DisplayName: 
+    TemplateId: T_270
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: L_0_Green
+    DisplayName: 
+    TemplateId: L_0
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: L_90_Green
+    DisplayName: 
+    TemplateId: L_90
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: L_180_Green
+    DisplayName: 
+    TemplateId: L_180
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: L_270_Green
+    DisplayName: 
+    TemplateId: L_270
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: J_0_Green
+    DisplayName: 
+    TemplateId: J_0
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: J_90_Green
+    DisplayName: 
+    TemplateId: J_90
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: J_180_Green
+    DisplayName: 
+    TemplateId: J_180
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: J_270_Green
+    DisplayName: 
+    TemplateId: J_270
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: S_H_Green
+    DisplayName: 
+    TemplateId: S_H
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: S_V_Green
+    DisplayName: 
+    TemplateId: S_V
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: Z_H_Green
+    DisplayName: 
+    TemplateId: Z_H
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: Z_V_Green
+    DisplayName: 
+    TemplateId: Z_V
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: SmallL_0_Green
+    DisplayName: 
+    TemplateId: SmallL_0
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: SmallL_90_Green
+    DisplayName: 
+    TemplateId: SmallL_90
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: SmallL_180_Green
+    DisplayName: 
+    TemplateId: SmallL_180
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: SmallL_270_Green
+    DisplayName: 
+    TemplateId: SmallL_270
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  - VariantId: 3x3_Green
+    DisplayName: 
+    TemplateId: 3x3
+    ColorMode: 1
+    BlockTypeId: Green
+    RandomColorPool: []
+    SpecialBlocks: []
+  Rounds:
+  - RoundNumber: 1
+    SpawnRules:
+    - VariantId: Single_Green
+      Weight: 1
+    - VariantId: Single_Green
+      Weight: 1
+    - VariantId: Single_Green
+      Weight: 1
+  - RoundNumber: 0
+    SpawnRules:
+    - VariantId: Single_Green
+      Weight: 1
+    - VariantId: H2_Green
+      Weight: 1
+    - VariantId: V2_Green
+      Weight: 1
+    - VariantId: H3_Green
+      Weight: 1
+    - VariantId: V3_Green
+      Weight: 1
+    - VariantId: I_H_Green
+      Weight: 1
+    - VariantId: I_V_Green
+      Weight: 1
+    - VariantId: O_Green
+      Weight: 1
+    - VariantId: T_0_Green
+      Weight: 1
+    - VariantId: T_90_Green
+      Weight: 1
+    - VariantId: T_180_Green
+      Weight: 1
+    - VariantId: T_270_Green
+      Weight: 1
+    - VariantId: L_0_Green
+      Weight: 1
+    - VariantId: L_90_Green
+      Weight: 1
+    - VariantId: L_180_Green
+      Weight: 1
+    - VariantId: L_270_Green
+      Weight: 1
+    - VariantId: J_0_Green
+      Weight: 1
+    - VariantId: J_90_Green
+      Weight: 1
+    - VariantId: J_180_Green
+      Weight: 1
+    - VariantId: J_270_Green
+      Weight: 1
+    - VariantId: S_H_Green
+      Weight: 1
+    - VariantId: S_V_Green
+      Weight: 1
+    - VariantId: Z_H_Green
+      Weight: 1
+    - VariantId: Z_V_Green
+      Weight: 1
+    - VariantId: SmallL_0_Green
+      Weight: 1
+    - VariantId: SmallL_90_Green
+      Weight: 1
+    - VariantId: SmallL_180_Green
+      Weight: 1
+    - VariantId: SmallL_270_Green
+      Weight: 1
+    - VariantId: 3x3_Green
+      Weight: 1
+  EnableLayoutProgression: 1
+  ShapeFetchMode: 1
+  FillBatchFromRandomPool: 0
+  EnableGameOverCheck: 0
+  CollectionGoals: []

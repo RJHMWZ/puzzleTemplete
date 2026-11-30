@@ -1,0 +1,41 @@
+
+element_magic.png
+size: 524,120
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+block
+  rotate: false
+  xy: 120, 7
+  size: 111, 111
+  orig: 119, 119
+  offset: 4, 4
+  index: -1
+block-all
+  rotate: false
+  xy: 437, 35
+  size: 83, 83
+  orig: 83, 83
+  offset: 0, 0
+  index: -1
+glow_1039
+  rotate: false
+  xy: 233, 14
+  size: 104, 104
+  orig: 128, 128
+  offset: 12, 12
+  index: -1
+glow_3008
+  rotate: false
+  xy: 2, 2
+  size: 116, 116
+  orig: 128, 128
+  offset: 6, 6
+  index: -1
+glow_7001
+  rotate: false
+  xy: 339, 22
+  size: 96, 96
+  orig: 128, 128
+  offset: 18, 13
+  index: -1

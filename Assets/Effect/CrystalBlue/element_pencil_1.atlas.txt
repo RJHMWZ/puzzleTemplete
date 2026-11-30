@@ -1,0 +1,118 @@
+
+element_pencil_1.png
+size: 192,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+mx_1
+  rotate: true
+  xy: 87, 30
+  size: 27, 38
+  orig: 28, 40
+  offset: 1, 1
+  index: -1
+mx_11
+  rotate: true
+  xy: 85, 2
+  size: 26, 35
+  orig: 26, 37
+  offset: 0, 1
+  index: -1
+mx_2
+  rotate: false
+  xy: 162, 70
+  size: 28, 26
+  orig: 29, 28
+  offset: 0, 1
+  index: -1
+mx_21
+  rotate: false
+  xy: 161, 24
+  size: 24, 19
+  orig: 27, 23
+  offset: 1, 2
+  index: -1
+mx_3
+  rotate: true
+  xy: 162, 45
+  size: 23, 24
+  orig: 24, 30
+  offset: 1, 4
+  index: -1
+mx_31
+  rotate: false
+  xy: 156, 4
+  size: 20, 18
+  orig: 21, 21
+  offset: 0, 1
+  index: -1
+mx_4
+  rotate: false
+  xy: 54, 16
+  size: 29, 39
+  orig: 31, 40
+  offset: 0, 1
+  index: -1
+mx_41
+  rotate: true
+  xy: 122, 2
+  size: 25, 32
+  orig: 27, 35
+  offset: 0, 3
+  index: -1
+mx_5
+  rotate: false
+  xy: 141, 98
+  size: 35, 30
+  orig: 36, 30
+  offset: 1, 0
+  index: -1
+mx_51
+  rotate: false
+  xy: 127, 29
+  size: 32, 30
+  orig: 34, 30
+  offset: 0, 0
+  index: -1
+mx_6
+  rotate: false
+  xy: 87, 59
+  size: 38, 38
+  orig: 39, 39
+  offset: 0, 1
+  index: -1
+mx_61
+  rotate: false
+  xy: 127, 61
+  size: 33, 35
+  orig: 35, 38
+  offset: 1, 1
+  index: -1
+saw
+  rotate: false
+  xy: 2, 5
+  size: 50, 50
+  orig: 50, 50
+  offset: 0, 0
+  index: -1
+sawmill_1
+  rotate: false
+  xy: 2, 57
+  size: 83, 83
+  orig: 83, 83
+  offset: 0, 0
+  index: -1
+sawmill_2
+  rotate: false
+  xy: 87, 99
+  size: 52, 29
+  orig: 52, 29
+  offset: 0, 0
+  index: -1
+yingyin
+  rotate: false
+  xy: 87, 130
+  size: 83, 10
+  orig: 83, 10
+  offset: 0, 0
+  index: -1

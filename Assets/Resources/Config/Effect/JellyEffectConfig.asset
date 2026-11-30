@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b73abe728503e44f92c216912573021, type: 3}
+  m_Name: JellyEffectConfig
+  m_EditorClassIdentifier: 
+  EnableOnPlace: 1
+  EnableOnInitialize: 1
+  ScaleUp: 1.2
+  ScaleUpDuration: 0.15
+  ScaleUpEase: 6
+  ScaleDown: 0.9
+  ScaleDownDuration: 0.1
+  ScaleDownEase: 5
+  ScaleBounce: 1.05
+  ScaleBounceDuration: 0.08
+  ScaleBounceEase: 6
+  ScaleFinal: 1
+  ScaleFinalDuration: 0.07
+  ScaleFinalEase: 7
+  DelayBetweenBlocks: 0.02
+  UseCustomInitializeAnimation: 1
+  InitializeStartScale: 0.3
+  InitializeScaleUp: 1.2
+  InitializeScaleUpDuration: 0.2
+  InitializeScaleUpEase: 27
+  InitializeScaleDown: 0.9
+  InitializeScaleDownDuration: 0.1
+  InitializeScaleDownEase: 5
+  InitializeScaleBounce: 1.05
+  InitializeScaleBounceDuration: 0.08
+  InitializeScaleBounceEase: 6
+  InitializeScaleFinal: 1
+  InitializeScaleFinalDuration: 0.07
+  InitializeScaleFinalEase: 7
+  InitializeStartDelay: 0
+  InitializeSyncAll: 1
+  InitializeDelayBetweenBlocks: 0.05

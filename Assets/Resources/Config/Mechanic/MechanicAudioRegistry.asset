@@ -1,0 +1,1052 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a5cc6891f6849dfae05bc9f15048df0, type: 3}
+  m_Name: MechanicAudioRegistry
+  m_EditorClassIdentifier: 
+  bindings:
+  - enabled: 1
+    type: 3
+    variant: -1
+    action: 4
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 344150b6649b22340899fda4672ad8f5, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 3
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 344150b6649b22340899fda4672ad8f5, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 4
+    variant: -1
+    action: 3
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 22e3e9d1af230174abc965ecf390e45e, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 4
+    variant: -1
+    action: 1
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: d413d36211c84924b82a9e6fd0b653f9, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 166073c74501a904ba73dda84e1f3f63, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 5
+    variant: -1
+    action: 4
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 363d9acac3fcf2940b47b61b38eaa2de, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 5
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 045a681d5a7d67440a975e6ccd399e56, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 5
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 20667b7db80767c44b48cf2e7e3f6d18, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 5
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 20667b7db80767c44b48cf2e7e3f6d18, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 6
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 0ac8ff45f96b989448d6d37db6276ef2, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 6
+    variant: -1
+    action: 4
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: f67aff72b5cc20341bf36de1005048dd, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 6
+    variant: 1
+    action: 5
+    fromHp: 1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 91bec203f6e74f7489afc1b0939242e9, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 6
+    variant: 1
+    action: 1
+    fromHp: 1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: e09fa8003c82cd8408d755da374c70ea, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 6
+    variant: 1
+    action: 2
+    fromHp: 1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: e09fa8003c82cd8408d755da374c70ea, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 7
+    variant: 1
+    action: 4
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 0127dd164f8c2e74fbd3b158a1c5a11c, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 7
+    variant: 1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: cd0c944644443b244ba828ca7218de2f, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 7
+    variant: 2
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: d60abbbae2bbe2d4c9a2ab815bca71f8, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 7
+    variant: 1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 6f76090ad24a3e94592379dc1788e152, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 7
+    variant: 2
+    action: 1
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: a19a2aafe5708f94b9ffb74e15d6a787, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 7
+    variant: 2
+    action: 4
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: d60abbbae2bbe2d4c9a2ab815bca71f8, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 8
+    variant: -1
+    action: 3
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 9b49f6c946b20e241bfbd2c26fbb0641, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 8
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 9b49f6c946b20e241bfbd2c26fbb0641, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.5
+      spatialBlend: 0
+  - enabled: 1
+    type: 8
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 50548383f1dc5d94c940f719e1f83673, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: e1bdf03d814ad714e951161a91af476c, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 8568c24aa31db0045a910f9946c9f9ca, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 2
+    action: 4
+    fromHp: 2
+    toHp: 1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 291dd664e0b01e54c9836490cda62898, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 2
+    action: 5
+    fromHp: 2
+    toHp: 1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 5b2e19d352d1f6a429200298e33735eb, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 3
+    action: 5
+    fromHp: 3
+    toHp: 2
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 2f74d074737113e43925b293bffc65d3, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 3
+    action: 4
+    fromHp: 3
+    toHp: 2
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: e79cf33412032b24ab4384e878e2ee20, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 4
+    action: 4
+    fromHp: 4
+    toHp: 3
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 91fcc35987af60044a6f25eca2d422f8, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 4
+    action: 5
+    fromHp: 4
+    toHp: 3
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 6bf5665b53b720e428f4b950b07757c0, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 5
+    action: 5
+    fromHp: 5
+    toHp: 4
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 477498b75fc787e478ce9e3d8d1270f5, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 9
+    variant: 5
+    action: 4
+    fromHp: 5
+    toHp: 4
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: f016e2dbbd082b34d83ff972534adf78, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 10
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: f35be3efd7305414c862f7b6fbea18ee, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 10
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: f35be3efd7305414c862f7b6fbea18ee, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 10
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 741a170f4eef6a8448b40b5e319b9ba0, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 10
+    variant: -1
+    action: 1
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 2fe7f7e71a7c46f4cbd4587f898c036d, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 10
+    variant: -1
+    action: 9
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 1
+      clips:
+      - {fileID: 8300000, guid: facc41f54eae2f14e9848d34a46533ad, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 11
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 3a5f8031dc5a3c84fb7dd7afe4e0c479, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 11
+    variant: 1
+    action: 4
+    fromHp: 1
+    toHp: 0
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: d8f242315a7315440832368ebc8350fc, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 11
+    variant: 2
+    action: 4
+    fromHp: 2
+    toHp: 1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 0abba0a4581beec4fb436858b7815153, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 11
+    variant: 3
+    action: 4
+    fromHp: 3
+    toHp: 2
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: d3328222bd46deb47a362e71b5b01cbc, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 11
+    variant: -1
+    action: 7
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 2128b0f431e249e45ade647108e55913, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 12
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 2170be16cf3526844aaae66442b5e95b, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 12
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 98e259a19fa79dc4da74737b62547e41, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 12
+    variant: -1
+    action: 7
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 98e259a19fa79dc4da74737b62547e41, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 14
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 9b119a99aea519a4da3fbffe93df3337, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 14
+    variant: -1
+    action: 10
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: bd2d00e00294f0a4da303c0ebb8e14c8, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 23
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName:
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName:
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 9b119a99aea519a4da3fbffe93df3337, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 23
+    variant: -1
+    action: 10
+    fromHp: -1
+    toHp: -1
+    animationName:
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName:
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: bd2d00e00294f0a4da303c0ebb8e14c8, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 21
+    variant: -1
+    action: 5
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: cb1df970c9321aa4293a6e46ded04bd0, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 21
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 71f4ff2250098fc46b65eebcb9e23c1b, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 21
+    variant: -1
+    action: 8
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 5d36f01ce19210b41b973476c07c7c83, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 21
+    variant: -1
+    action: 2
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 0e34b23389f8a8f4098e7b26550c5da6, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0
+  - enabled: 1
+    type: 21
+    variant: -1
+    action: 3
+    fromHp: -1
+    toHp: -1
+    animationName: 
+    cues:
+    - enabled: 1
+      trigger: 0
+      eventName: 
+      time: 0
+      loop: 0
+      clips:
+      - {fileID: 8300000, guid: 8069200cb2ed2ba49bbdcb315c6e5bd1, type: 3}
+      volume: 1
+      pitchRange: {x: 1, y: 1}
+      cooldown: 0.2
+      spatialBlend: 0

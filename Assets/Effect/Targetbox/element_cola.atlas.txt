@@ -1,0 +1,132 @@
+
+element_cola.png
+size: 1016,372
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bashou
+  rotate: false
+  xy: 960, 122
+  size: 22, 61
+  orig: 24, 63
+  offset: 1, 1
+  index: -1
+bashou_yinying
+  rotate: false
+  xy: 929, 115
+  size: 29, 68
+  orig: 34, 73
+  offset: 3, 3
+  index: -1
+bingxiang
+  rotate: false
+  xy: 550, 203
+  size: 166, 166
+  orig: 168, 168
+  offset: 1, 1
+  index: -1
+blq
+  rotate: false
+  xy: 479, 127
+  size: 65, 62
+  orig: 67, 64
+  offset: 1, 1
+  index: -1
+blq_yy
+  rotate: false
+  xy: 479, 106
+  size: 63, 19
+  orig: 67, 23
+  offset: 2, 2
+  index: -1
+kaimen_xulie10
+  rotate: true
+  xy: 216, 76
+  size: 113, 189
+  orig: 113, 189
+  offset: 0, 0
+  index: -1
+kaimen_xulie11
+  rotate: true
+  xy: 550, 78
+  size: 123, 187
+  orig: 123, 187
+  offset: 0, 0
+  index: -1
+kaimen_xulie2
+  rotate: false
+  xy: 225, 198
+  size: 166, 171
+  orig: 169, 174
+  offset: 1, 1
+  index: -1
+kaimen_xulie3
+  rotate: false
+  xy: 393, 191
+  size: 155, 178
+  orig: 158, 180
+  offset: 2, 1
+  index: -1
+kaimen_xulie4
+  rotate: false
+  xy: 886, 185
+  size: 127, 184
+  orig: 129, 187
+  offset: 1, 2
+  index: -1
+kaimen_xulie5
+  rotate: true
+  xy: 739, 76
+  size: 107, 188
+  orig: 109, 190
+  offset: 1, 1
+  index: -1
+kaimen_xulie6
+  rotate: true
+  xy: 599, 18
+  size: 56, 190
+  orig: 58, 192
+  offset: 1, 1
+  index: -1
+kaimen_xulie7
+  rotate: true
+  xy: 192, 10
+  size: 64, 190
+  orig: 66, 192
+  offset: 1, 1
+  index: -1
+kaimen_xulie8
+  rotate: true
+  xy: 407, 0
+  size: 76, 190
+  orig: 78, 192
+  offset: 1, 1
+  index: -1
+kaimen_xulie9
+  rotate: true
+  xy: 0, 54
+  size: 98, 190
+  orig: 98, 190
+  offset: 0, 0
+  index: -1
+lenqi
+  rotate: false
+  xy: 0, 154
+  size: 223, 215
+  orig: 223, 215
+  offset: 0, 0
+  index: -1
+men
+  rotate: false
+  xy: 718, 203
+  size: 166, 166
+  orig: 166, 166
+  offset: 0, 0
+  index: -1
+target_cola
+  rotate: false
+  xy: 407, 121
+  size: 70, 68
+  orig: 71, 68
+  offset: 1, 0
+  index: -1

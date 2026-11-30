@@ -1,0 +1,181 @@
+
+element_penguin.png
+size: 304,80
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm_l
+  rotate: true
+  xy: 209, 2
+  size: 15, 27
+  orig: 15, 27
+  offset: 0, 0
+  index: -1
+arm_r
+  rotate: true
+  xy: 181, 2
+  size: 14, 26
+  orig: 14, 26
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 54, 4
+  size: 61, 74
+  orig: 61, 75
+  offset: 0, 0
+  index: -1
+egg_1
+  rotate: true
+  xy: 2, 2
+  size: 76, 40
+  orig: 78, 42
+  offset: 1, 1
+  index: -1
+egg_2
+  rotate: true
+  xy: 44, 3
+  size: 75, 8
+  orig: 77, 10
+  offset: 1, 1
+  index: -1
+egg_shadows
+  rotate: true
+  xy: 117, 18
+  size: 60, 37
+  orig: 60, 37
+  offset: 0, 0
+  index: -1
+eye_l
+  rotate: false
+  xy: 284, 17
+  size: 9, 12
+  orig: 11, 14
+  offset: 1, 1
+  index: -1
+eye_r
+  rotate: false
+  xy: 284, 4
+  size: 9, 11
+  orig: 11, 13
+  offset: 1, 1
+  index: -1
+eyelid_l
+  rotate: false
+  xy: 240, 22
+  size: 22, 27
+  orig: 22, 27
+  offset: 0, 0
+  index: -1
+eyelid_r
+  rotate: false
+  xy: 252, 52
+  size: 22, 26
+  orig: 22, 26
+  offset: 0, 0
+  index: -1
+eyewhite_l
+  rotate: false
+  xy: 173, 48
+  size: 24, 30
+  orig: 26, 32
+  offset: 1, 1
+  index: -1
+eyewhite_r
+  rotate: false
+  xy: 199, 48
+  size: 24, 30
+  orig: 26, 32
+  offset: 1, 1
+  index: -1
+feet_l
+  rotate: true
+  xy: 213, 19
+  size: 27, 25
+  orig: 29, 27
+  offset: 1, 1
+  index: -1
+feet_l2
+  rotate: false
+  xy: 156, 18
+  size: 27, 26
+  orig: 27, 26
+  offset: 0, 0
+  index: -1
+feet_l_shadows
+  rotate: true
+  xy: 261, 3
+  size: 17, 21
+  orig: 17, 21
+  offset: 0, 0
+  index: -1
+feet_r
+  rotate: true
+  xy: 225, 51
+  size: 27, 25
+  orig: 29, 27
+  offset: 1, 1
+  index: -1
+feet_r2
+  rotate: true
+  xy: 185, 19
+  size: 27, 26
+  orig: 27, 26
+  offset: 0, 0
+  index: -1
+feet_r_shadows
+  rotate: false
+  xy: 275, 31
+  size: 16, 19
+  orig: 16, 19
+  offset: 0, 0
+  index: -1
+hair
+  rotate: true
+  xy: 276, 61
+  size: 17, 13
+  orig: 17, 13
+  offset: 0, 0
+  index: -1
+mouse_d
+  rotate: true
+  xy: 291, 62
+  size: 16, 11
+  orig: 18, 13
+  offset: 1, 1
+  index: -1
+mouse_d1
+  rotate: true
+  xy: 264, 27
+  size: 23, 9
+  orig: 23, 9
+  offset: 0, 0
+  index: -1
+mouse_d2
+  rotate: false
+  xy: 238, 4
+  size: 21, 13
+  orig: 21, 13
+  offset: 0, 0
+  index: -1
+mouse_shadows
+  rotate: false
+  xy: 151, 2
+  size: 28, 14
+  orig: 30, 16
+  offset: 1, 1
+  index: -1
+mouse_t1
+  rotate: true
+  xy: 156, 46
+  size: 32, 15
+  orig: 32, 15
+  offset: 0, 0
+  index: -1
+mouse_t2
+  rotate: false
+  xy: 117, 2
+  size: 32, 14
+  orig: 32, 14
+  offset: 0, 0
+  index: -1

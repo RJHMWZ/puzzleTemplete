@@ -1,0 +1,23 @@
+{
+  "version": 5,
+  "board": {
+    "rows": 3,
+    "cols": 3,
+    "blocks": [
+      {
+        "row": 0,
+        "col": 0,
+        "kind": "TargetBlock",
+        "colorIndex": 2,
+        "resourceId": "TargetBlock_red"
+      }
+    ]
+  },
+  "rounds": [],
+  "collectionGoals": [
+    {
+      "blockTypeId": "TargetBlock_red",
+      "requiredCount": 1
+    }
+  ]
+}

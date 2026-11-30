@@ -1,0 +1,572 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e434d8b065c4b349b807b943e81b0d1, type: 3}
+  m_Name: 1001Level
+  m_EditorClassIdentifier: 
+  LevelId: 1
+  LevelName: "\u6D4B\u8BD5"
+  BlockTypeCollection: {fileID: 11400000, guid: 9c89da81bed53044f8bb23da610d9968, type: 2}
+  GridConfigs:
+  - SlotId: A
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 17fc07aa1615f0a4eaa17e30f7c95c10, type: 2}
+    ScreenPosition: {x: 0, y: 0}
+    GridName: A_0
+    BackgroundSprite: {fileID: 21300000, guid: 1242e959f78588647b862ea064653763, type: 3}
+    InitialBlocks:
+    - Position: {x: 0, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 7}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 6}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 7}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 6}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 7}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 6}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 6}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 8}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 7}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 7}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 6}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 5}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 5}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 3, y: 3}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 5, y: 3}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 4}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 2}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 1}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 4, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 2}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 1}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 7, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 6, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 1}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 8, y: 2}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 2}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 1}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 2}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 1}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 0, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 1, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    - Position: {x: 2, y: 0}
+      BlockTypeId: Blue
+      GroupId: 0
+      UseRandomColor: 0
+      RandomColorPool: []
+    CellStates: []
+    OrientationLayouts:
+    - Orientation: 0
+      ScreenPosition: {x: -1, y: 0}
+      FitToArea: {x: 900, y: 900}
+      ScaleFactor: 1.2
+    - Orientation: 1
+      ScreenPosition: {x: 0, y: 0}
+      FitToArea: {x: 900, y: 900}
+      ScaleFactor: 1
+  - SlotId: B
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 66abc21033e8aa749ac81ad5ef0962f1, type: 2}
+    ScreenPosition: {x: -3, y: -6}
+    GridName: B_0
+    BackgroundSprite: {fileID: 0}
+    InitialBlocks: []
+    CellStates: []
+    OrientationLayouts:
+    - Orientation: 0
+      ScreenPosition: {x: -10, y: 5}
+      FitToArea: {x: 300, y: 300}
+      ScaleFactor: 1.5
+    - Orientation: 1
+      ScreenPosition: {x: -3, y: -6}
+      FitToArea: {x: 300, y: 300}
+      ScaleFactor: 1
+  - SlotId: C
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 66abc21033e8aa749ac81ad5ef0962f1, type: 2}
+    ScreenPosition: {x: 0, y: -6}
+    GridName: C_0
+    BackgroundSprite: {fileID: 0}
+    InitialBlocks: []
+    CellStates: []
+    OrientationLayouts:
+    - Orientation: 1
+      ScreenPosition: {x: 0, y: -6}
+      FitToArea: {x: 300, y: 300}
+      ScaleFactor: 1
+    - Orientation: 0
+      ScreenPosition: {x: -10, y: 0}
+      FitToArea: {x: 300, y: 300}
+      ScaleFactor: 1.5
+  - SlotId: D
+    LayoutIndex: 0
+    Config: {fileID: 11400000, guid: 66abc21033e8aa749ac81ad5ef0962f1, type: 2}
+    ScreenPosition: {x: 3, y: -6}
+    GridName: D_0
+    BackgroundSprite: {fileID: 0}
+    InitialBlocks: []
+    CellStates: []
+    OrientationLayouts:
+    - Orientation: 1
+      ScreenPosition: {x: 3, y: -6}
+      FitToArea: {x: 300, y: 300}
+      ScaleFactor: 1
+    - Orientation: 0
+      ScreenPosition: {x: -10, y: -5}
+      FitToArea: {x: 300, y: 300}
+      ScaleFactor: 1.5
+  ShapeLibrary: {fileID: 11400000, guid: bbb9d9422a5c0c64796eb17996f8cce3, type: 2}
+  ShapeVariants:
+  - VariantId: Single_Blue
+    DisplayName: 
+    TemplateId: Single
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: H2_Blue
+    DisplayName: 
+    TemplateId: H2
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: V2_Blue
+    DisplayName: 
+    TemplateId: V2
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: H3_Blue
+    DisplayName: 
+    TemplateId: H3
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: V3_Blue
+    DisplayName: 
+    TemplateId: V3
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: I_H_Blue
+    DisplayName: 
+    TemplateId: I_H
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: I_V_Blue
+    DisplayName: 
+    TemplateId: I_V
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: O_Blue
+    DisplayName: 
+    TemplateId: O
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: T_0_Blue
+    DisplayName: 
+    TemplateId: T_0
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: T_90_Blue
+    DisplayName: 
+    TemplateId: T_90
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: T_180_Blue
+    DisplayName: 
+    TemplateId: T_180
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: T_270_Blue
+    DisplayName: 
+    TemplateId: T_270
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: L_0_Blue
+    DisplayName: 
+    TemplateId: L_0
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: L_90_Blue
+    DisplayName: 
+    TemplateId: L_90
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: L_180_Blue
+    DisplayName: 
+    TemplateId: L_180
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: L_270_Blue
+    DisplayName: 
+    TemplateId: L_270
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: J_0_Blue
+    DisplayName: 
+    TemplateId: J_0
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: J_90_Blue
+    DisplayName: 
+    TemplateId: J_90
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: J_180_Blue
+    DisplayName: 
+    TemplateId: J_180
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: J_270_Blue
+    DisplayName: 
+    TemplateId: J_270
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: S_H_Blue
+    DisplayName: 
+    TemplateId: S_H
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: S_V_Blue
+    DisplayName: 
+    TemplateId: S_V
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: Z_H_Blue
+    DisplayName: 
+    TemplateId: Z_H
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: Z_V_Blue
+    DisplayName: 
+    TemplateId: Z_V
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: SmallL_0_Blue
+    DisplayName: 
+    TemplateId: SmallL_0
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: SmallL_90_Blue
+    DisplayName: 
+    TemplateId: SmallL_90
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: SmallL_180_Blue
+    DisplayName: 
+    TemplateId: SmallL_180
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: SmallL_270_Blue
+    DisplayName: 
+    TemplateId: SmallL_270
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: 3x3_Blue
+    DisplayName: 
+    TemplateId: 3x3
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: 2x3_Blue
+    DisplayName: 
+    TemplateId: 2x3
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  - VariantId: Shape_31_Blue
+    DisplayName: 
+    TemplateId: Shape_31
+    ColorMode: 1
+    BlockTypeId: Blue
+    RandomColorPool: []
+  Rounds:
+  - RoundNumber: 1
+    SpawnRules:
+    - VariantId: T_270_Blue
+      Weight: 1
+    - VariantId: Shape_31_Blue
+      Weight: 1
+    - VariantId: T_0_Blue
+      Weight: 1
+  - RoundNumber: 0
+    SpawnRules:
+    - VariantId: Single_Blue
+      Weight: 1
+    - VariantId: H2_Blue
+      Weight: 1
+    - VariantId: V2_Blue
+      Weight: 1
+    - VariantId: H3_Blue
+      Weight: 1
+    - VariantId: V3_Blue
+      Weight: 1
+    - VariantId: I_H_Blue
+      Weight: 1
+    - VariantId: I_V_Blue
+      Weight: 1
+    - VariantId: O_Blue
+      Weight: 1
+    - VariantId: T_0_Blue
+      Weight: 1
+    - VariantId: T_90_Blue
+      Weight: 1
+    - VariantId: T_180_Blue
+      Weight: 1
+    - VariantId: T_270_Blue
+      Weight: 1
+    - VariantId: L_0_Blue
+      Weight: 1
+    - VariantId: L_90_Blue
+      Weight: 1
+    - VariantId: L_180_Blue
+      Weight: 1
+    - VariantId: L_270_Blue
+      Weight: 1
+    - VariantId: J_0_Blue
+      Weight: 1
+    - VariantId: J_90_Blue
+      Weight: 1
+    - VariantId: J_180_Blue
+      Weight: 1
+    - VariantId: J_270_Blue
+      Weight: 1
+    - VariantId: S_H_Blue
+      Weight: 1
+    - VariantId: S_V_Blue
+      Weight: 1
+    - VariantId: Z_H_Blue
+      Weight: 1
+    - VariantId: Z_V_Blue
+      Weight: 1
+    - VariantId: SmallL_0_Blue
+      Weight: 1
+    - VariantId: SmallL_90_Blue
+      Weight: 1
+    - VariantId: SmallL_180_Blue
+      Weight: 1
+    - VariantId: SmallL_270_Blue
+      Weight: 1
+    - VariantId: 3x3_Blue
+      Weight: 1
+    - VariantId: 2x3_Blue
+      Weight: 1
+    - VariantId: Shape_31_Blue
+      Weight: 1
+  EnableLayoutProgression: 1
+  ShapeFetchMode: 1
+  FillBatchFromRandomPool: 0
+  EnableGameOverCheck: 1
+  CollectionGoals: []
