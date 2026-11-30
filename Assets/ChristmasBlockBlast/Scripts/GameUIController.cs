@@ -14,6 +14,8 @@ namespace ChristmasBlockBlast
         public RectTransform[] Slots { get; private set; }
         public Vector2 ViewportSize => Root ? ((RectTransform)Root.parent).rect.size : Vector2.zero;
         public bool Busy { get; private set; }
+        public ReferenceLayout CurrentLayout { get; private set; }
+        public bool RejectedSafeArea { get; private set; }
         private GameFlowController game;
         private ChristmasAssetCatalog art;
         private AudioController audioPlayer;
@@ -21,7 +23,8 @@ namespace ChristmasBlockBlast
         private RectTransform background, cat, warehouse, targets, tray, overlay, panel, hand, clock, chatbox, installRoot, installIcon, transients;
         private Image clockHand;
         private Text title, hint;
-        private RectTransform scoreRoot, bestRoot;
+        private RectTransform scoreRoot, scoreDigits, bestRoot, installLayer;
+        private float warehouseBaseScale = 1;
         private readonly Image[,] boardImages = new Image[8, 8], boardIcons = new Image[8, 8];
         private readonly Image[] targetImages = new Image[2];
         private readonly RectTransform[] targetCounts = new RectTransform[2];
@@ -41,6 +44,7 @@ namespace ChristmasBlockBlast
         private Font font;
         private float endPanelScale = 1;
         private SnowController snow;
+        private Vector2 layoutRootPosition;
         private static readonly Vector2 CellSize = new Vector2(79, 79);
 
         public void Initialize(GameFlowController controller)
@@ -82,17 +86,21 @@ namespace ChristmasBlockBlast
                 targetImages[i].preserveAspect = true;
                 targetCounts[i] = Box("Count", slot, new Vector2(0, 72), new Vector2(96, 28));
             }
-            scoreRoot = Box("Score", Root, new Vector2(240, 22), new Vector2(240, 65));
-            bestRoot = Box("HighestScore", Root, new Vector2(41, 25), new Vector2(200, 72));
-            Picture("Crown", bestRoot, "backgroundscore_highest3_material_3033", Vector2.zero, new Vector2(63, 49));
-            Label("Value", bestRoot, "30280000", new Vector2(65, 0), new Vector2(135, 52), 27, new Color(1, .86f, .22f));
-            var bubble = Rounded("Chatbox", Root, new Vector2(359, 21), new Vector2(191, 79), 13.5f, Color.white, 1.5f);
+            scoreRoot = Box("Score", Root, Vector2.zero, new Vector2(353, 453));
+            scoreDigits = Box("ScoreClip", scoreRoot, new Vector2(0, 268), new Vector2(353 / .8f, 91)); scoreDigits.localScale = Vector3.one * .8f;
+            bestRoot = Box("HighestScore", Root, Vector2.zero, new Vector2(287, 102));
+            Picture("Crown", bestRoot, "backgroundscore_highest3_material_3033", new Vector2(5, 16), new Vector2(90, 70));
+            Label("Value", bestRoot, "30280000", new Vector2(103, 14), new Vector2(173, 75), 60, new Color(1, .86f, .22f));
+            // Match the reference prefab's visibility, as explicitly confirmed by the user.
+            scoreRoot.gameObject.SetActive(false);
+            bestRoot.gameObject.SetActive(false);
+            var bubble = Rounded("Chatbox", Root, Vector2.zero, new Vector2(255, 106), 18, Color.white, 2);
             chatbox = bubble.rectTransform;
-            Label("Text", bubble.transform, "Let's collect\nChristmas items!", new Vector2(9, 9), new Vector2(173, 61), 20, new Color(.36f, .25f, .22f));
-            clock = Box("ComboTimer", Root, new Vector2(550, 130), new Vector2(100, 100));
-            Picture("Frame", clock, "Clock_Frame", Vector2.zero, new Vector2(100, 100));
-            Picture("Tick", clock, "Clock_Tick", Vector2.zero, new Vector2(100, 100));
-            clockHand = Picture("Hand", clock, "Clock_Hand", Vector2.zero, new Vector2(100, 100)); Center(clockHand.rectTransform);
+            Label("Text", bubble.transform, "Let's collect\nChristmas items!", new Vector2(12, 12), new Vector2(231, 82), 27, new Color(.36f, .25f, .22f));
+            clock = Box("ComboTimer", Root, Vector2.zero, new Vector2(234, 102));
+            Picture("Frame", clock, "Clock_Frame", new Vector2(27, -48), new Vector2(180, 180));
+            Picture("Tick", clock, "Clock_Tick", new Vector2(27, -36), new Vector2(180, 180));
+            clockHand = Picture("Hand", clock, "Clock_Hand", new Vector2(116, 54), new Vector2(180, 180)); clockHand.rectTransform.pivot = new Vector2(.55f, 1 - .49444444f);
             tray = Box("Tray", Root, new Vector2(30, 950), new Vector2(660, 200));
             Slots = new RectTransform[3];
             for (int i = 0; i < 3; i++)
@@ -105,12 +113,15 @@ namespace ChristmasBlockBlast
             installRoot = install.rectTransform;
             Label("Label", install.transform, "Install", new Vector2(26, 33), new Vector2(110, 34), 29, new Color(1, .98f, .6f));
             installIcon = Picture("Icon_BlockBlast", Root, "Icon_BlockBlast", new Vector2(435, 1176), new Vector2(100, 100)).rectTransform;
+            installLayer = Box("InstallOverlay", Root, Vector2.zero, new Vector2(720, 1280));
+            installIcon.SetParent(installLayer, false); installRoot.SetParent(installLayer, false);
             transients = Box("TransientEffects", Root, Vector2.zero, Vector2.zero);
             hand = Picture("GuideHand", Root, "GuideHand", new Vector2(350, 950), new Vector2(114, 163)).rectTransform;
             BuildEndPanel();
             snow = gameObject.AddComponent<SnowController>(); snow.Initialize(Root, art.Sprite("Icon_Snowflake"));
             var layout = gameObject.AddComponent<ResponsiveLayoutController>(); layout.View = this;
             if (!FindObjectOfType<EventSystem>()) new GameObject("ChristmasEventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            Canvas.ForceUpdateCanvases();
             ApplyLayout(Screen.safeArea, true);
         }
         public static RectTransform Box(string name, Transform parent, Vector2 position, Vector2 size)
@@ -167,45 +178,63 @@ namespace ChristmasBlockBlast
         public void ApplyLayout(Rect safeArea, bool mapScreenToCanvas = false)
         {
             if (!Root) return;
-            Vector2 viewport = mapScreenToCanvas ? ViewportSize : new Vector2(Screen.width, Screen.height);
-            if (mapScreenToCanvas && Screen.width > 0 && Screen.height > 0)
+            Vector2 viewport = ViewportSize;
+            if (viewport.x <= 0 || viewport.y <= 0) return;
+            if (mapScreenToCanvas)
             {
-                // Device Simulator can expose simulated Screen dimensions while a second
-                // Game view renders into another viewport. Keep Canvas coordinates consistent.
-                safeArea = new Rect(safeArea.x * viewport.x / Screen.width, safeArea.y * viewport.y / Screen.height,
-                    safeArea.width * viewport.x / Screen.width, safeArea.height * viewport.y / Screen.height);
+                var canvas = Root.GetComponentInParent<Canvas>();
+                var screen = new Vector2(Screen.width, Screen.height);
+                RejectedSafeArea = !ReferenceLayout.ValidSafeArea(screen, canvas.pixelRect, safeArea);
+                safeArea = ReferenceLayout.CanvasSafeArea(viewport, canvas.pixelRect, screen, safeArea);
             }
             CancelDrag();
-            landscape = safeArea.width >= safeArea.height;
-            Vector2 design = landscape ? new Vector2(1451, 820) : new Vector2(720, 1280);
-            Root.sizeDelta = design; Root.localScale = Vector3.one * Mathf.Min(safeArea.width / design.x, safeArea.height / design.y);
-            Root.anchoredPosition = safeArea.center - viewport * .5f;
-            SetRect(BoardRoot, landscape ? new Vector2(473, 80) : new Vector2(30, 230), new Vector2(660, 660));
-            SetRect(tray, landscape ? new Vector2(1213, 80) : new Vector2(30, 950), landscape ? new Vector2(198, 660) : new Vector2(660, 200));
-            SetRect(targets, landscape ? new Vector2(70, 80) : new Vector2(262, 108), targets.sizeDelta);
-            SetRect(warehouse, landscape ? new Vector2(85, 585) : new Vector2(9, 15), new Vector2(244, 296) * (landscape ? .7f : 1));
-            SetRect(cat, landscape ? new Vector2(75, 300) : new Vector2(493, 45), new Vector2(200, 256) * (landscape ? .82f : 1));
-            SetRect(scoreRoot, landscape ? new Vector2(50, 510) : new Vector2(250, 21), landscape ? new Vector2(240, 65) : new Vector2(100, 65));
-            SetRect(bestRoot, landscape ? new Vector2(70, 180) : new Vector2(41, 25), bestRoot.sizeDelta);
-            SetRect(clock, landscape ? new Vector2(250, 380) : new Vector2(550, 130), clock.sizeDelta);
-            SetRect(chatbox, landscape ? new Vector2(65, 225) : new Vector2(359, 21), chatbox.sizeDelta);
-            SetRect(installRoot, landscape ? new Vector2(design.x - 190, design.y - 85) : new Vector2(528, 1190), installRoot.sizeDelta);
-            SetRect(installIcon, landscape ? new Vector2(design.x - 283, design.y - 105) : new Vector2(435, 1176), installIcon.sizeDelta);
-            cat.localScale = new Vector3(landscape ? -1 : 1, 1, 1);
-            if (landscape) cat.anchoredPosition += new Vector2(cat.rect.width, 0);
-            for (int i = 0; i < 3; i++) SetRect(Slots[i], landscape ? new Vector2(0, i * 220) : new Vector2(i * 220, 0), landscape ? new Vector2(198, 220) : new Vector2(220, 200));
-            SetRect(overlay, Vector2.zero, design);
-            endPanelScale = Mathf.Min(1, design.x / 720, design.y / 1280);
-            panel.localScale = Vector3.one * endPanelScale;
-            panel.anchoredPosition = new Vector2(design.x / 2 - 290 * endPanelScale, -(design.y / 2 - 270 * endPanelScale));
-            // Decorations retain their source proportions in the wider viewport.
-            background.sizeDelta = design;
-            foreach (RectTransform child in background) if (child.name == "Bg" || child.name == "BgMask") child.sizeDelta = design;
-            var frame2 = background.Find("Frame_2") as RectTransform; frame2.anchoredPosition = new Vector2(design.x - 410, 0);
-            var frame3 = background.Find("Frame_3") as RectTransform; frame3.anchoredPosition = new Vector2(0, -(design.y - 323));
-            var frame4 = background.Find("Frame_4") as RectTransform; frame4.anchoredPosition = new Vector2(design.x - 414, -(design.y - 1036));
+            var layout = new ReferenceLayout(safeArea.size); CurrentLayout = layout; landscape = layout.Landscape;
+            Root.sizeDelta = layout.RootSize;
+            Root.localScale = Vector3.one * layout.TotalScale;
+            layoutRootPosition = safeArea.center - viewport * .5f;
+            Root.anchoredPosition = layoutRootPosition;
+            Vector2 parent = layout.RootSize;
+            ReferenceLayout.CenterNode(BoardRoot, parent, new Vector2(660, 660), Vector2.one, Vector2.zero,
+                new Vector2(0, landscape ? 0 : -80));
+            ReferenceLayout.CenterNode(tray, parent, landscape ? new Vector2(198, 660) : new Vector2(660, 200),
+                Vector2.one, Vector2.zero, landscape ? new Vector2(ReferenceLayout.TrayCenter, 0) : new Vector2(0, 410));
+            float left = ReferenceLayout.LeftCenter;
+            ReferenceLayout.CenterNode(targets, parent, new Vector2(223, 108), Vector2.one, Vector2.zero,
+                landscape ? new Vector2(left, Mathf.Max(layout.HighestCenterY, -330 + 54)) : new Vector2(13, -478));
+            warehouseBaseScale = landscape ? .7f : 1;
+            ReferenceLayout.CenterNode(warehouse, parent, new Vector2(244, 296), Vector2.one * warehouseBaseScale,
+                new Vector2(.49204573f, .73917609f), landscape ? new Vector2(left, layout.WarehouseCenterY) : new Vector2(-229, -477));
+            ReferenceLayout.CenterNode(cat, parent, new Vector2(200, 256), new Vector2(landscape ? -1 : 1, 1),
+                new Vector2(.58508178f, .73359471f), landscape ? new Vector2(left, layout.TimerCenterY) : new Vector2(233, -467));
+            ReferenceLayout.CenterNode(scoreRoot, parent, new Vector2(353, 453), Vector2.one * .77f,
+                new Vector2(.50141643f, ReferenceLayout.ScoreAnchorY), landscape ? new Vector2(left, layout.ScoreCenterY) : new Vector2(0, -544));
+            ReferenceLayout.CenterNode(bestRoot, parent, new Vector2(287, 102), Vector2.one * (landscape ? 1 : .7f),
+                Vector2.zero, landscape ? new Vector2(left, layout.HighestCenterY) : new Vector2(-219, -579));
+            ReferenceLayout.CenterNode(clock, parent, new Vector2(234, 102), Vector2.one * .5f,
+                new Vector2(.5f, .5f), landscape ? new Vector2(left, layout.TimerCenterY) : new Vector2(249, -465));
+            ReferenceLayout.CenterNode(chatbox, parent, new Vector2(255, 106), Vector2.one * .75f,
+                Vector2.zero, landscape ? new Vector2(left + 90, layout.TimerCenterY - 132) : new Vector2(95, -579));
+            for (int i = 0; i < 3; i++) SetRect(Slots[i], landscape ? new Vector2(0, i * 220) : new Vector2(i * 220, 0),
+                landscape ? new Vector2(198, 220) : new Vector2(220, 200));
+            // UI_Base and the end card are stage overlays; undo only the gameplay group's scale.
+            installLayer.localScale = overlay.localScale = Vector3.one / layout.GameplayScale;
+            SetRect(installLayer, Vector2.zero, layout.StageSize); SetRect(overlay, Vector2.zero, layout.StageSize);
+            Vector2 installOrigin = layout.StageSize - new Vector2(356, 135) * .8f;
+            SetRect(installIcon, installOrigin + new Vector2(0, 4), new Vector2(100, 100));
+            SetRect(installRoot, installOrigin + new Vector2((236 - 112.5f) * .8f, (57 - 50) * .8f), new Vector2(180, 80));
+            endPanelScale = 1; panel.localScale = Vector3.one;
+            panel.anchoredPosition = new Vector2(layout.StageSize.x / 2 - 290, -(layout.StageSize.y / 2 - 270));
+            // Extend the original background through safe-area insets, keeping all artwork proportions.
+            Vector2 backdropOffset = new Vector2(-safeArea.x / layout.TotalScale - 4,
+                -(viewport.y - safeArea.yMax) / layout.TotalScale - 8);
+            Vector2 backdropSize = viewport / layout.TotalScale + new Vector2(8, 16);
+            SetRect(background, backdropOffset, backdropSize);
+            foreach (RectTransform child in background) if (child.name == "Bg" || child.name == "BgMask") child.sizeDelta = backdropSize;
+            var frame2 = background.Find("Frame_2") as RectTransform; frame2.anchoredPosition = new Vector2(backdropSize.x - 410, 0);
+            var frame3 = background.Find("Frame_3") as RectTransform; frame3.anchoredPosition = new Vector2(0, -(backdropSize.y - 323));
+            var frame4 = background.Find("Frame_4") as RectTransform; frame4.anchoredPosition = new Vector2(backdropSize.x - 414, -(backdropSize.y - 1036));
             if (game.Tray != null) RenderTray();
-            if (game.Board != null) Number(scoreRoot, displayScore, 65);
+            if (game.Board != null) Number(scoreDigits, displayScore, 85);
         }
         private static void SetRect(RectTransform rect, Vector2 pos, Vector2 size) { rect.anchoredPosition = new Vector2(pos.x, -pos.y); rect.sizeDelta = size; }
         public void ResetView()
@@ -221,8 +250,8 @@ namespace ChristmasBlockBlast
             guideOutline.gameObject.SetActive(false);
             for (int i = transients.childCount - 1; i >= 0; i--) Destroy(transients.GetChild(i).gameObject);
             for (int i = 0; i < 2; i++) { displayedRemaining[i] = game.Targets.Remaining[i]; targetImages[i].transform.localScale = Vector3.one; targetImages[i].transform.parent.gameObject.SetActive(true); }
-            warehouse.localScale = Vector3.one;
-            overlay.gameObject.SetActive(false); RenderBoard(); RenderTray(); RenderTargets(); Number(scoreRoot, 0, 65);
+            warehouse.localScale = Vector3.one * warehouseBaseScale;
+            overlay.gameObject.SetActive(false); RenderBoard(); RenderTray(); RenderTargets(); Number(scoreDigits, 0, 85);
             StartCoroutine(Opening());
         }
         private void RenderBoard()
@@ -256,7 +285,7 @@ namespace ChristmasBlockBlast
             {
                 var root = Slots[slot]; for (int i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject);
                 root.gameObject.SetActive(true); var piece = game.Tray[slot]; if (piece == null) continue;
-                float scale = .6f * Mathf.Min(1, (root.rect.width - 20) / (piece.Width * 79 * .6f), (root.rect.height - 20) / (piece.Height * 79 * .6f));
+                float scale = .6f * (Mathf.Max(piece.Width, piece.Height) > 4 ? 4f / Mathf.Max(piece.Width, piece.Height) : 1);
                 var holder = Box("Piece", root, new Vector2((root.rect.width - piece.Width * 79 * scale) / 2, (root.rect.height - piece.Height * 79 * scale) / 2), new Vector2(piece.Width * 79, piece.Height * 79)); holder.localScale = Vector3.one * scale;
                 DrawPiece(holder, piece);
             }
@@ -456,15 +485,14 @@ namespace ChristmasBlockBlast
         }
         private IEnumerator Shake()
         {
-            Vector2 basis = Root.anchoredPosition;
             Vector2[] offsets = { new Vector2(20, -20), new Vector2(-20, 20), new Vector2(10, -10), Vector2.zero };
             Vector2 previous = Vector2.zero;
             foreach (var next in offsets)
             {
-                for (float t = 0; t < .1f; t += Time.unscaledDeltaTime) { Root.anchoredPosition = basis + Vector2.Lerp(previous, next, Mathf.SmoothStep(0, 1, t / .1f)); yield return null; }
+                for (float t = 0; t < .1f; t += Time.unscaledDeltaTime) { Root.anchoredPosition = layoutRootPosition + Vector2.Lerp(previous, next, Mathf.SmoothStep(0, 1, t / .1f)) * CurrentLayout.StageScale; yield return null; }
                 previous = next;
             }
-            Root.anchoredPosition = basis;
+            Root.anchoredPosition = layoutRootPosition;
         }
         private IEnumerator FlyItem(int item, Vector3 start, float delay)
         {
@@ -490,13 +518,13 @@ namespace ChristmasBlockBlast
             Vector3 start = source.transform.position, end = warehouse.TransformPoint(warehouse.rect.center), control = (start + end) / 2 + Vector3.up * 180 * Root.localScale.x;
             source.transform.parent.gameObject.SetActive(false);
             for (float t = 0; t < .7f; t += Time.unscaledDeltaTime) { float p = t / .7f, q = 1 - p; image.transform.position = q * q * start + 2 * q * p * control + p * p * end; image.transform.localScale = Vector3.one * (1 - .6f * p); yield return null; }
-            Destroy(image.gameObject); yield return effects.Bounce(warehouse, 1.03f);
+            Destroy(image.gameObject); yield return effects.Bounce(warehouse, 1.03f, .32f, () => Vector3.one * warehouseBaseScale);
         }
         private IEnumerator RollScore()
         {
             int previous = displayScore, next = game.Board.Score;
-            for (float t = 0; t < .4f; t += Time.unscaledDeltaTime) { Number(scoreRoot, Mathf.RoundToInt(Mathf.Lerp(previous, next, 1 - Mathf.Pow(1 - t / .4f, 4))), 65); yield return null; }
-            displayScore = next; Number(scoreRoot, next, 65);
+            for (float t = 0; t < .4f; t += Time.unscaledDeltaTime) { Number(scoreDigits, Mathf.RoundToInt(Mathf.Lerp(previous, next, 1 - Mathf.Pow(1 - t / .4f, 4))), 85); yield return null; }
+            displayScore = next; Number(scoreDigits, next, 85);
             if (next >= bestScore) { bestScore = next; bestRoot.GetComponentInChildren<Text>().text = next.ToString(); effects.Spine(BoardRoot, "gameplay_word", "newhighscore", new Vector2(330, 150)); audioPlayer.Play("xiaochu6", .5f); }
         }
         private IEnumerator Opening()

@@ -69,17 +69,17 @@ namespace ChristmasBlockBlast
             }
             if (root) Destroy(root.gameObject);
         }
-        public IEnumerator Bounce(Transform target, float magnitude = 1.13f, float duration = .32f)
+        public IEnumerator Bounce(Transform target, float magnitude = 1.13f, float duration = .32f, System.Func<Vector3> desiredBase = null)
         {
             if (!target) yield break;
             Vector3 basis = target.localScale;
             for (float time = 0; time < duration; time += Time.unscaledDeltaTime)
             {
                 if (!target) yield break;
-                target.localScale = basis * (1 + (magnitude - 1) * Mathf.Sin(Mathf.PI * time / duration));
+                target.localScale = (desiredBase == null ? basis : desiredBase()) * (1 + (magnitude - 1) * Mathf.Sin(Mathf.PI * time / duration));
                 yield return null;
             }
-            if (target) target.localScale = basis;
+            if (target) target.localScale = desiredBase == null ? basis : desiredBase();
         }
         private void OnDestroy() { foreach (var digit in comboDigits) if (digit) Destroy(digit); }
     }

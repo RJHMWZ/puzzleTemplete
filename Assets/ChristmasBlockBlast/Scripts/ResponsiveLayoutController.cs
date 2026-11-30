@@ -10,13 +10,26 @@ namespace ChristmasBlockBlast
         private Vector2Int lastSize;
         private Rect lastSafe;
         private Vector2 lastViewport;
+        private Rect lastRender;
+        private bool applying;
+        private void OnEnable() { Canvas.willRenderCanvases += Refresh; }
+        private void OnDisable() { Canvas.willRenderCanvases -= Refresh; }
         private void LateUpdate()
         {
+            Refresh();
+        }
+        private void Refresh()
+        {
+            if (applying || !View || !View.Root) return;
             var size = new Vector2Int(Screen.width, Screen.height);
             var viewport = View.ViewportSize;
-            if (size == lastSize && lastSafe == Screen.safeArea && viewport == lastViewport) return;
-            lastSize = size; lastSafe = Screen.safeArea; lastViewport = viewport;
-            View.ApplyLayout(lastSafe, true);
+            var render = View.Root.GetComponentInParent<Canvas>().pixelRect;
+            if (viewport.x <= 0 || viewport.y <= 0) return;
+            if (size == lastSize && lastSafe == Screen.safeArea && viewport == lastViewport && render == lastRender) return;
+            lastSize = size; lastSafe = Screen.safeArea; lastViewport = viewport; lastRender = render;
+            applying = true;
+            try { View.ApplyLayout(lastSafe, true); }
+            finally { applying = false; }
         }
     }
 }
