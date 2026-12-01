@@ -76,9 +76,13 @@ namespace BlockPuzzle.Editor
             changes += EnsureRetainedMethods(unity, "BlockPuzzle.Systems.IvyAnalyticsVisibilityObserver", new[]
             {
                 "ctor", "OnEnable", "ObserveAfterActivation", "HasVisibleGraphic", "IsGraphicVisible", "SetVisible", "OnDisable", "OnDestroy"
-            }, new[] { "Observe" });
+            }, new[] { "Observe", "ObserveForSession" });
             changes += EnsureRetainedMethods(unity, "BlockPuzzle.Systems.IvyEndcardTracker",
                 new[] { "ctor", "ReportWhenVisible" }, new[] { "WatchEndcard" });
+            changes += EnsureRetainedMethods(unity, "ChristmasBlockBlast.GameFlowController",
+                new[] { "ctor", "Analytics#get", "RequiredTargetCount", "NotifyTargetPickup", "OnCtaClicked", "Start", "Restart", "TryPlace" }, new string[0]);
+            changes += EnsureRetainedMethods(unity, "ChristmasBlockBlast.GameUIController",
+                new[] { "InitializeLayoutAndSnow", "BindInstallButton", "BeginDrag", "Opening", "ShowEnd" }, new string[0]);
             return changes + RestoreEndcardEngineMethods(unity);
         }
 

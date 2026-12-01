@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using BlockPuzzle.Systems;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -7,6 +9,37 @@ namespace ChristmasBlockBlast.Editor
 {
     public sealed class ChristmasModelTests
     {
+        [Test] public void CollectionAnalyticsCountsOnlyNeededItemsAndReportsProgressBeforeWin()
+        {
+            var events = new List<string>();
+            var analytics = new IvyPlayableAnalytics(events.Add);
+            var targets = new CollectTargetController(0, 1, 2, 6);
+            analytics.Configure(IvyAnalyticsProgressMode.CollectionGoals, 8);
+            analytics.IvyChallengeStarted();
+            for (int i = 0; i < 10; i++)
+            {
+                targets.Collect(0); targets.Collect(7);
+                analytics.UpdateProgress(8 - targets.Remaining.Sum());
+            }
+            CollectionAssert.AreEqual(new[] { "IvyChallengeStarted", "IvyChallengePass25" }, events);
+            Assert.IsFalse(targets.Complete, "Excess of one item must not replace the other goal.");
+            for (int i = 0; i < 6; i++)
+            {
+                targets.Collect(1);
+                analytics.UpdateProgress(8 - targets.Remaining.Sum());
+            }
+            Assert.IsTrue(targets.Complete);
+            analytics.IvyChallengeSolved(); analytics.IvyChallengeFailed();
+            CollectionAssert.AreEqual(new[] { "IvyChallengeStarted", "IvyChallengePass25", "IvyChallengePass50", "IvyChallengePass75", "IvyChallengeSolved" }, events);
+            analytics.BeginRound();
+            analytics.Configure(IvyAnalyticsProgressMode.CollectionGoals, 30);
+            analytics.IvyChallengeStarted();
+            analytics.UpdateProgress(7);
+            Assert.AreEqual(1, events.Count(e => e == "IvyChallengePass25"));
+            analytics.UpdateProgress(8);
+            Assert.AreEqual(2, events.Count(e => e == "IvyChallengePass25"));
+            Assert.IsFalse(events.Contains("IvyChallengeRetry"));
+        }
         [Test] public void InitialBoardAndThreePresetTraysMatchReference()
         {
             var board = new BoardController(); board.Prefill(); Assert.AreEqual(48, board.EmptyCount);

@@ -18,6 +18,9 @@ namespace BlockPuzzle.Tests.Editor
             foreach (string method in new[] { "IvyCtaClicked", "IvyChallengeStarted", "IvyChallengeFailed", "IvyChallengeSolved", "IvyEndcardShown", "Emit", "Evaluate" })
                 AssertRetained(unity, "BlockPuzzle.Systems.IvyPlayableAnalytics", "staticMethods", method);
             AssertRetained(unity, "BlockPuzzle.Systems.IvyAnalyticsVisibilityObserver", "staticMethods", "Observe");
+            AssertRetained(unity, "BlockPuzzle.Systems.IvyAnalyticsVisibilityObserver", "staticMethods", "ObserveForSession");
+            foreach (string method in new[] { "Analytics#get", "NotifyTargetPickup", "OnCtaClicked", "Restart", "TryPlace" })
+                AssertRetained(unity, "ChristmasBlockBlast.GameFlowController", "instanceMethods", method);
             AssertRetained(unity, "BlockPuzzle.Systems.IvyEndcardTracker", "staticMethods", "WatchEndcard");
             AssertRetained(unity, "BlockPuzzle.Systems.IvyEndcardTracker", "instanceMethods", "ReportWhenVisible");
             AssertRetained(unity, "BlockPuzzle.Systems.IvyAnalyticsVisibilityObserver", "instanceMethods", "OnEnable");

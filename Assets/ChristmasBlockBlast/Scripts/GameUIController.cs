@@ -154,6 +154,9 @@ namespace ChristmasBlockBlast
         private void InitializeLayoutAndSnow()
         {
             LayoutTargetIcons();
+            BindInstallButton(installRoot);
+            BindInstallButton(installIcon);
+            BlockPuzzle.Systems.IvyAnalyticsVisibilityObserver.ObserveForSession(panel.gameObject, game.Analytics);
             // Match the source prefab: the board is in front of the header artwork.
             cat.SetSiblingIndex(1); warehouse.SetSiblingIndex(2); targets.SetSiblingIndex(3);
             // The source atlas marks BgMask as repeating; its prefab scales tiles by 1.8.
@@ -320,6 +323,16 @@ namespace ChristmasBlockBlast
                 image.preserveAspect = true;
             }
         }
+        private void BindInstallButton(RectTransform target)
+        {
+            var image = target.GetComponent<Image>();
+            image.raycastTarget = true;
+            var button = target.GetComponent<Button>() ?? target.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.transition = Selectable.Transition.None;
+            button.onClick.RemoveListener(game.OnCtaClicked);
+            button.onClick.AddListener(game.OnCtaClicked);
+        }
         public void ResetView()
         {
             StopAllCoroutines(); CancelDrag(); Busy = false; firstMove = true; displayScore = 0;
@@ -391,6 +404,7 @@ namespace ChristmasBlockBlast
         public bool BeginDrag(int slot, Vector2 screen)
         {
             if (Busy || dragSlot >= 0 || game.Ended || game.Tray[slot] == null) return false;
+            game.NotifyTargetPickup();
             dragSlot = slot; candidateX = candidateY = -1;
             if (Slots[slot].childCount > 0) Slots[slot].GetChild(0).gameObject.SetActive(false);
             hand.gameObject.SetActive(false);
@@ -650,6 +664,8 @@ namespace ChristmasBlockBlast
             yield return new WaitForSecondsRealtime(.15f);
             for (int y = 0; y < 8; y++) { for (int x = 0; x < 8; x++) boardImages[x, y].gameObject.SetActive(game.Board.Skins[x, y] >= 0); yield return new WaitForSecondsRealtime(.03f); }
             RenderBoard(); Busy = false;
+            yield return null;
+            game.Analytics.SceneReady();
         }
         private IEnumerator ShowEnd()
         {

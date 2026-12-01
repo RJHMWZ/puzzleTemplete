@@ -1,5 +1,8 @@
 using System.Collections;
 using System.Linq;
+using System.Collections.Generic;
+using System.Reflection;
+using BlockPuzzle.Systems;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -10,6 +13,13 @@ namespace ChristmasBlockBlast.Editor
 {
     public sealed class ChristmasInteractionTests
     {
+        private static List<string> CaptureAnalytics(GameFlowController game)
+        {
+            var events = new List<string>();
+            typeof(GameFlowController).GetField("analytics", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(game, new IvyPlayableAnalytics(events.Add));
+            return events;
+        }
         private static void DragTo(GameUIController view, int slot, int x, int y, PieceData piece)
         {
             var target = view.Slots[slot].gameObject;
@@ -54,6 +64,7 @@ namespace ChristmasBlockBlast.Editor
             yield return new WaitForSecondsRealtime(1);
             var game = Object.FindObjectOfType<GameFlowController>(); var view = game.GetComponent<GameUIController>();
             var config = Object.Instantiate(game.Config); game.Config = config;
+            var events = CaptureAnalytics(game);
             config.RandomTargetItems = false; config.FirstTargetItem = 0; config.SecondTargetItem = 1;
             config.FirstTargetRequiredCount = config.SecondTargetRequiredCount = 15;
             game.FirstTargetCountOverride = 1; game.SecondTargetCountOverride = 2;
@@ -70,6 +81,8 @@ namespace ChristmasBlockBlast.Editor
             Assert.AreEqual(401, game.Board.Score); Assert.AreEqual(64, game.Board.EmptyCount);
             CollectionAssert.AreEqual(new[] { 0, 0 }, game.Targets.Remaining);
             Assert.IsTrue(game.Ended); Assert.IsTrue(game.Won);
+            CollectionAssert.AreEqual(new[] { "IvyChallengeStarted", "IvyChallengePass25", "IvyChallengePass50", "IvyChallengePass75", "IvyChallengeSolved" },
+                events.Where(e => e.StartsWith("IvyChallenge")));
             Assert.IsTrue(view.Root.Find("GameOver").gameObject.activeSelf);
             Assert.IsFalse(view.Root.Find("GameOver/Panel/FailureLogo").gameObject.activeSelf);
             Assert.AreEqual(15, config.FirstTargetRequiredCount);
@@ -82,6 +95,9 @@ namespace ChristmasBlockBlast.Editor
             CollectionAssert.AreEqual(new[] { 5, 10 }, game.Targets.Remaining);
             Assert.AreEqual(48, game.Board.EmptyCount); Assert.IsFalse(game.Ended);
             Assert.IsFalse(view.Root.Find("GameOver").gameObject.activeSelf);
+            Assert.IsFalse(game.Analytics.Started);
+            Assert.IsFalse(game.Analytics.Ended);
+            Assert.IsFalse(events.Contains("IvyChallengeRetry"));
             Object.Destroy(config);
             yield return new ExitPlayMode();
         }
@@ -91,6 +107,8 @@ namespace ChristmasBlockBlast.Editor
             EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");
             yield return new EnterPlayMode(); yield return new WaitForSecondsRealtime(1);
             var game = Object.FindObjectOfType<GameFlowController>(); var view = game.GetComponent<GameUIController>();
+            var events = CaptureAnalytics(game);
+            game.Analytics.Configure(IvyAnalyticsProgressMode.CollectionGoals, game.Targets.Remaining.Sum());
             game.Board.Reset();
             // A checkerboard has no full lines and only isolated empty cells.
             for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++) if ((x + y) % 2 == 0) game.Board.Skins[x, y] = 0;
@@ -100,6 +118,7 @@ namespace ChristmasBlockBlast.Editor
             game.Tray[2] = new PieceData(ShapeLibrary.Shapes["I4H"], 2);
             DragTo(view, 0, 1, 0, single); yield return new WaitForSecondsRealtime(1);
             Assert.IsTrue(game.Ended); Assert.IsFalse(game.Won);
+            CollectionAssert.AreEqual(new[] { "IvyChallengeStarted", "IvyChallengeFailed" }, events.Where(e => e.StartsWith("IvyChallenge")));
             Assert.IsTrue(view.Root.Find("GameOver").gameObject.activeSelf);
             Assert.IsTrue(view.Root.Find("GameOver/Panel/FailureLogo").gameObject.activeSelf);
             Assert.IsFalse(view.Root.Find("GameOver/Panel/SuccessLogo").gameObject.activeSelf);

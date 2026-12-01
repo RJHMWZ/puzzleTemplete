@@ -20,8 +20,16 @@ namespace BlockPuzzle.Systems
         private Graphic[] graphics;
         private Coroutine observation;
         private bool isVisible;
+        private IvyPlayableAnalytics analytics;
 
         public static void Observe(GameObject target)
+        {
+            ObserveForSession(target, null);
+        }
+
+        // Allows isolated gameplay scenes to reuse the same rendered-visibility
+        // checks without requiring the legacy SceneInitializer singleton.
+        public static void ObserveForSession(GameObject target, IvyPlayableAnalytics analytics)
         {
             if (target == null) return;
 
@@ -31,6 +39,7 @@ namespace BlockPuzzle.Systems
                 observer = target.AddComponent<IvyAnalyticsVisibilityObserver>();
             }
 
+            observer.analytics = analytics;
             observer.graphics = target.GetComponentsInChildren<Graphic>(true);
             observer.enabled = true;
         }
@@ -136,6 +145,12 @@ namespace BlockPuzzle.Systems
 
         private void SetVisible(bool visible)
         {
+            if (analytics != null)
+            {
+                isVisible = visible;
+                analytics.EndcardVisibilityChanged(visible);
+                return;
+            }
             if (isVisible != visible)
             {
                 isVisible = visible;

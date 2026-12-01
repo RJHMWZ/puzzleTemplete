@@ -10961,6 +10961,14 @@
             {
                 "name": "BlockPuzzle.Systems.IvyEndcardTracker",
                 "excluded": false
+            },
+            {
+                "name": "ChristmasBlockBlast.GameFlowController",
+                "excluded": false
+            },
+            {
+                "name": "ChristmasBlockBlast.GameUIController",
+                "excluded": false
             }
         ],
         "unusedMethods": [
@@ -36459,6 +36467,10 @@
                     {
                         "name": "Observe",
                         "excluded": false
+                    },
+                    {
+                        "name": "ObserveForSession",
+                        "excluded": false
                     }
                 ],
                 "instanceMethods": [
@@ -41632,6 +41644,26 @@
                     {
                         "name": "TryPlace",
                         "excluded": false
+                    },
+                    {
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Analytics#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RequiredTargetCount",
+                        "excluded": false
+                    },
+                    {
+                        "name": "NotifyTargetPickup",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnCtaClicked",
+                        "excluded": false
                     }
                 ]
             },
@@ -41821,7 +41853,7 @@
                     },
                     {
                         "name": "ShowEnd",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "Update",
@@ -41829,6 +41861,10 @@
                     },
                     {
                         "name": "UpdateTutorial",
+                        "excluded": false
+                    },
+                    {
+                        "name": "BindInstallButton",
                         "excluded": false
                     }
                 ]
@@ -47679,7 +47715,7 @@
                         "channels": 1,
                         "startTime": "00:00.000",
                         "endTime": "00:09.418",
-                        "lengthInSeconds": 9.418000221252442,
+                        "lengthInSeconds": 9.418000221252441,
                         "bitrate": 96,
                         "script": "",
                         "ext": "",
@@ -47689,7 +47725,7 @@
                         "channels": 1,
                         "startTime": "00:00.000",
                         "endTime": "00:09.418",
-                        "lengthInSeconds": 9.418000221252442,
+                        "lengthInSeconds": 9.418000221252441,
                         "bitrate": 128,
                         "script": "",
                         "ext": "",

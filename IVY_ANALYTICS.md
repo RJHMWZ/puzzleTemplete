@@ -2,6 +2,19 @@
 
 本工程在 ConfigManager 中选择进度类型，从真实玩法读取计数、目标、时间和分数，通过固定的 Ivy 全局函数上报。制作原包保留空函数，由公司网站替换上报实现。
 
+## ChristmasBlockBlast 目标达成类（2026-12-01）
+
+此独立场景固定使用 `CollectionGoals`，由 `Assets/ChristmasBlockBlast/Scripts/GameFlowController.cs` 复用 `IvyPlayableAnalytics`，不依赖旧场景的 `SceneInitializer` 或 `ConfigManager` 进度选择。
+
+- 中台 `Collection Settings` 的 `FirstTargetCountOverride` / `SecondTargetCountOverride` 分别设置左、右目标数量；正整数覆盖，0 沿用 `ChristmasBlockBlastConfig.asset`。默认关卡为 15/15。
+- 每轮统计基准 N 为开局实际两项目标数量之和。有效完成量为 N 减去两项目标剩余量；超额和非目标收集不增加进度，飞行动画也不计数。整数收集达到 `ceil(N/4)`、`ceil(N/2)`、`ceil(3N/4)` 时各发送一次；N=30 时为 8/15/23。单次跨越多个阈值先依次发送进度，再发送真实胜负。
+- 有效拾取发送 Started；真实双目标完成发送 Solved，无处放置发送 Failed。没有新增按步数或时间自动结束规则。
+- TRY AGAIN 只重新读取目标并重置挑战状态；按本次用户确认，Retry 保留空占位，不主动调用。加载、首屏和尾卡的曝光去重保留。
+- 安装文字按钮和应用图标均绑定 `OnCtaClicked`，先调用 Ivy，再跳商店；同帧重复回调合并。尾卡复用 `IvyAnalyticsVisibilityObserver.ObserveForSession`，检查实际渲染、透明度和屏幕相交，再交给既有浏览器可见性门控。
+- 开局动画完成并经过一帧后调用 SceneReady；Loading/Loaded/Displayed 继续由现有导出脚本和生命周期门控处理。12 个占位函数及两个固定 script ID 合同不变。
+
+接入状态为 **PARTIAL**：源码、静态引用与编译检查可单独证明；实际 Unity 操作事件、全新 Luna ZIP/HTML、中台端到端、网站实现与平台收数须分别验收。重新构建 Luna 包，再由 ExportTools 生成新 HTML；旧 ZIP/HTML 不会自动包含此次修改。当前没有本次交付 HTML 的路径、SHA256 或 ZIP 版本，均为未验证。
+
 ## 配置入口
 
 配置组件为 `Assets/Scripts/Manger/ConfigManager.cs`。Analytics 分组顶部是“是否使用中台配置”（`UsePlatformConfig`），默认开启；下面保留“进度类型”和“目标总分（仅分数模式）”。来源、无限阶段和日志位于“打点高级设置”，通常无需修改。
