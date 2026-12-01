@@ -47,7 +47,7 @@ namespace ChristmasBlockBlast.Editor
             yield return new ExitPlayMode();
         }
 
-        [UnityTest] public IEnumerator PointerCrossClearCollectsOnceWinsAndRestartReadsInspectorCounts()
+        [UnityTest] public IEnumerator PointerCrossClearUsesPlatformCountsWinsAndRestartReadsInspectorFallback()
         {
             EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");
             yield return new EnterPlayMode();
@@ -55,11 +55,14 @@ namespace ChristmasBlockBlast.Editor
             var game = Object.FindObjectOfType<GameFlowController>(); var view = game.GetComponent<GameUIController>();
             var config = Object.Instantiate(game.Config); game.Config = config;
             config.RandomTargetItems = false; config.FirstTargetItem = 0; config.SecondTargetItem = 1;
-            config.FirstTargetRequiredCount = config.SecondTargetRequiredCount = 1;
+            config.FirstTargetRequiredCount = config.SecondTargetRequiredCount = 15;
+            game.FirstTargetCountOverride = 1; game.SecondTargetCountOverride = 2;
             game.Restart(); yield return new WaitForSecondsRealtime(1);
+            CollectionAssert.AreEqual(new[] { 1, 2 }, game.Targets.Remaining);
             game.Board.Reset();
             for (int i = 1; i < 8; i++) { game.Board.Skins[i, 0] = 0; game.Board.Skins[0, i] = 1; }
             game.Board.Items[1, 0] = 1;
+            game.Board.Items[2, 0] = 1;
             var single = new PieceData(ShapeLibrary.Shapes["Single"], 0); single.Items[0] = 0;
             game.Tray[0] = single;
             DragTo(view, 0, 0, 0, single);
@@ -69,6 +72,9 @@ namespace ChristmasBlockBlast.Editor
             Assert.IsTrue(game.Ended); Assert.IsTrue(game.Won);
             Assert.IsTrue(view.Root.Find("GameOver").gameObject.activeSelf);
             Assert.IsFalse(view.Root.Find("GameOver/Panel/FailureLogo").gameObject.activeSelf);
+            Assert.AreEqual(15, config.FirstTargetRequiredCount);
+            Assert.AreEqual(15, config.SecondTargetRequiredCount);
+            game.FirstTargetCountOverride = game.SecondTargetCountOverride = 0;
             config.FirstTargetRequiredCount = 5; config.SecondTargetRequiredCount = 10;
             var retry = view.Root.Find("GameOver/Panel/TryBtn/Bg").gameObject;
             ExecuteEvents.Execute(retry, new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left }, ExecuteEvents.pointerClickHandler);

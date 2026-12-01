@@ -1063,6 +1063,8 @@ MonoBehaviour:
   m_Name: OriginalAssets
   m_EditorClassIdentifier: 
   Sprites:
+  - {fileID: 21300000, guid: ef6fc201af4fdcd44be57408fc81c5c5, type: 3}
+  - {fileID: 21300000, guid: 4a6eb8b4fbf4c52449b87b793d69528f, type: 3}
   - {fileID: 21300000, guid: 2c2d6a93d7dd9a143adafd606126c979, type: 3}
   - {fileID: 21300000, guid: a11458beb3aec9046af22b182380c903, type: 3}
   - {fileID: 21300000, guid: e2c3fd12b86a1a84c8d86c156c61711a, type: 3}

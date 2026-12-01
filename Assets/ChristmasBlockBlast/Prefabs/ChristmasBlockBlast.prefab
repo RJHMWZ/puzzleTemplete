@@ -47,6 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Config: {fileID: 11400000, guid: 0e0c53eee9cb1ab42aeea0a44278bcc0, type: 2}
   Art: {fileID: 11400000, guid: 65f23c29199797741ad967226e31a478, type: 2}
+  FirstTargetCountOverride: 0
+  SecondTargetCountOverride: 0
 --- !u!114 &3913572666592090617
 MonoBehaviour:
   m_ObjectHideFlags: 0

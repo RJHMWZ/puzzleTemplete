@@ -126,7 +126,8 @@ namespace ChristmasBlockBlast
             var install = Picture("Install", Root, "Install", new Vector2(528, 1190), new Vector2(180, 80));
             installRoot = install.rectTransform;
             Label("Label", install.transform, "Install", new Vector2(26, 33), new Vector2(110, 34), 29, new Color(1, .98f, .6f));
-            installIcon = Picture("Icon_BlockBlast", Root, "Icon_BlockBlast", new Vector2(435, 1176), new Vector2(100, 100)).rectTransform;
+            installIcon = Picture("Icon_BlockBlast", Root, "Icon", new Vector2(435, 1176), new Vector2(100, 100)).rectTransform;
+            installIcon.GetComponent<Image>().preserveAspect = true;
             installLayer = Box("InstallOverlay", Root, Vector2.zero, new Vector2(720, 1280));
             installIcon.SetParent(installLayer, false); installRoot.SetParent(installLayer, false);
             transients = Box("TransientEffects", Root, Vector2.zero, Vector2.zero);
@@ -152,6 +153,7 @@ namespace ChristmasBlockBlast
         }
         private void InitializeLayoutAndSnow()
         {
+            LayoutTargetIcons();
             // Match the source prefab: the board is in front of the header artwork.
             cat.SetSiblingIndex(1); warehouse.SetSiblingIndex(2); targets.SetSiblingIndex(3);
             // The source atlas marks BgMask as repeating; its prefab scales tiles by 1.8.
@@ -181,7 +183,7 @@ namespace ChristmasBlockBlast
             for (int i = 0; i < 2; i++)
             {
                 targetImages[i].sprite = art.Sprite(ChristmasAssetCatalog.ItemNames[i == 0 ? controller.Config.FirstTargetItem : controller.Config.SecondTargetItem]);
-                Number(targetCounts[i], controller.Config.RequiredCount(i), 28);
+                Number(targetCounts[i], controller.RequiredTargetCount(i), 28);
             }
             clock.gameObject.SetActive(false); hand.gameObject.SetActive(false);
             guideOutline.gameObject.SetActive(false); overlay.gameObject.SetActive(false);
@@ -226,9 +228,10 @@ namespace ChristmasBlockBlast
             overlay = Box("GameOver", Root, Vector2.zero, new Vector2(720, 1280));
             var dim = overlay.gameObject.AddComponent<Image>(); dim.color = new Color(10 / 255f, 7 / 255f, 34 / 255f, .72f);
             panel = Box("Panel", overlay, new Vector2(70, 370), new Vector2(580, 500));
-            failureLogo = Picture("FailureLogo", panel, "Logo", new Vector2(-69, -277), new Vector2(718, 471));
-            successLogo = Picture("SuccessLogo", panel, "Logo", new Vector2(-69, -277), new Vector2(718, 471)); successLogo.sprite = game.Config.SuccessLogo; successLogo.preserveAspect = true;
-            foreach (int i in new[] { 0, 1, 2, 7 }) Picture("Decor" + i, panel, "M" + (i + 1), new Vector2(i < 2 ? 39 + 55 * i : 438 + 44 * (i == 2 ? 1 : 0), 148), new Vector2(43, 43));
+            // Keep the original logo's center and visible width with the wider brand artwork.
+            failureLogo = Picture("FailureLogo", panel, "Logo 1", new Vector2(-20, -208), new Vector2(620, 332));
+            failureLogo.preserveAspect = true;
+            successLogo = Picture("SuccessLogo", panel, "Logo 1", new Vector2(-20, -208), new Vector2(620, 332)); successLogo.sprite = game.Config.SuccessLogo; successLogo.preserveAspect = true;
             title = Label("Title", panel, "GAME OVER", new Vector2(0, 212), new Vector2(580, 92), 64, new Color(.99f, .99f, .92f));
             retry = Box("TryBtn", panel, new Vector2(115, 482), new Vector2(350, 90));
             Rounded("Shadow", retry, new Vector2(0, 8), new Vector2(350, 82), 24, new Color(0, .44f, 0));
@@ -300,6 +303,23 @@ namespace ChristmasBlockBlast
             if (game.Board != null) Number(scoreDigits, displayScore, 85);
         }
         private static void SetRect(RectTransform rect, Vector2 pos, Vector2 size) { rect.anchoredPosition = new Vector2(pos.x, -pos.y); rect.sizeDelta = size; }
+        private void LayoutTargetIcons()
+        {
+            foreach (var image in targetImages)
+            {
+                var rect = image.rectTransform;
+                var frame = (RectTransform)rect.parent.Find("Frame");
+                // Icon and frame are siblings. Share anchors, then place the icon's
+                // center at the frame's center with eight units of padding per side.
+                rect.anchorMin = frame.anchorMin;
+                rect.anchorMax = frame.anchorMax;
+                rect.pivot = new Vector2(.5f, .5f);
+                rect.anchoredPosition = frame.anchoredPosition + frame.rect.center;
+                rect.sizeDelta = new Vector2(Mathf.Min(60, frame.rect.width - 16), Mathf.Min(60, frame.rect.height - 16));
+                rect.localScale = Vector3.one;
+                image.preserveAspect = true;
+            }
+        }
         public void ResetView()
         {
             StopAllCoroutines(); CancelDrag(); Busy = false; firstMove = true; displayScore = 0;
@@ -312,7 +332,8 @@ namespace ChristmasBlockBlast
             guideProxy = null; guideNeedsBuild = true; guideStarted = Time.unscaledTime;
             guideOutline.gameObject.SetActive(false);
             for (int i = transients.childCount - 1; i >= 0; i--) Destroy(transients.GetChild(i).gameObject);
-            for (int i = 0; i < 2; i++) { displayedRemaining[i] = game.Targets.Remaining[i]; targetImages[i].transform.localScale = Vector3.one; targetImages[i].transform.parent.gameObject.SetActive(true); }
+            LayoutTargetIcons();
+            for (int i = 0; i < 2; i++) { displayedRemaining[i] = game.Targets.Remaining[i]; targetImages[i].transform.parent.gameObject.SetActive(true); }
             warehouse.localScale = Vector3.one * warehouseBaseScale;
             overlay.gameObject.SetActive(false); RenderBoard(); RenderTray(); RenderTargets(); Number(scoreDigits, 0, 85);
             StartCoroutine(Opening());
@@ -603,7 +624,6 @@ namespace ChristmasBlockBlast
             Destroy(icon.gameObject);
             displayedRemaining[slot] = Mathf.Max(0, displayedRemaining[slot] - 1);
             Number(targetCounts[slot], displayedRemaining[slot], 28);
-            StartCoroutine(effects.Bounce(targetImages[slot].transform));
         }
         private IEnumerator FlyToWarehouse(int slot)
         {

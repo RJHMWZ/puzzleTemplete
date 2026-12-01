@@ -17,4 +17,4 @@ MonoBehaviour:
   RandomTargetItems: 1
   FirstTargetItem: 0
   SecondTargetItem: 1
-  SuccessLogo: {fileID: 0}
+  SuccessLogo: {fileID: 21300000, guid: ef6fc201af4fdcd44be57408fc81c5c5, type: 3}
