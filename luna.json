@@ -1,7 +1,7 @@
 {
     "version": "7.1.0",
     "projectId": "a794283d10c216c45816899b41084ad8",
-    "applicationID": 35874,
+    "applicationID": 0,
     "creativeName": "newjump_3",
     "pgServer": "EU",
     "window": {
@@ -47715,7 +47715,7 @@
                         "channels": 1,
                         "startTime": "00:00.000",
                         "endTime": "00:09.418",
-                        "lengthInSeconds": 9.418000221252441,
+                        "lengthInSeconds": 9.418000221252442,
                         "bitrate": 96,
                         "script": "",
                         "ext": "",
@@ -47725,7 +47725,7 @@
                         "channels": 1,
                         "startTime": "00:00.000",
                         "endTime": "00:09.418",
-                        "lengthInSeconds": 9.418000221252441,
+                        "lengthInSeconds": 9.418000221252442,
                         "bitrate": 128,
                         "script": "",
                         "ext": "",

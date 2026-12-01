@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ChristmasBlockBlast
 {
-	
+	[IsReadOnly]
 	public struct ReferenceLayout
 	{
 		public readonly Vector2 StageSize;

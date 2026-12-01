@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace ChristmasBlockBlast
 {
-	
+	[IsReadOnly]
 	public struct CellPosition : IEquatable<CellPosition>
 	{
 		public readonly int X;

@@ -162,7 +162,7 @@ namespace Spine.Unity
 
 		public static Quaternion GetLocalQuaternion(this Bone bone)
 		{
-			float halfRotation = bone.rotation * (3.14159265f / 180f) * 0.5f;
+			float halfRotation = bone.rotation * (MathF.PI / 180f) * 0.5f;
 			return new Quaternion(0f, 0f, Mathf.Sin(halfRotation), Mathf.Cos(halfRotation));
 		}
 

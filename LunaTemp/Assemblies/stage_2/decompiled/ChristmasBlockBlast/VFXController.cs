@@ -94,7 +94,7 @@ namespace ChristmasBlockBlast
 				{
 					yield break;
 				}
-				float scale2 = 0.5f + 0.5f * Mathf.Cos(t2 / 0.3f * 3.14159265f);
+				float scale2 = 0.5f + 0.5f * Mathf.Cos(t2 / 0.3f * MathF.PI);
 				vector2 = (word.localScale = (number.localScale = Vector3.one * scale2));
 				yield return null;
 			}
@@ -117,7 +117,7 @@ namespace ChristmasBlockBlast
 				{
 					yield break;
 				}
-				target.localScale = (desiredBase?.Invoke() ?? basis) * (1f + (magnitude - 1f) * Mathf.Sin(3.14159265f * time / duration));
+				target.localScale = (desiredBase?.Invoke() ?? basis) * (1f + (magnitude - 1f) * Mathf.Sin(MathF.PI * time / duration));
 				yield return null;
 			}
 			if ((bool)target)

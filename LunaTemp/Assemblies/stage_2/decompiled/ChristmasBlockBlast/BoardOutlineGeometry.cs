@@ -8,7 +8,7 @@ namespace ChristmasBlockBlast
 {
 	public static class BoardOutlineGeometry
 	{
-		
+		[IsReadOnly]
 		public struct Edge
 		{
 			public readonly Vector2 From;
@@ -182,7 +182,7 @@ namespace ChristmasBlockBlast
 				}
 				Vector2 center = start + outgoing * radius;
 				float startAngle = Mathf.Atan2(start.y - center.y, start.x - center.x);
-				float angle = Mathf.DeltaAngle(startAngle * 57.29578f, Mathf.Atan2(end.y - center.y, end.x - center.x) * 57.29578f) * (3.14159265f / 180f);
+				float angle = Mathf.DeltaAngle(startAngle * 57.29578f, Mathf.Atan2(end.y - center.y, end.x - center.x) * 57.29578f) * (MathF.PI / 180f);
 				for (int j = 0; j <= 8; j++)
 				{
 					float a = startAngle + angle * (float)j / 8f;

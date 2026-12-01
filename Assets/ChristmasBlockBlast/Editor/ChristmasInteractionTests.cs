@@ -33,6 +33,41 @@ namespace ChristmasBlockBlast.Editor
             ExecuteEvents.Execute(target, pointer, ExecuteEvents.endDragHandler);
         }
 
+        [UnityTest] public IEnumerator InstallButtonsReceivePointerClicksBeforeAndAboveEndcard()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");
+            yield return new EnterPlayMode(); yield return new WaitForSecondsRealtime(1);
+            var game = Object.FindObjectOfType<GameFlowController>();
+            var view = game.GetComponent<GameUIController>();
+            var events = CaptureAnalytics(game);
+            var overlay = view.Root.Find("GameOver").gameObject;
+            foreach (bool endcardVisible in new[] { false, true })
+            {
+                overlay.SetActive(endcardVisible);
+                Canvas.ForceUpdateCanvases(); yield return null;
+                foreach (string name in new[] { "Install", "Icon_BlockBlast" })
+                {
+                    var target = (RectTransform)view.Root.Find("InstallOverlay/" + name);
+                    var pointer = new PointerEventData(EventSystem.current)
+                    {
+                        button = PointerEventData.InputButton.Left,
+                        position = RectTransformUtility.WorldToScreenPoint(null, target.TransformPoint(target.rect.center))
+                    };
+                    var hits = new List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, hits);
+                    Assert.IsNotEmpty(hits);
+                    var button = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject);
+                    Assert.AreEqual(target.gameObject, button, "CTA must receive the click above the endcard dimmer.");
+                    int before = events.Count(e => e == "IvyCtaClicked");
+                    ExecuteEvents.Execute(button, pointer, ExecuteEvents.pointerClickHandler);
+                    Assert.AreEqual(before + 1, events.Count(e => e == "IvyCtaClicked"));
+                    Assert.IsFalse(events.Contains("IvyChallengeFailed"));
+                    Assert.IsFalse(events.Contains("IvyChallengeSolved"));
+                    yield return null;
+                }
+            }
+            yield return new ExitPlayMode();
+        }
+
         [UnityTest] public IEnumerator PointerDragReturnsInvalidThenPlacesAndPreservesBoardAcrossLayouts()
         {
             EditorSceneManager.OpenScene("Assets/Scenes/ChristmasBlockBlast.unity");

@@ -104,7 +104,7 @@ namespace Spine.Unity
 				thisTransform.localPosition = new Vector3(worldPos.x, worldPos.y, followSkeletonZPosition ? 0f : thisTransform.localPosition.z);
 				if (followRotation)
 				{
-					float halfRotation = rotation * 0.5f * (3.14159265f / 180f);
+					float halfRotation = rotation * 0.5f * (MathF.PI / 180f);
 					Quaternion q = default(Quaternion);
 					q.z = Mathf.Sin(halfRotation);
 					q.w = Mathf.Cos(halfRotation);

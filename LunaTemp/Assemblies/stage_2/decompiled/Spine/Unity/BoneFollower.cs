@@ -140,7 +140,7 @@ namespace Spine.Unity
 					float halfRotation = Mathf.Atan2(bone.c, bone.a) * 0.5f;
 					if (followLocalScale && bone.scaleX < 0f)
 					{
-						halfRotation += 3.14159265f / 2f;
+						halfRotation += MathF.PI / 2f;
 					}
 					Quaternion q = default(Quaternion);
 					q.z = Mathf.Sin(halfRotation);

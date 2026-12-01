@@ -29,13 +29,13 @@ namespace DG.Tweening
 				return target.GetComponent<Rigidbody2D>() != null;
 			}
 
-			
+			[Preserve]
 			public static bool HasRigidbody(Component target)
 			{
 				return target.GetComponent<Rigidbody>() != null;
 			}
 
-			
+			[Preserve]
 			public static TweenerCore<Vector3, Path, PathOptions> CreateDOTweenPathTween(MonoBehaviour target, bool tweenRigidbody, bool isLocal, Path path, float duration, PathMode pathMode)
 			{
 				TweenerCore<Vector3, Path, PathOptions> t = null;
@@ -68,7 +68,7 @@ namespace DG.Tweening
 
 		private static bool _initialized;
 
-		
+		[Preserve]
 		public static void Init()
 		{
 			if (!_initialized)
@@ -78,7 +78,7 @@ namespace DG.Tweening
 			}
 		}
 
-		
+		[Preserve]
 		private static void Preserver()
 		{
 			Assembly[] loadedAssemblies = AppDomain.CurrentDomain.GetAssemblies();

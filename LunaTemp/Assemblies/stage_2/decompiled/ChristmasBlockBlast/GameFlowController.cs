@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using BlockPuzzle.Systems;
+using Luna.Unity;
 using UnityEngine;
 
 namespace ChristmasBlockBlast
@@ -10,9 +12,28 @@ namespace ChristmasBlockBlast
 
 		public ChristmasAssetCatalog Art;
 
+		[Min(0f)]
+		[Tooltip("0 沿用关卡配置；正整数覆盖左侧收集目标数量，开局和重开时读取。")]
+		[LunaPlaygroundField("左侧收集目标数量（0沿用关卡）", 60, "Collection Settings", false, null)]
+		public int FirstTargetCountOverride;
+
+		[Min(0f)]
+		[Tooltip("0 沿用关卡配置；正整数覆盖右侧收集目标数量，开局和重开时读取。")]
+		[LunaPlaygroundField("右侧收集目标数量（0沿用关卡）", 61, "Collection Settings", false, null)]
+		public int SecondTargetCountOverride;
+
+		[LunaPlaygroundField("输出收集打点日志", 62, "Collection Settings", false, null)]
+		public bool AnalyticsDebugLog;
+
 		private PieceGenerator generator;
 
 		private GameUIController view;
+
+		private IvyPlayableAnalytics analytics;
+
+		private double analyticsTotal;
+
+		private int lastCtaFrame = int.MinValue;
 
 		public BoardController Board { get; private set; }
 
@@ -25,6 +46,14 @@ namespace ChristmasBlockBlast
 		public bool Ended { get; private set; }
 
 		public bool Won { get; private set; }
+
+		public IvyPlayableAnalytics Analytics => analytics ?? (analytics = new IvyPlayableAnalytics());
+
+		public int RequiredTargetCount(int slot)
+		{
+			int count = ((slot == 0) ? FirstTargetCountOverride : SecondTargetCountOverride);
+			return (count > 0) ? count : Config.RequiredCount(slot);
+		}
 
 		private void Start()
 		{
@@ -50,7 +79,11 @@ namespace ChristmasBlockBlast
 			{
 				second = (first + 1) % 8;
 			}
-			Targets = new CollectTargetController(first, second, Config.RequiredCount(0), Config.RequiredCount(1));
+			Targets = new CollectTargetController(first, second, RequiredTargetCount(0), RequiredTargetCount(1));
+			analyticsTotal = (double)Targets.Remaining[0] + (double)Targets.Remaining[1];
+			Analytics.BeginRound();
+			Analytics.DebugLog = AnalyticsDebugLog;
+			Analytics.Configure(IvyAnalyticsProgressMode.CollectionGoals, analyticsTotal);
 			Board = new BoardController();
 			Board.Prefill();
 			Combo = new ComboController();
@@ -69,6 +102,23 @@ namespace ChristmasBlockBlast
 			}
 		}
 
+		public void NotifyTargetPickup()
+		{
+			Analytics.IvyChallengeStarted();
+		}
+
+		public void OnCtaClicked()
+		{
+			if (lastCtaFrame != Time.frameCount)
+			{
+				lastCtaFrame = Time.frameCount;
+				Analytics.IvyCtaClicked();
+				Analytics.StopChallenge();
+				Playable.InstallFullGame();
+				LifeCycle.GameEnded();
+			}
+		}
+
 		public bool TryPlace(int slot, int x, int y)
 		{
 			if (Ended || slot < 0 || slot >= 3 || Tray[slot] == null)
@@ -80,6 +130,7 @@ namespace ChristmasBlockBlast
 			{
 				return false;
 			}
+			Analytics.RecordPlacement();
 			Tray[slot] = null;
 			LineClearResult clear = Board.ClearLines();
 			if (clear.LineCount > 0)
@@ -104,6 +155,18 @@ namespace ChristmasBlockBlast
 				if (Board.IsGameOver(Tray))
 				{
 					Ended = true;
+				}
+			}
+			Analytics.UpdateProgress(analyticsTotal - (double)Targets.Remaining[0] - (double)Targets.Remaining[1]);
+			if (Ended)
+			{
+				if (Won)
+				{
+					Analytics.IvyChallengeSolved();
+				}
+				else
+				{
+					Analytics.IvyChallengeFailed();
 				}
 			}
 			view.Placed(piece, x, y, clear);

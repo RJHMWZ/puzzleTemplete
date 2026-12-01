@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using BlockPuzzle.Systems;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Serialization;
@@ -289,7 +290,8 @@ namespace ChristmasBlockBlast
 			Image install = Picture("Install", Root, "Install", new Vector2(528f, 1190f), new Vector2(180f, 80f));
 			installRoot = install.rectTransform;
 			Label("Label", install.transform, "Install", new Vector2(26f, 33f), new Vector2(110f, 34f), 29, new Color(1f, 0.98f, 0.6f));
-			installIcon = Picture("Icon_BlockBlast", Root, "Icon_BlockBlast", new Vector2(435f, 1176f), new Vector2(100f, 100f)).rectTransform;
+			installIcon = Picture("Icon_BlockBlast", Root, "Icon", new Vector2(435f, 1176f), new Vector2(100f, 100f)).rectTransform;
+			installIcon.GetComponent<Image>().preserveAspect = true;
 			installLayer = Box("InstallOverlay", Root, Vector2.zero, new Vector2(720f, 1280f));
 			installIcon.SetParent(installLayer, false);
 			installRoot.SetParent(installLayer, false);
@@ -321,6 +323,10 @@ namespace ChristmasBlockBlast
 
 		private void InitializeLayoutAndSnow()
 		{
+			LayoutTargetIcons();
+			BindInstallButton(installRoot);
+			BindInstallButton(installIcon);
+			IvyAnalyticsVisibilityObserver.ObserveForSession(panel.gameObject, game.Analytics);
 			cat.SetSiblingIndex(1);
 			warehouse.SetSiblingIndex(2);
 			targets.SetSiblingIndex(3);
@@ -337,6 +343,7 @@ namespace ChristmasBlockBlast
 			}
 			Canvas.ForceUpdateCanvases();
 			ApplyLayout(Screen.safeArea, true);
+			installLayer.SetAsLastSibling();
 		}
 
 		public static RectTransform Box(string name, Transform parent, Vector2 position, Vector2 size)
@@ -411,16 +418,11 @@ namespace ChristmasBlockBlast
 			Image dim = overlay.gameObject.AddComponent<Image>();
 			dim.color = new Color(2f / 51f, 0.02745098f, 2f / 15f, 0.72f);
 			panel = Box("Panel", overlay, new Vector2(70f, 370f), new Vector2(580f, 500f));
-			failureLogo = Picture("FailureLogo", panel, "Logo", new Vector2(-69f, -277f), new Vector2(718f, 471f));
-			successLogo = Picture("SuccessLogo", panel, "Logo", new Vector2(-69f, -277f), new Vector2(718f, 471f));
+			failureLogo = Picture("FailureLogo", panel, "Logo 1", new Vector2(-20f, -208f), new Vector2(620f, 332f));
+			failureLogo.preserveAspect = true;
+			successLogo = Picture("SuccessLogo", panel, "Logo 1", new Vector2(-20f, -208f), new Vector2(620f, 332f));
 			successLogo.sprite = game.Config.SuccessLogo;
 			successLogo.preserveAspect = true;
-			int[] array = new int[4] { 0, 1, 2, 7 };
-			for (int j = 0; j < array.Length; j++)
-			{
-				int i = array[j];
-				Picture("Decor" + i, panel, "M" + (i + 1), new Vector2((i < 2) ? (39 + 55 * i) : (438 + 44 * ((i == 2) ? 1 : 0)), 148f), new Vector2(43f, 43f));
-			}
 			title = Label("Title", panel, "GAME OVER", new Vector2(0f, 212f), new Vector2(580f, 92f), 64, new Color(0.99f, 0.99f, 0.92f));
 			retry = Box("TryBtn", panel, new Vector2(115f, 482f), new Vector2(350f, 90f));
 			Rounded("Shadow", retry, new Vector2(0f, 8f), new Vector2(350f, 82f), 24f, new Color(0f, 0.44f, 0f));
@@ -515,6 +517,41 @@ namespace ChristmasBlockBlast
 			rect.sizeDelta = size;
 		}
 
+		private void LayoutTargetIcons()
+		{
+			Image[] array = targetImages;
+			foreach (Image image in array)
+			{
+				RectTransform rect = image.rectTransform;
+				RectTransform frame = (RectTransform)rect.parent.Find("Frame");
+				rect.anchorMin = frame.anchorMin;
+				rect.anchorMax = frame.anchorMax;
+				rect.pivot = new Vector2(0.5f, 0.5f);
+				rect.anchoredPosition = frame.anchoredPosition + frame.rect.center;
+				rect.sizeDelta = new Vector2(Mathf.Min(60f, frame.rect.width - 16f), Mathf.Min(60f, frame.rect.height - 16f));
+				rect.localScale = Vector3.one;
+				image.preserveAspect = true;
+			}
+		}
+
+		private void BindInstallButton(RectTransform target)
+		{
+			Image image = target.GetComponent<Image>();
+			image.raycastTarget = true;
+			Button button = target.GetComponent<Button>() ?? target.gameObject.AddComponent<Button>();
+			button.targetGraphic = image;
+			button.transition = Selectable.Transition.None;
+			button.onClick.RemoveListener(game.OnCtaClicked);
+			for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+			{
+				if (button.onClick.GetPersistentTarget(i) == game && button.onClick.GetPersistentMethodName(i) == "OnCtaClicked")
+				{
+					return;
+				}
+			}
+			button.onClick.AddListener(game.OnCtaClicked);
+		}
+
 		public void ResetView()
 		{
 			StopAllCoroutines();
@@ -542,10 +579,10 @@ namespace ChristmasBlockBlast
 			{
 				UnityEngine.Object.Destroy(transients.GetChild(k).gameObject);
 			}
+			LayoutTargetIcons();
 			for (int j = 0; j < 2; j++)
 			{
 				displayedRemaining[j] = game.Targets.Remaining[j];
-				targetImages[j].transform.localScale = Vector3.one;
 				targetImages[j].transform.parent.gameObject.SetActive(true);
 			}
 			warehouse.localScale = Vector3.one * warehouseBaseScale;
@@ -660,6 +697,7 @@ namespace ChristmasBlockBlast
 			{
 				return false;
 			}
+			game.NotifyTargetPickup();
 			dragSlot = slot;
 			candidateX = (candidateY = -1);
 			if (Slots[slot].childCount > 0)
@@ -1090,7 +1128,6 @@ namespace ChristmasBlockBlast
 				UnityEngine.Object.Destroy(icon.gameObject);
 				displayedRemaining[slot] = Mathf.Max(0, displayedRemaining[slot] - 1);
 				Number(targetCounts[slot], displayedRemaining[slot], 28f);
-				StartCoroutine(effects.Bounce(targetImages[slot].transform));
 			}
 		}
 
@@ -1166,6 +1203,8 @@ namespace ChristmasBlockBlast
 			}
 			RenderBoard();
 			Busy = false;
+			yield return null;
+			game.Analytics.SceneReady();
 		}
 
 		private IEnumerator ShowEnd()
@@ -1195,10 +1234,10 @@ namespace ChristmasBlockBlast
 			{
 				clock.gameObject.SetActive(game.Combo.Level > 0);
 				clockHand.rectTransform.localEulerAngles = new Vector3(0f, 0f, 0f - (float)((game.Combo.ExpiresAt - Time.unscaledTimeAsDouble) / 10.0 * 360.0));
-				cat.localEulerAngles = new Vector3(0f, 0f, 0.5f + 1.5f * Mathf.Sin(Time.unscaledTime * 3.14159265f * 2f / 5f));
+				cat.localEulerAngles = new Vector3(0f, 0f, 0.5f + 1.5f * Mathf.Sin(Time.unscaledTime * MathF.PI * 2f / 5f));
 				if (overlay.gameObject.activeSelf)
 				{
-					retry.localScale = Vector3.one * (1f + 0.07f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.14159265f / 0.62f)));
+					retry.localScale = Vector3.one * (1f + 0.07f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * MathF.PI / 0.62f)));
 				}
 				UpdateTutorial();
 			}

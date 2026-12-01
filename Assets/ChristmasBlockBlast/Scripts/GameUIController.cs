@@ -169,6 +169,8 @@ namespace ChristmasBlockBlast
             if (!FindObjectOfType<EventSystem>()) new GameObject("ChristmasEventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
             Canvas.ForceUpdateCanvases();
             ApplyLayout(Screen.safeArea, true);
+            // Keep both CTA hit areas above the full-screen endcard dimmer.
+            installLayer.SetAsLastSibling();
         }
 #if UNITY_EDITOR
         public void PrepareScenePreview(GameFlowController controller)
@@ -331,6 +333,9 @@ namespace ChristmasBlockBlast
             button.targetGraphic = image;
             button.transition = Selectable.Transition.None;
             button.onClick.RemoveListener(game.OnCtaClicked);
+            for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+                if (button.onClick.GetPersistentTarget(i) == game
+                    && button.onClick.GetPersistentMethodName(i) == nameof(GameFlowController.OnCtaClicked)) return;
             button.onClick.AddListener(game.OnCtaClicked);
         }
         public void ResetView()

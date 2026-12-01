@@ -247,7 +247,7 @@ namespace Spine
 			{
 				tip = false;
 				Bone p2 = target.bone;
-				offsetRotation *= ((p2.a * p2.d - p2.b * p2.c > 0f) ? (3.14159265f / 180f) : (-3.14159265f / 180f));
+				offsetRotation *= ((p2.a * p2.d - p2.b * p2.c > 0f) ? (MathF.PI / 180f) : (-MathF.PI / 180f));
 			}
 			int i = 0;
 			int p = 3;
@@ -294,13 +294,13 @@ namespace Spine
 					{
 						r += offsetRotation;
 					}
-					if (r > 3.14159265f)
+					if (r > MathF.PI)
 					{
-						r -= 3.14159265f * 2f;
+						r -= MathF.PI * 2f;
 					}
-					else if (r < -3.14159265f)
+					else if (r < -MathF.PI)
 					{
-						r += 3.14159265f * 2f;
+						r += MathF.PI * 2f;
 					}
 					r *= rotateMix;
 					cos = MathUtils.Cos(r);

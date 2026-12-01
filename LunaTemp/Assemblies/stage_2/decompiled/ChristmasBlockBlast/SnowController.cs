@@ -100,7 +100,7 @@ namespace ChristmasBlockBlast
 			f.Speed = (temporary ? (200f + 180f * UnityEngine.Random.value) : (40f + 70f * UnityEngine.Random.value));
 			f.SwayAmplitude = 8f + 18f * UnityEngine.Random.value;
 			f.SwayFrequency = 0.6f + UnityEngine.Random.value;
-			f.Phase = UnityEngine.Random.value * 3.14159265f * 2f;
+			f.Phase = UnityEngine.Random.value * MathF.PI * 2f;
 			f.Rotation = -30f + 60f * UnityEngine.Random.value;
 		}
 

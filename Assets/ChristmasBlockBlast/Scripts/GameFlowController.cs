@@ -68,10 +68,10 @@ namespace ChristmasBlockBlast
             lastCtaFrame = Time.frameCount;
             Analytics.IvyCtaClicked();
             Analytics.StopChallenge();
-#if !UNITY_EDITOR && !UNITY_STANDALONE
+            // Match the template's AdSkip chain on every build target. Luna's
+            // own SDK supplies the Editor stub and exported store-link routing.
             Luna.Unity.Playable.InstallFullGame();
             Luna.Unity.LifeCycle.GameEnded();
-#endif
         }
         public bool TryPlace(int slot, int x, int y)
         {

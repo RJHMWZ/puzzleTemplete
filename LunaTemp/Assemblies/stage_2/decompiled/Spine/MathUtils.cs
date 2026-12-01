@@ -4,13 +4,13 @@ namespace Spine
 {
 	public static class MathUtils
 	{
-		public const float PI = 3.14159265f;
+		public const float PI = MathF.PI;
 
-		public const float PI2 = 3.14159265f * 2f;
+		public const float PI2 = MathF.PI * 2f;
 
-		public const float RadDeg = 180f / 3.14159265f;
+		public const float RadDeg = 180f / MathF.PI;
 
-		public const float DegRad = 3.14159265f / 180f;
+		public const float DegRad = MathF.PI / 180f;
 
 		private static Random random = new Random();
 
@@ -26,12 +26,12 @@ namespace Spine
 
 		public static float SinDeg(float degrees)
 		{
-			return (float)Math.Sin(degrees * (3.14159265f / 180f));
+			return (float)Math.Sin(degrees * (MathF.PI / 180f));
 		}
 
 		public static float CosDeg(float degrees)
 		{
-			return (float)Math.Cos(degrees * (3.14159265f / 180f));
+			return (float)Math.Cos(degrees * (MathF.PI / 180f));
 		}
 
 		public static float Atan2(float y, float x)

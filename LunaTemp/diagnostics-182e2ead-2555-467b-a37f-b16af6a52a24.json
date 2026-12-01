@@ -1,0 +1,88 @@
+{
+  "BuildID": "182e2ead-2555-467b-a37f-b16af6a52a24",
+  "Command": "project:build",
+  "ProjectID": "a794283d10c216c45816899b41084ad8",
+  "ProjectStateHash": "2dc78899353d76f8b10f9b6808eaf13b81949d99a01769fe2477440b55de029f",
+  "StageCompletedAt": 3,
+  "EarliestFatalError": 0,
+  "StartTime": 1796096035699,
+  "EndTime": 1796096103605,
+  "PlaygroundUserID": 30877,
+  "OperatingSystem": "win32",
+  "UnityPackageID": null,
+  "TargetPlatform": "develop",
+  "UnityVersion": "2022.3.62f2",
+  "LunaVersion": "7.1.0",
+  "LogCount": 3,
+  "Logs": [
+    {
+      "LogID": "36452f4d-a3d2-4412-98cb-d2d46c85de03",
+      "Order": 3,
+      "Timestamp": 1796096106358,
+      "Stage": 3,
+      "ErrorType": 3,
+      "ErrorCode": "LP3007",
+      "Description": "You are not using any custom events",
+      "Details": [
+        "You are not using any custom events. It is recommended to use custom events to have a better understanding of the playable."
+      ],
+      "DescriptionValues": [
+        ""
+      ],
+      "DetailsValues": [
+        ""
+      ],
+      "LogCount": 1,
+      "LinePosition": null,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "c086658f-3bd2-4708-9173-14d40c395d74",
+      "Order": 0,
+      "Timestamp": 1796096041109,
+      "Stage": 1,
+      "ErrorType": 0,
+      "ErrorCode": "LP1030",
+      "Description": "TMP Font Asset uses unsupported 'Atlas Population Mode'",
+      "Details": [
+        "TMP Font Asset '{0}' uses Atlas Population Mode '{1}' which is not supported"
+      ],
+      "DescriptionValues": [],
+      "DetailsValues": [
+        "LiberationSans SDF - Fallback",
+        "Dynamic"
+      ],
+      "LogCount": 1,
+      "LinePosition": 0,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "6b0efb25-7ff6-484a-bc8a-602afeed4782",
+      "Order": 1,
+      "Timestamp": 1796096048469,
+      "Stage": 1,
+      "ErrorType": 0,
+      "ErrorCode": "LP1027",
+      "Description": "This DOTween version is not supported",
+      "Details": [
+        "The incorrect DOTween version for this Unity version is in use, please update or downgrade to the recommended version {0} in the package manager. Go to Window → Package Manager."
+      ],
+      "DescriptionValues": [],
+      "DetailsValues": [
+        "1.2.705"
+      ],
+      "LogCount": 1,
+      "LinePosition": 0,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    }
+  ]
+}

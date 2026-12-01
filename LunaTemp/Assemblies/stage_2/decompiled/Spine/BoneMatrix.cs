@@ -77,13 +77,13 @@ namespace Spine
 					s = Math.Abs(pa * pd - pb * pc) / s;
 					pb = pc * s;
 					pd = pa * s;
-					prx = MathUtils.Atan2(pc, pa) * (180f / 3.14159265f);
+					prx = MathUtils.Atan2(pc, pa) * (180f / MathF.PI);
 				}
 				else
 				{
 					pa = 0f;
 					pc = 0f;
-					prx = 90f - MathUtils.Atan2(pd, pb) * (180f / 3.14159265f);
+					prx = 90f - MathUtils.Atan2(pd, pb) * (180f / MathF.PI);
 				}
 				float rx = boneData.rotation + boneData.shearX - prx;
 				float ry = boneData.rotation + boneData.shearY - prx + 90f;
@@ -112,7 +112,7 @@ namespace Spine
 				za *= s2;
 				zc *= s2;
 				s2 = (float)Math.Sqrt(za * za + zc * zc);
-				float r = 3.14159265f / 2f + MathUtils.Atan2(zc, za);
+				float r = MathF.PI / 2f + MathUtils.Atan2(zc, za);
 				float zb = MathUtils.Cos(r) * s2;
 				float zd = MathUtils.Sin(r) * s2;
 				float la3 = MathUtils.CosDeg(boneData.shearX) * boneData.scaleX;

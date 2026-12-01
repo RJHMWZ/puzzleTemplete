@@ -21,7 +21,14 @@ namespace BlockPuzzle.Systems
 
 		private bool isVisible;
 
+		private IvyPlayableAnalytics analytics;
+
 		public static void Observe(GameObject target)
+		{
+			ObserveForSession(target, null);
+		}
+
+		public static void ObserveForSession(GameObject target, IvyPlayableAnalytics analytics)
 		{
 			if (!(target == null))
 			{
@@ -30,6 +37,7 @@ namespace BlockPuzzle.Systems
 				{
 					observer = target.AddComponent<IvyAnalyticsVisibilityObserver>();
 				}
+				observer.analytics = analytics;
 				observer.graphics = target.GetComponentsInChildren<Graphic>(true);
 				observer.enabled = true;
 			}
@@ -152,6 +160,12 @@ namespace BlockPuzzle.Systems
 
 		private void SetVisible(bool visible)
 		{
+			if (analytics != null)
+			{
+				isVisible = visible;
+				analytics.EndcardVisibilityChanged(visible);
+				return;
+			}
 			if (isVisible != visible)
 			{
 				isVisible = visible;

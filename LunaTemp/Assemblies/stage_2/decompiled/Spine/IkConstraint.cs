@@ -205,7 +205,7 @@ namespace Spine
 				float sc = pc / bone.skeleton.ScaleY;
 				pb = (0f - sc) * s2 * bone.skeleton.ScaleX;
 				pd = sa * s2 * bone.skeleton.ScaleY;
-				rotationIK += (float)Math.Atan2(pc, pa) * (180f / 3.14159265f);
+				rotationIK += (float)Math.Atan2(pc, pa) * (180f / MathF.PI);
 			}
 			float x = targetX - p.worldX;
 			float y = targetY - p.worldY;
@@ -214,7 +214,7 @@ namespace Spine
 			ty = (y * pa - x * pc) / d - bone.ay;
 			goto IL_0153;
 			IL_0153:
-			rotationIK += (float)Math.Atan2(ty, tx) * (180f / 3.14159265f);
+			rotationIK += (float)Math.Atan2(ty, tx) * (180f / MathF.PI);
 			if (bone.ascaleX < 0f)
 			{
 				rotationIK += 180f;
@@ -417,7 +417,7 @@ namespace Spine
 						goto IL_067d;
 					}
 				}
-				float minAngle = 3.14159265f;
+				float minAngle = MathF.PI;
 				float minX = l1 - a;
 				float minDist = minX * minX;
 				float minY = 0f;
@@ -462,7 +462,7 @@ namespace Spine
 			IL_067d:
 			float os = (float)Math.Atan2(cy, cx) * (float)s2;
 			float rotation = parent.arotation;
-			a2 = (a2 - os) * (180f / 3.14159265f) + (float)os2 - rotation;
+			a2 = (a2 - os) * (180f / MathF.PI) + (float)os2 - rotation;
 			if (a2 > 180f)
 			{
 				a2 -= 360f;
@@ -473,7 +473,7 @@ namespace Spine
 			}
 			parent.UpdateWorldTransform(px, py, rotation + a2 * alpha, sx, parent.ascaleY, 0f, 0f);
 			rotation = child.arotation;
-			a3 = ((a3 + os) * (180f / 3.14159265f) - child.ashearX) * (float)s2 + (float)os3 - rotation;
+			a3 = ((a3 + os) * (180f / MathF.PI) - child.ashearX) * (float)s2 + (float)os3 - rotation;
 			if (a3 > 180f)
 			{
 				a3 -= 360f;

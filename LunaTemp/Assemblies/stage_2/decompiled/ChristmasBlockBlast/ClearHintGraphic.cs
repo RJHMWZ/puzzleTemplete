@@ -117,7 +117,7 @@ namespace ChristmasBlockBlast
 		{
 			mesh.Clear();
 			float elapsed = Time.unscaledTime - started;
-			float breath = 0.675f + 0.325f * Mathf.Cos(elapsed * 3.14159265f / 0.7f);
+			float breath = 0.675f + 0.325f * Mathf.Cos(elapsed * MathF.PI / 0.7f);
 			float phase = Mathf.Repeat(elapsed, 0.85f) / 0.85f;
 			float outset = 18f * (1f - (1f - phase) * (1f - phase));
 			float pulse = 0.72f * (1f - phase) * (1f - phase) * breath;
@@ -135,7 +135,7 @@ namespace ChristmasBlockBlast
 				float t = Mathf.Clamp01((Time.unscaledTime - p.Born) / p.Lifetime);
 				Color color = p.Color;
 				color.a = p.Alpha * (1f - t) * (1f - t) * breath;
-				OutlineMesh.Square(mesh, p.Start + p.Velocity * t, p.Size * (0.8f + 0.7f * t), (p.Rotation + 130f * t) * (3.14159265f / 180f), color);
+				OutlineMesh.Square(mesh, p.Start + p.Velocity * t, p.Size * (0.8f + 0.7f * t), (p.Rotation + 130f * t) * (MathF.PI / 180f), color);
 			}
 		}
 	}

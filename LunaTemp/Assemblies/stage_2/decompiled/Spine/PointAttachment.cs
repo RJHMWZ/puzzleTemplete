@@ -62,7 +62,7 @@ namespace Spine
 			float sin = MathUtils.SinDeg(rotation);
 			float ix = cos * bone.a + sin * bone.b;
 			float iy = cos * bone.c + sin * bone.d;
-			return MathUtils.Atan2(iy, ix) * (180f / 3.14159265f);
+			return MathUtils.Atan2(iy, ix) * (180f / MathF.PI);
 		}
 
 		public override Attachment Copy()

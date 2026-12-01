@@ -26,7 +26,7 @@ namespace ChristmasBlockBlast
 				Vector2 center = new Vector2((corner < 2) ? (rect.xMax - radius) : (rect.xMin + radius), (corner == 0 || corner == 3) ? (rect.yMax - radius) : (rect.yMin + radius));
 				for (int step = 0; step <= 12; step++)
 				{
-					float angle = ((float)(90 - corner * 90) - (float)step * 90f / 12f) * (3.14159265f / 180f);
+					float angle = ((float)(90 - corner * 90) - (float)step * 90f / 12f) * (MathF.PI / 180f);
 					points[index++] = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
 				}
 			}

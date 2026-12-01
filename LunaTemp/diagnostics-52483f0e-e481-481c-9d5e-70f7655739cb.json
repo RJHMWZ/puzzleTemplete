@@ -1,0 +1,112 @@
+{
+  "BuildID": "52483f0e-e481-481c-9d5e-70f7655739cb",
+  "Command": "project:build",
+  "ProjectID": "a794283d10c216c45816899b41084ad8",
+  "ProjectStateHash": "39447e5e33c95a00fd57c9c3d24d4b6281949d99a01769fe2477440b55de029f",
+  "StageCompletedAt": 3,
+  "EarliestFatalError": 3,
+  "StartTime": 1796096463391,
+  "EndTime": 1796096485051,
+  "PlaygroundUserID": 30877,
+  "OperatingSystem": "win32",
+  "UnityPackageID": null,
+  "TargetPlatform": "develop",
+  "UnityVersion": "2022.3.62f2",
+  "LunaVersion": "7.1.0",
+  "LogCount": 4,
+  "Logs": [
+    {
+      "LogID": "2a867e59-51f4-4836-965d-60f97aab5f85",
+      "Order": 4,
+      "Timestamp": 1796096488525,
+      "Stage": 3,
+      "ErrorType": 3,
+      "ErrorCode": "LP3007",
+      "Description": "You are not using any custom events",
+      "Details": [
+        "You are not using any custom events. It is recommended to use custom events to have a better understanding of the playable."
+      ],
+      "DescriptionValues": [
+        ""
+      ],
+      "DetailsValues": [
+        ""
+      ],
+      "LogCount": 1,
+      "LinePosition": null,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "8524185d-df98-4822-8939-91e4c560deac",
+      "Order": 0,
+      "Timestamp": 1796096470309,
+      "Stage": 1,
+      "ErrorType": 0,
+      "ErrorCode": "LP1030",
+      "Description": "TMP Font Asset uses unsupported 'Atlas Population Mode'",
+      "Details": [
+        "TMP Font Asset '{0}' uses Atlas Population Mode '{1}' which is not supported"
+      ],
+      "DescriptionValues": [],
+      "DetailsValues": [
+        "LiberationSans SDF - Fallback",
+        "Dynamic"
+      ],
+      "LogCount": 1,
+      "LinePosition": 0,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "2039a5c8-e45f-431a-b980-1b7350f62b66",
+      "Order": 1,
+      "Timestamp": 1796096473208,
+      "Stage": 1,
+      "ErrorType": 0,
+      "ErrorCode": "LP1027",
+      "Description": "This DOTween version is not supported",
+      "Details": [
+        "The incorrect DOTween version for this Unity version is in use, please update or downgrade to the recommended version {0} in the package manager. Go to Window → Package Manager."
+      ],
+      "DescriptionValues": [],
+      "DetailsValues": [
+        "1.2.705"
+      ],
+      "LogCount": 1,
+      "LinePosition": 0,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "283a2870-c2bd-4ac3-9077-c3716f0daa9b",
+      "Order": 2,
+      "Timestamp": 1796096485050,
+      "Stage": 3,
+      "ErrorType": 0,
+      "ErrorCode": "CS0172",
+      "Description": "Type of conditional expression cannot be determined because 'Vector3' and 'Vector2' implicitly convert to one another",
+      "Details": [
+        "Vector2 spriteSize = woodRenderer != null && woodRenderer.sprite != null\n                ? woodRenderer.sprite.bounds.size\n                : Vector2.one;"
+      ],
+      "DescriptionValues": [
+        ""
+      ],
+      "DetailsValues": [
+        ""
+      ],
+      "LogCount": 1,
+      "LinePosition": 838,
+      "FilePath": "D:\\workspace\\puzzleTemplete\\Assets\\Scripts\\MechanicPreview\\CrystalPathAnimator.cs",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 1
+    }
+  ]
+}

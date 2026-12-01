@@ -250,9 +250,9 @@ namespace Spine
 
 		public float WorldY => worldY;
 
-		public float WorldRotationX => MathUtils.Atan2(c, a) * (180f / 3.14159265f);
+		public float WorldRotationX => MathUtils.Atan2(c, a) * (180f / MathF.PI);
 
-		public float WorldRotationY => MathUtils.Atan2(d, b) * (180f / 3.14159265f);
+		public float WorldRotationY => MathUtils.Atan2(d, b) * (180f / MathF.PI);
 
 		public float WorldScaleX => (float)Math.Sqrt(a * a + c * c);
 
@@ -273,7 +273,7 @@ namespace Spine
 				float pd = parent.d;
 				float a = this.a;
 				float c = this.c;
-				return MathUtils.Atan2(pa * c - pc * a, pd * a - pb * c) * (180f / 3.14159265f);
+				return MathUtils.Atan2(pa * c - pc * a, pd * a - pb * c) * (180f / MathF.PI);
 			}
 		}
 
@@ -292,7 +292,7 @@ namespace Spine
 				float pd = parent.d;
 				float b = this.b;
 				float d = this.d;
-				return MathUtils.Atan2(pa * d - pc * b, pd * b - pb * d) * (180f / 3.14159265f);
+				return MathUtils.Atan2(pa * d - pc * b, pd * b - pb * d) * (180f / MathF.PI);
 			}
 		}
 
@@ -388,13 +388,13 @@ namespace Spine
 					pc /= skeleton.ScaleY;
 					pb = pc * s;
 					pd = pa * s;
-					prx = MathUtils.Atan2(pc, pa) * (180f / 3.14159265f);
+					prx = MathUtils.Atan2(pc, pa) * (180f / MathF.PI);
 				}
 				else
 				{
 					pa = 0f;
 					pc = 0f;
-					prx = 90f - MathUtils.Atan2(pd, pb) * (180f / 3.14159265f);
+					prx = 90f - MathUtils.Atan2(pd, pb) * (180f / MathF.PI);
 				}
 				float rx = rotation + shearX - prx;
 				float ry = rotation + shearY - prx + 90f;
@@ -427,7 +427,7 @@ namespace Spine
 				{
 					s2 = 0f - s2;
 				}
-				float r = 3.14159265f / 2f + MathUtils.Atan2(zc, za);
+				float r = MathF.PI / 2f + MathUtils.Atan2(zc, za);
 				float zb = MathUtils.Cos(r) * s2;
 				float zd = MathUtils.Sin(r) * s2;
 				float la3 = MathUtils.CosDeg(shearX) * scaleX;
@@ -467,11 +467,11 @@ namespace Spine
 			{
 				ax = worldX;
 				ay = worldY;
-				arotation = MathUtils.Atan2(c, a) * (180f / 3.14159265f);
+				arotation = MathUtils.Atan2(c, a) * (180f / MathF.PI);
 				ascaleX = (float)Math.Sqrt(a * a + c * c);
 				ascaleY = (float)Math.Sqrt(b * b + d * d);
 				ashearX = 0f;
-				ashearY = MathUtils.Atan2(a * b + c * d, a * d - b * c) * (180f / 3.14159265f);
+				ashearY = MathUtils.Atan2(a * b + c * d, a * d - b * c) * (180f / MathF.PI);
 				return;
 			}
 			float pa = parent.a;
@@ -497,15 +497,15 @@ namespace Spine
 			{
 				float det = ra * rd - rb * rc;
 				ascaleY = det / ascaleX;
-				ashearY = MathUtils.Atan2(ra * rb + rc * rd, det) * (180f / 3.14159265f);
-				arotation = MathUtils.Atan2(rc, ra) * (180f / 3.14159265f);
+				ashearY = MathUtils.Atan2(ra * rb + rc * rd, det) * (180f / MathF.PI);
+				arotation = MathUtils.Atan2(rc, ra) * (180f / MathF.PI);
 			}
 			else
 			{
 				ascaleX = 0f;
 				ascaleY = (float)Math.Sqrt(rb * rb + rd * rd);
 				ashearY = 0f;
-				arotation = 90f - MathUtils.Atan2(rd, rb) * (180f / 3.14159265f);
+				arotation = 90f - MathUtils.Atan2(rd, rb) * (180f / MathF.PI);
 			}
 		}
 
@@ -532,7 +532,7 @@ namespace Spine
 		{
 			float sin = MathUtils.SinDeg(worldRotation);
 			float cos = MathUtils.CosDeg(worldRotation);
-			return MathUtils.Atan2(a * sin - c * cos, d * cos - b * sin) * (180f / 3.14159265f) + rotation - shearX;
+			return MathUtils.Atan2(a * sin - c * cos, d * cos - b * sin) * (180f / MathF.PI) + rotation - shearX;
 		}
 
 		public float LocalToWorldRotation(float localRotation)
@@ -540,7 +540,7 @@ namespace Spine
 			localRotation -= rotation - shearX;
 			float sin = MathUtils.SinDeg(localRotation);
 			float cos = MathUtils.CosDeg(localRotation);
-			return MathUtils.Atan2(cos * c + sin * d, cos * a + sin * b) * (180f / 3.14159265f);
+			return MathUtils.Atan2(cos * c + sin * d, cos * a + sin * b) * (180f / MathF.PI);
 		}
 
 		public void RotateWorld(float degrees)

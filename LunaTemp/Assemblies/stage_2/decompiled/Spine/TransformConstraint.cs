@@ -171,7 +171,7 @@ namespace Spine
 			float tb = target.b;
 			float tc = target.c;
 			float td = target.d;
-			float degRadReflect = ((ta * td - tb * tc > 0f) ? (3.14159265f / 180f) : (-3.14159265f / 180f));
+			float degRadReflect = ((ta * td - tb * tc > 0f) ? (MathF.PI / 180f) : (-MathF.PI / 180f));
 			float offsetRotation = data.offsetRotation * degRadReflect;
 			float offsetShearY = data.offsetShearY * degRadReflect;
 			ExposedList<Bone> bones = this.bones;
@@ -187,13 +187,13 @@ namespace Spine
 					float c = bone.c;
 					float d2 = bone.d;
 					float r2 = MathUtils.Atan2(tc, ta) - MathUtils.Atan2(c, a) + offsetRotation;
-					if (r2 > 3.14159265f)
+					if (r2 > MathF.PI)
 					{
-						r2 -= 3.14159265f * 2f;
+						r2 -= MathF.PI * 2f;
 					}
-					else if (r2 < -3.14159265f)
+					else if (r2 < -MathF.PI)
 					{
-						r2 += 3.14159265f * 2f;
+						r2 += MathF.PI * 2f;
 					}
 					r2 *= rotateMix;
 					float cos = MathUtils.Cos(r2);
@@ -235,13 +235,13 @@ namespace Spine
 					float d = bone.d;
 					float by = MathUtils.Atan2(d, b);
 					float r = MathUtils.Atan2(td, tb) - MathUtils.Atan2(tc, ta) - (by - MathUtils.Atan2(bone.c, bone.a));
-					if (r > 3.14159265f)
+					if (r > MathF.PI)
 					{
-						r -= 3.14159265f * 2f;
+						r -= MathF.PI * 2f;
 					}
-					else if (r < -3.14159265f)
+					else if (r < -MathF.PI)
 					{
-						r += 3.14159265f * 2f;
+						r += MathF.PI * 2f;
 					}
 					r = by + (r + offsetShearY) * shearMix;
 					float s = (float)Math.Sqrt(b * b + d * d);
@@ -267,7 +267,7 @@ namespace Spine
 			float tb = target.b;
 			float tc = target.c;
 			float td = target.d;
-			float degRadReflect = ((ta * td - tb * tc > 0f) ? (3.14159265f / 180f) : (-3.14159265f / 180f));
+			float degRadReflect = ((ta * td - tb * tc > 0f) ? (MathF.PI / 180f) : (-MathF.PI / 180f));
 			float offsetRotation = data.offsetRotation * degRadReflect;
 			float offsetShearY = data.offsetShearY * degRadReflect;
 			ExposedList<Bone> bones = this.bones;
@@ -283,13 +283,13 @@ namespace Spine
 					float c = bone.c;
 					float d2 = bone.d;
 					float r2 = MathUtils.Atan2(tc, ta) + offsetRotation;
-					if (r2 > 3.14159265f)
+					if (r2 > MathF.PI)
 					{
-						r2 -= 3.14159265f * 2f;
+						r2 -= MathF.PI * 2f;
 					}
-					else if (r2 < -3.14159265f)
+					else if (r2 < -MathF.PI)
 					{
-						r2 += 3.14159265f * 2f;
+						r2 += MathF.PI * 2f;
 					}
 					r2 *= rotateMix;
 					float cos = MathUtils.Cos(r2);
@@ -320,17 +320,17 @@ namespace Spine
 				if (shearMix > 0f)
 				{
 					float r = MathUtils.Atan2(td, tb) - MathUtils.Atan2(tc, ta);
-					if (r > 3.14159265f)
+					if (r > MathF.PI)
 					{
-						r -= 3.14159265f * 2f;
+						r -= MathF.PI * 2f;
 					}
-					else if (r < -3.14159265f)
+					else if (r < -MathF.PI)
 					{
-						r += 3.14159265f * 2f;
+						r += MathF.PI * 2f;
 					}
 					float b = bone.b;
 					float d = bone.d;
-					r = MathUtils.Atan2(d, b) + (r - 3.14159265f / 2f + offsetShearY) * shearMix;
+					r = MathUtils.Atan2(d, b) + (r - MathF.PI / 2f + offsetShearY) * shearMix;
 					float s = (float)Math.Sqrt(b * b + d * d);
 					bone.b = MathUtils.Cos(r) * s;
 					bone.d = MathUtils.Sin(r) * s;

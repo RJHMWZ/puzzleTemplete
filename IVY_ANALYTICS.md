@@ -11,6 +11,7 @@
 - 有效拾取发送 Started；真实双目标完成发送 Solved，无处放置发送 Failed。没有新增按步数或时间自动结束规则。
 - TRY AGAIN 只重新读取目标并重置挑战状态；按本次用户确认，Retry 保留空占位，不主动调用。加载、首屏和尾卡的曝光去重保留。
 - 安装文字按钮和应用图标均绑定 `OnCtaClicked`，先调用 Ivy，再跳商店；同帧重复回调合并。尾卡复用 `IvyAnalyticsVisibilityObserver.ObserveForSession`，检查实际渲染、透明度和屏幕相交，再交给既有浏览器可见性门控。
+- 安装入口与模板 `SceneInitializer.AdSkip` 一致，直接调用 Luna `Playable.InstallFullGame()` 和 `LifeCycle.GameEnded()`，不通过 Editor/Standalone 宏移除；SDK 自行处理平台。场景序列化两个 Button 的持久绑定并开启射线检测，`InstallOverlay` 位于结算遮罩上方。导出链接使用 ExportTools 的 iOS/Android 配置，由既有模板选择设备链接并调用 MRAID/open；Unity Editor 的 SDK 桩不代表真实商店已经打开。
 - 开局动画完成并经过一帧后调用 SceneReady；Loading/Loaded/Displayed 继续由现有导出脚本和生命周期门控处理。12 个占位函数及两个固定 script ID 合同不变。
 
 接入状态为 **PARTIAL**：源码、静态引用与编译检查可单独证明；实际 Unity 操作事件、全新 Luna ZIP/HTML、中台端到端、网站实现与平台收数须分别验收。重新构建 Luna 包，再由 ExportTools 生成新 HTML；旧 ZIP/HTML 不会自动包含此次修改。当前没有本次交付 HTML 的路径、SHA256 或 ZIP 版本，均为未验证。
