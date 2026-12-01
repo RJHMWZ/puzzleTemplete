@@ -20,8 +20,12 @@ namespace ChristmasBlockBlast
         private Vector2 size;
         public void Initialize(RectTransform parent, Sprite snowflake)
         {
+            if (design == parent && layer) return;
             design = parent; sprite = snowflake;
-            layer = GameUIController.Box("SnowLayer", parent, Vector2.zero, parent.rect.size);
+            layer = parent.Find("SnowLayer") as RectTransform;
+            if (!layer) layer = GameUIController.Box("SnowLayer", parent, Vector2.zero, parent.rect.size);
+            foreach (RectTransform child in layer)
+                pool.Enqueue(new Flake { Rect = child });
             Resize();
         }
         private Flake Obtain(bool temporary, bool above)

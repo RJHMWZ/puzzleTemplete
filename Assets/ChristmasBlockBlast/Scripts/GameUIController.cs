@@ -9,9 +9,15 @@ namespace ChristmasBlockBlast
 {
     public sealed class GameUIController : MonoBehaviour
     {
-        public RectTransform Root { get; private set; }
-        public RectTransform BoardRoot { get; private set; }
-        public RectTransform[] Slots { get; private set; }
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("<Root>k__BackingField")]
+        private RectTransform sceneRoot;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("<BoardRoot>k__BackingField")]
+        private RectTransform boardRoot;
+        [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("<Slots>k__BackingField")]
+        private RectTransform[] slots;
+        public RectTransform Root { get => sceneRoot; private set => sceneRoot = value; }
+        public RectTransform BoardRoot { get => boardRoot; private set => boardRoot = value; }
+        public RectTransform[] Slots { get => slots; private set => slots = value; }
         public Vector2 ViewportSize => Root ? ((RectTransform)Root.parent).rect.size : Vector2.zero;
         public bool Busy { get; private set; }
         public ReferenceLayout CurrentLayout { get; private set; }
@@ -20,16 +26,16 @@ namespace ChristmasBlockBlast
         private ChristmasAssetCatalog art;
         private AudioController audioPlayer;
         private VFXController effects;
-        private RectTransform background, cat, warehouse, targets, tray, overlay, panel, hand, clock, chatbox, installRoot, installIcon, transients;
-        private Image clockHand;
-        private Text title, hint;
-        private RectTransform scoreRoot, scoreDigits, bestRoot, installLayer;
+        [SerializeField] private RectTransform background, cat, warehouse, targets, tray, overlay, panel, hand, clock, chatbox, installRoot, installIcon, transients;
+        [SerializeField] private Image clockHand;
+        [SerializeField] private Text title, hint;
+        [SerializeField] private RectTransform scoreRoot, scoreDigits, bestRoot, installLayer;
         private float warehouseBaseScale = 1;
         private readonly Image[,] boardImages = new Image[8, 8], boardIcons = new Image[8, 8];
         private readonly Image[] targetImages = new Image[2];
         private readonly RectTransform[] targetCounts = new RectTransform[2];
-        private ClearHintGraphic clearHint;
-        private GuideOutlineGraphic guideOutline;
+        [SerializeField] private ClearHintGraphic clearHint;
+        [SerializeField] private GuideOutlineGraphic guideOutline;
         private RectTransform guideProxy;
         private bool guideNeedsBuild = true;
         private float guideStarted;
@@ -38,10 +44,10 @@ namespace ChristmasBlockBlast
         private Vector2 lastPointer;
         private bool landscape, firstMove = true;
         private int displayScore, bestScore = 30280000;
-        private Image successLogo, failureLogo;
+        [SerializeField] private Image successLogo, failureLogo;
         private readonly int[] displayedRemaining = new int[2];
-        private RectTransform retry;
-        private Font font;
+        [SerializeField] private RectTransform retry;
+        [SerializeField] private Font font;
         private float endPanelScale = 1;
         private SnowController snow;
         private Vector2 layoutRootPosition;
@@ -50,9 +56,17 @@ namespace ChristmasBlockBlast
         public void Initialize(GameFlowController controller)
         {
             game = controller; art = game.Art;
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            audioPlayer = gameObject.AddComponent<AudioController>(); audioPlayer.Initialize(art);
-            effects = gameObject.AddComponent<VFXController>(); effects.Art = art;
+            if (!font && title) font = title.font;
+            if (!font) throw new System.InvalidOperationException("Assign the Christmas UI font in the scene before exporting");
+            audioPlayer = GetComponent<AudioController>() ?? gameObject.AddComponent<AudioController>();
+            if (Application.isPlaying) audioPlayer.Initialize(art);
+            effects = GetComponent<VFXController>() ?? gameObject.AddComponent<VFXController>(); effects.Art = art;
+            if (Root)
+            {
+                BindScene();
+                InitializeLayoutAndSnow();
+                return;
+            }
             var canvas = new GameObject("ChristmasCanvas", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
             canvas.transform.SetParent(transform, false);
             canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -118,12 +132,61 @@ namespace ChristmasBlockBlast
             transients = Box("TransientEffects", Root, Vector2.zero, Vector2.zero);
             hand = Picture("GuideHand", Root, "GuideHand", new Vector2(350, 950), new Vector2(114, 163)).rectTransform;
             BuildEndPanel();
-            snow = gameObject.AddComponent<SnowController>(); snow.Initialize(Root, art.Sprite("Icon_Snowflake"));
-            var layout = gameObject.AddComponent<ResponsiveLayoutController>(); layout.View = this;
+            InitializeLayoutAndSnow();
+        }
+        private void BindScene()
+        {
+            for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++)
+            {
+                boardImages[x, y] = BoardRoot.Find("Cell_" + x + "_" + y).GetComponent<Image>();
+                boardIcons[x, y] = boardImages[x, y].transform.Find("Item").GetComponent<Image>();
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                targetImages[i] = targets.Find("Item_" + i + "/Icon").GetComponent<Image>();
+                targetCounts[i] = (RectTransform)targets.Find("Item_" + i + "/Count");
+            }
+            var button = retry.GetComponentInChildren<Button>(true);
+            button.onClick.RemoveListener(game.Restart);
+            button.onClick.AddListener(game.Restart);
+        }
+        private void InitializeLayoutAndSnow()
+        {
+            // Match the source prefab: the board is in front of the header artwork.
+            cat.SetSiblingIndex(1); warehouse.SetSiblingIndex(2); targets.SetSiblingIndex(3);
+            // The source atlas marks BgMask as repeating; its prefab scales tiles by 1.8.
+            var pattern = background.Find("BgMask").GetComponent<Image>();
+            pattern.type = Image.Type.Tiled;
+            pattern.pixelsPerUnitMultiplier = 1f / 1.8f;
+            snow = GetComponent<SnowController>() ?? gameObject.AddComponent<SnowController>();
+            snow.Initialize(Root, art.Sprite("Icon_Snowflake"));
+            var layout = GetComponent<ResponsiveLayoutController>() ?? gameObject.AddComponent<ResponsiveLayoutController>(); layout.View = this;
             if (!FindObjectOfType<EventSystem>()) new GameObject("ChristmasEventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
             Canvas.ForceUpdateCanvases();
             ApplyLayout(Screen.safeArea, true);
         }
+#if UNITY_EDITOR
+        public void PrepareScenePreview(GameFlowController controller)
+        {
+            if (Application.isPlaying) throw new System.InvalidOperationException("Stop play mode before preparing the scene");
+            Initialize(controller);
+            var board = new BoardController(); board.Prefill();
+            for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++)
+            {
+                int skin = board.Skins[x, y];
+                boardImages[x, y].gameObject.SetActive(skin >= 0);
+                if (skin >= 0) boardImages[x, y].sprite = art.Sprite("M" + (skin + 1));
+                boardIcons[x, y].gameObject.SetActive(false);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                targetImages[i].sprite = art.Sprite(ChristmasAssetCatalog.ItemNames[i == 0 ? controller.Config.FirstTargetItem : controller.Config.SecondTargetItem]);
+                Number(targetCounts[i], controller.Config.RequiredCount(i), 28);
+            }
+            clock.gameObject.SetActive(false); hand.gameObject.SetActive(false);
+            guideOutline.gameObject.SetActive(false); overlay.gameObject.SetActive(false);
+        }
+#endif
         public static RectTransform Box(string name, Transform parent, Vector2 position, Vector2 size)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>(); rect.SetParent(parent, false);
@@ -275,7 +338,11 @@ namespace ChristmasBlockBlast
         }
         private void Number(RectTransform parent, int value, float height)
         {
-            for (int i = parent.childCount - 1; i >= 0; i--) Destroy(parent.GetChild(i).gameObject);
+            for (int i = parent.childCount - 1; i >= 0; i--)
+            {
+                if (Application.isPlaying) Destroy(parent.GetChild(i).gameObject);
+                else DestroyImmediate(parent.GetChild(i).gameObject);
+            }
             string text = value.ToString(); height = Mathf.Min(height, parent.rect.width / (text.Length * .682f)); float width = height * .682f;
             for (int i = 0; i < text.Length; i++) Picture("Digit", parent, "Digit_" + text[i], new Vector2((parent.rect.width - text.Length * width) / 2 + i * width, 0), new Vector2(width, height));
         }
@@ -357,7 +424,7 @@ namespace ChristmasBlockBlast
         {
             if (dragSlot < 0) return; Drag(screen); int slot = dragSlot, x = candidateX, y = candidateY;
             ClearPreview(); dragSlot = -1;
-            if (x >= 0 && game.TryPlace(slot, x, y)) { Destroy(dragProxy.gameObject); dragProxy = null; return; }
+            if (x >= 0 && game.TryPlace(slot, x, y)) return;
             StartCoroutine(ReturnPiece(slot));
         }
         private IEnumerator ReturnPiece(int slot)
@@ -376,6 +443,9 @@ namespace ChristmasBlockBlast
         }
         public void Placed(PieceData piece, int x, int y, LineClearResult clear)
         {
+            // The model has committed this move. Remove its drag artwork before starting effects.
+            if (dragProxy) Destroy(dragProxy.gameObject);
+            dragProxy = null;
             firstMove = false; hand.gameObject.SetActive(false); audioPlayer.Play("luo");
             guideOutline.gameObject.SetActive(false); if (guideProxy) guideProxy.gameObject.SetActive(false);
             StartCoroutine(PlaceFlash(piece, x, y));
@@ -399,55 +469,79 @@ namespace ChristmasBlockBlast
         private IEnumerator PlacementFeedback(PieceData piece, int x, int y, LineClearResult clear)
         {
             Busy = true;
-            // Preserve the cleared artwork until all cell origins have been captured.
-            foreach (var c in piece.Cells)
+            bool refreshed = false;
+            try
             {
-                var image = boardImages[x + c.X, y + c.Y]; image.gameObject.SetActive(true); image.sprite = art.Sprite("M" + (piece.Skin + 1));
-            }
-            if (clear.LineCount > 0)
-            {
-                audioPlayer.Clear(clear.LineCount);
-                snow.Burst(clear.LineCount);
-                StartCoroutine(Shake());
-                StartCoroutine(FloatingScore(clear.Score + game.Combo.Level * 100, CellPoint(x, y), game.Combo.Level > 0 ? Color.yellow : Color.white));
-                foreach (var cell in clear.Cells) boardImages[cell.X, cell.Y].sprite = ClearSkin(clear, cell.X, cell.Y);
-                foreach (int row in clear.Rows) effects.Spine(BoardRoot, "playgame_elimination", "colour_elimination_Hor_L", new Vector2(330, 15 + (row + .5f) * 78.5f));
-                foreach (int column in clear.Columns) effects.Spine(BoardRoot, "playgame_elimination", "colour_elimination_Ver_T", new Vector2(16 + (column + .5f) * 78.5f, 330));
-                if (clear.Rows.Count > 0) effects.Spine(BoardRoot, "playgame_elimination", "diffusion_hor_in_L", new Vector2(330, 15 + ((float)clear.Rows.Average() + .5f) * 78.5f));
-                if (clear.Columns.Count > 0) effects.Spine(BoardRoot, "playgame_elimination", "diffusion_ver_in_T", new Vector2(16 + ((float)clear.Columns.Average() + .5f) * 78.5f, 330));
-                int index = 0;
-                foreach (var c in clear.Cells)
+                // Preserve the cleared artwork until all cell origins have been captured.
+                foreach (var c in piece.Cells)
                 {
-                    if (clear.CellItems.TryGetValue(c, out int item))
-                        StartCoroutine(FlyItem(item, boardImages[c.X, c.Y].rectTransform.position, index++ * .025f));
+                    var image = boardImages[x + c.X, y + c.Y]; image.gameObject.SetActive(true); image.sprite = art.Sprite("M" + (piece.Skin + 1));
                 }
-                if (game.Board.EmptyCount == 64)
+                if (clear.LineCount > 0)
                 {
-                    effects.Spine(BoardRoot, "gameplay_clear_unbelievable", "in", new Vector2(330, 310), .77f);
-                    audioPlayer.Play("unbelievable", .5f); StartCoroutine(AllClearFill());
-                }
-                else
-                {
-                    if (game.Combo.Level > 0) effects.PlayCombo(BoardRoot, game.Combo.Level);
-                    string word = clear.LineCount >= 5 ? "excellect" : clear.LineCount == 4 ? "amazing" : clear.LineCount == 3 ? "great" : clear.LineCount == 2 ? "good" : null;
-                    if (word != null) { effects.Spine(BoardRoot, "gameplay_word", word + "_blue", new Vector2(330, 330), 1); if (word == "great" || word == "good") audioPlayer.Play(word, .5f); }
-                }
-                for (float t = 0; t < .32f; t += Time.unscaledDeltaTime)
-                {
+                    audioPlayer.Clear(clear.LineCount);
+                    snow.Burst(clear.LineCount);
+                    StartCoroutine(Shake());
+                    StartCoroutine(FloatingScore(clear.Score + game.Combo.Level * 100, CellPoint(x, y), game.Combo.Level > 0 ? Color.yellow : Color.white));
+                    foreach (var cell in clear.Cells) boardImages[cell.X, cell.Y].sprite = ClearSkin(clear, cell.X, cell.Y);
+                    foreach (int row in clear.Rows) effects.Spine(BoardRoot, "playgame_elimination", "colour_elimination_Hor_L", new Vector2(330, 15 + (row + .5f) * 78.5f));
+                    foreach (int column in clear.Columns) effects.Spine(BoardRoot, "playgame_elimination", "colour_elimination_Ver_T", new Vector2(16 + (column + .5f) * 78.5f, 330));
+                    if (clear.Rows.Count > 0) effects.Spine(BoardRoot, "playgame_elimination", "diffusion_hor_in_L", new Vector2(330, 15 + ((float)clear.Rows.Average() + .5f) * 78.5f));
+                    if (clear.Columns.Count > 0) effects.Spine(BoardRoot, "playgame_elimination", "diffusion_ver_in_T", new Vector2(16 + ((float)clear.Columns.Average() + .5f) * 78.5f, 330));
+                    int index = 0;
                     foreach (var c in clear.Cells)
                     {
-                        int offset = clear.Rows.Contains(c.Y) ? c.X : c.Y;
-                        if (t >= .04f + .035f * offset) boardImages[c.X, c.Y].gameObject.SetActive(false);
+                        if (clear.CellItems.TryGetValue(c, out int item))
+                            StartCoroutine(FlyItem(item, boardImages[c.X, c.Y].rectTransform.position, index++ * .025f));
                     }
-                    yield return null;
+                    if (game.Board.EmptyCount == 64)
+                    {
+                        effects.Spine(BoardRoot, "gameplay_clear_unbelievable", "in", new Vector2(330, 310), .77f);
+                        audioPlayer.Play("unbelievable", .5f); StartCoroutine(AllClearFill());
+                    }
+                    else
+                    {
+                        if (game.Combo.Level > 0) effects.PlayCombo(BoardRoot, game.Combo.Level);
+                        string word = clear.LineCount >= 5 ? "excellect" : clear.LineCount == 4 ? "amazing" : clear.LineCount == 3 ? "great" : clear.LineCount == 2 ? "good" : null;
+                        if (word != null) { effects.Spine(BoardRoot, "gameplay_word", word + "_blue", new Vector2(330, 330), 1); if (word == "great" || word == "good") audioPlayer.Play(word, .5f); }
+                    }
+                    for (float t = 0; t < .32f; t += Time.unscaledDeltaTime)
+                    {
+                        foreach (var c in clear.Cells)
+                        {
+                            int offset = clear.Rows.Contains(c.Y) ? c.X : c.Y;
+                            if (t >= .04f + .035f * offset) boardImages[c.X, c.Y].gameObject.SetActive(false);
+                        }
+                        yield return null;
+                    }
+                }
+                RenderBoard(); RenderTray(); StartCoroutine(RollScore());
+                if (clear.LineCount > 0) yield return new WaitForSecondsRealtime(.9f);
+                RenderTargets();
+                for (int i = 0; i < 2; i++) if (game.Targets.Remaining[i] == 0)
+                {
+                    // Luna stops the whole coroutine when a completed child also completes its parent.
+                    // Advance delivery here so this placement always resumes and releases Busy.
+                    var delivery = FlyToWarehouse(i);
+                    while (delivery.MoveNext()) yield return delivery.Current;
+                }
+                refreshed = true;
+                Busy = false;
+                if (game.Ended)
+                {
+                    var ending = ShowEnd();
+                    while (ending.MoveNext()) yield return ending.Current;
                 }
             }
-            RenderBoard(); RenderTray(); StartCoroutine(RollScore());
-            if (clear.LineCount > 0) yield return new WaitForSecondsRealtime(.9f);
-            RenderTargets();
-            for (int i = 0; i < 2; i++) if (game.Targets.Remaining[i] == 0) { yield return FlyToWarehouse(i); }
-            Busy = false;
-            if (game.Ended) yield return ShowEnd();
+            finally
+            {
+                // A presentation failure must not leave the committed board hidden behind stale artwork.
+                try
+                {
+                    if (!refreshed) { RenderBoard(); RenderTray(); RenderTargets(); }
+                }
+                finally { Busy = false; }
+            }
         }
         private IEnumerator AllClearFill()
         {
@@ -518,7 +612,9 @@ namespace ChristmasBlockBlast
             Vector3 start = source.transform.position, end = warehouse.TransformPoint(warehouse.rect.center), control = (start + end) / 2 + Vector3.up * 180 * Root.localScale.x;
             source.transform.parent.gameObject.SetActive(false);
             for (float t = 0; t < .7f; t += Time.unscaledDeltaTime) { float p = t / .7f, q = 1 - p; image.transform.position = q * q * start + 2 * q * p * control + p * p * end; image.transform.localScale = Vector3.one * (1 - .6f * p); yield return null; }
-            Destroy(image.gameObject); yield return effects.Bounce(warehouse, 1.03f, .32f, () => Vector3.one * warehouseBaseScale);
+            Destroy(image.gameObject);
+            var bounce = effects.Bounce(warehouse, 1.03f, .32f, () => Vector3.one * warehouseBaseScale);
+            while (bounce.MoveNext()) yield return bounce.Current;
         }
         private IEnumerator RollScore()
         {

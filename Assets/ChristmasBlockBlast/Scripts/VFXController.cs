@@ -14,7 +14,7 @@ namespace ChristmasBlockBlast
             var data = Art.Skeleton(asset);
             if (!data) { Debug.LogError("Missing original Spine asset: " + asset); return null; }
             var graphic = SkeletonGraphic.NewSkeletonGraphicGameObject(data, parent, Art.SpineMaterial);
-            graphic.name = "OriginalSpine_" + animation;
+            graphic.gameObject.name = "OriginalSpine_" + animation;
             graphic.raycastTarget = false;
             graphic.rectTransform.anchorMin = graphic.rectTransform.anchorMax = new Vector2(0, 1);
             graphic.rectTransform.anchoredPosition = new Vector2(position.x, -position.y);
@@ -30,6 +30,7 @@ namespace ChristmasBlockBlast
         {
             Spine(parent, "gameplay_combo", "in", new Vector2(330, 499), 1);
             var root = GameUIController.Box("ComboArtwork", parent, new Vector2(7, 363), new Vector2(651, 272));
+            Destroy(root.gameObject, 1.35f);
             var word = GameUIController.Box("ComboWord", root, new Vector2(327, 136), new Vector2(392, 125));
             word.pivot = new Vector2(.63015625f, .5f);
             var image = word.gameObject.AddComponent<Image>(); image.sprite = Art.Sprite("combo_txt_material_4054"); image.raycastTarget = false;
@@ -42,7 +43,6 @@ namespace ChristmasBlockBlast
                 {
                     var texture = Art.Sprite("combo_fnt_material_4054").texture;
                     comboDigits[digit] = Sprite.Create(texture, new Rect(digit * 150, 0, 150, 150), new Vector2(.5f, .5f), 100);
-                    comboDigits[digit].name = "ComboDigit_" + digit;
                 }
                 var rect = GameUIController.Box("ComboDigit_" + digit, number, new Vector2(i * 104, 0), new Vector2(188, 188));
                 var glyph = rect.gameObject.AddComponent<Image>(); glyph.sprite = comboDigits[digit]; glyph.raycastTarget = false;

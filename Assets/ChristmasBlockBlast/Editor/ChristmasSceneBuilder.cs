@@ -71,7 +71,11 @@ namespace ChristmasBlockBlast.Editor
             var camera = new GameObject("ChristmasCamera", typeof(Camera), typeof(AudioListener)); camera.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
             camera.GetComponent<Camera>().backgroundColor = new Color(.1f, .2f, .15f);
             var root = new GameObject("ChristmasBlockBlast");
-            var flow = root.AddComponent<GameFlowController>(); flow.Config = config; flow.Art = catalog; root.AddComponent<GameUIController>();
+            var flow = root.AddComponent<GameFlowController>(); flow.Config = config; flow.Art = catalog;
+            var view = root.AddComponent<GameUIController>();
+            var serializedView = new SerializedObject(view);
+            serializedView.FindProperty("font").objectReferenceValue = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            serializedView.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, Root + "Prefabs/ChristmasBlockBlast.prefab");
             EditorUtility.SetDirty(catalog); AssetDatabase.SaveAssets();
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/ChristmasBlockBlast.unity");
